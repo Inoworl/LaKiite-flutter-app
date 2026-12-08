@@ -1,0 +1,51 @@
+name: iOS SDK build check
+
+on:
+  pull_request:
+    paths:
+      - 'ios/**'
+      - '.fvmrc'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - '.github/workflows/ios-sdk-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5.0.1
+
+      - name: Prepare compile-only Firebase settings
+        run: |
+          cat > lib/firebase_options.dart <<'DART'
+          import 'package:firebase_core/firebase_core.dart';
+
+          class DefaultFirebaseOptions {
+            static FirebaseOptions get currentPlatform =>
+                throw UnsupportedError('Compile-only configuration');
+          }
+          DART
+          for flavor in Dev Prod; do
+            mkdir -p "ios/Runner/Firebase/$flavor"
+            plutil -create xml1 "ios/Runner/Firebase/$flavor/GoogleService-Info.plist"
+          done
+
+      - uses: ./.github/actions/setup
+
+      - name: Verify dev and prod iOS release builds
+        run: |
+          for flavor in dev prod; do
+            flutter build ios --release --no-codesign --no-pub --flavor "$flavor"
+            plist=build/ios/iphoneos/Runner.app/Info.plist
+            sdk=$(plutil -extract DTPlatformVersion raw "$plist")
+            minimum=$(plutil -extract MinimumOSVersion raw "$plist")
+            echo "$flavor SDK $sdk, deployment target $minimum"
+            test "${sdk%%.*}" -ge 27
+            test "$minimum" = '15.0'
+          done
+          git diff --exit-code -- ios/Podfile.lock

@@ -47,7 +47,7 @@ dependencies:
   image: ^4.1.7
 
   # Advertising
-  google_mobile_ads: ^5.3.1
+  google_mobile_ads: ^9.2.0
 
   # Utilities
   airbridge_flutter_sdk: ^4.9.0
@@ -59,7 +59,7 @@ dependencies:
 
   # App Configuration
   flutter_launcher_icons: ^0.14.3
-  flutter_native_splash: ^2.3.10
+  flutter_native_splash: ^2.4.8
   webview_flutter: ^4.10.0
   url_launcher: ^6.2.5
   package_info_plus: ^9.0.1
@@ -113,8 +113,7 @@ patrol:
 # Flutter Configuration
 flutter:
   config:
-    # Keep the hotfix on the existing CocoaPods release pipeline.
-    enable-swift-package-manager: false
+    enable-swift-package-manager: true
   uses-material-design: true
 
   # アセット設定
