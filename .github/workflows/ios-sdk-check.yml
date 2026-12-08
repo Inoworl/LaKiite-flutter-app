@@ -87,11 +87,11 @@ jobs:
       - name: Verify cold and warm invite links on iOS 27
         if: matrix.check == 'simulator'
         run: |
-          runtime=$(xcrun simctl list runtimes -j | jq -er '
-            [.runtimes[] | select(.isAvailable and (.identifier | contains(".iOS-27-")))]
-            | last.identifier')
-          device=$(xcrun simctl create lakiite-scene-check com.apple.CoreSimulator.SimDeviceType.iPhone-17 "$runtime")
-          xcrun simctl boot "$device"
+          device=$(xcrun simctl list devices available -j | jq -er '
+            [.devices | to_entries[] | select(.key | startswith("com.apple.CoreSimulator.SimRuntime.iOS-27-"))
+             | .value[] | select(.isAvailable and (.name | startswith("iPhone")))]
+            | first.udid')
+          xcrun simctl bootstatus "$device" -b
           flutter build ios --simulator --debug --no-pub --flavor dev \
             --target=integration_test/ios_scene_launch.dart --dart-define=TEST_MODE=true --dart-define=FLUTTER_TEST=true
           bash scripts/test_ios_scene_launch.sh "$device"
