@@ -41,9 +41,9 @@ class ImagePickerService {
     try {
       switch (source) {
         case ImageSource.gallery:
-          return _imagePicker.pickImage(source: ip.ImageSource.gallery);
+          return await _imagePicker.pickImage(source: ip.ImageSource.gallery);
         case ImageSource.camera:
-          return _imagePicker.pickImage(
+          return await _imagePicker.pickImage(
             source: ip.ImageSource.camera,
             maxWidth: 1920,
             maxHeight: 1080,

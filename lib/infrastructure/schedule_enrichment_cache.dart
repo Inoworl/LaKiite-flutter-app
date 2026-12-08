@@ -1,7 +1,5 @@
 class ScheduleEnrichmentCache {
-  ScheduleEnrichmentCache({
-    Duration expiryDuration = const Duration(minutes: 10),
-  }) : _expiryDuration = expiryDuration;
+  ScheduleEnrichmentCache({this._expiryDuration = const Duration(minutes: 10)});
 
   final Duration _expiryDuration;
   final Map<String, int> _reactionCountCache = {};

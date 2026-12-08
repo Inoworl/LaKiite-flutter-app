@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'user_profile.dart';
@@ -9,44 +9,83 @@ part of 'user_profile.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$PublicProfile {
-  String get displayName => throw _privateConstructorUsedError;
-  String get searchId => throw _privateConstructorUsedError;
-  String? get iconUrl => throw _privateConstructorUsedError;
-  String? get shortBio => throw _privateConstructorUsedError;
+  String get displayName;
+  String get searchId;
+  String? get iconUrl;
+  String? get shortBio;
 
   /// Create a copy of PublicProfile
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
   $PublicProfileCopyWith<PublicProfile> get copyWith =>
-      throw _privateConstructorUsedError;
+      _$PublicProfileCopyWithImpl<PublicProfile>(
+        this as PublicProfile,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as PublicProfile;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is PublicProfile &&
+            (identical(other.displayName, _this.displayName) ||
+                other.displayName == _this.displayName) &&
+            (identical(other.searchId, _this.searchId) ||
+                other.searchId == _this.searchId) &&
+            (identical(other.iconUrl, _this.iconUrl) ||
+                other.iconUrl == _this.iconUrl) &&
+            (identical(other.shortBio, _this.shortBio) ||
+                other.shortBio == _this.shortBio));
+  }
+
+  @override
+  int get hashCode {
+    final _this = this as PublicProfile;
+    return Object.hash(
+      runtimeType,
+      _this.displayName,
+      _this.searchId,
+      _this.iconUrl,
+      _this.shortBio,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as PublicProfile;
+    return 'PublicProfile(displayName: ${_this.displayName}, searchId: ${_this.searchId}, iconUrl: ${_this.iconUrl}, shortBio: ${_this.shortBio})';
+  }
 }
 
 /// @nodoc
-abstract class $PublicProfileCopyWith<$Res> {
+abstract mixin class $PublicProfileCopyWith<$Res> {
   factory $PublicProfileCopyWith(
-          PublicProfile value, $Res Function(PublicProfile) then) =
-      _$PublicProfileCopyWithImpl<$Res, PublicProfile>;
+    PublicProfile value,
+    $Res Function(PublicProfile) _then,
+  ) = _$PublicProfileCopyWithImpl;
   @useResult
-  $Res call(
-      {String displayName, String searchId, String? iconUrl, String? shortBio});
+  $Res call({
+    String displayName,
+    String searchId,
+    String? iconUrl,
+    String? shortBio,
+  });
 }
 
 /// @nodoc
-class _$PublicProfileCopyWithImpl<$Res, $Val extends PublicProfile>
+class _$PublicProfileCopyWithImpl<$Res>
     implements $PublicProfileCopyWith<$Res> {
-  _$PublicProfileCopyWithImpl(this._value, this._then);
+  _$PublicProfileCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final PublicProfile _self;
+  final $Res Function(PublicProfile) _then;
 
   /// Create a copy of PublicProfile
   /// with the given fields replaced by the non-null parameter values.
@@ -58,86 +97,228 @@ class _$PublicProfileCopyWithImpl<$Res, $Val extends PublicProfile>
     Object? iconUrl = freezed,
     Object? shortBio = freezed,
   }) {
-    return _then(_value.copyWith(
-      displayName: null == displayName
-          ? _value.displayName
-          : displayName // ignore: cast_nullable_to_non_nullable
-              as String,
-      searchId: null == searchId
-          ? _value.searchId
-          : searchId // ignore: cast_nullable_to_non_nullable
-              as String,
-      iconUrl: freezed == iconUrl
-          ? _value.iconUrl
-          : iconUrl // ignore: cast_nullable_to_non_nullable
-              as String?,
-      shortBio: freezed == shortBio
-          ? _value.shortBio
-          : shortBio // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ) as $Val);
+    return _then(
+      PublicProfile(
+        displayName: null == displayName
+            ? _self.displayName
+            : displayName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        searchId: null == searchId
+            ? _self.searchId
+            : searchId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        iconUrl: freezed == iconUrl
+            ? _self.iconUrl
+            : iconUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        shortBio: freezed == shortBio
+            ? _self.shortBio
+            : shortBio // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
   }
 }
 
-/// @nodoc
-abstract class _$$PublicProfileImplCopyWith<$Res>
-    implements $PublicProfileCopyWith<$Res> {
-  factory _$$PublicProfileImplCopyWith(
-          _$PublicProfileImpl value, $Res Function(_$PublicProfileImpl) then) =
-      __$$PublicProfileImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {String displayName, String searchId, String? iconUrl, String? shortBio});
-}
+/// Adds pattern-matching-related methods to [PublicProfile].
+extension PublicProfilePatterns on PublicProfile {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
 
-/// @nodoc
-class __$$PublicProfileImplCopyWithImpl<$Res>
-    extends _$PublicProfileCopyWithImpl<$Res, _$PublicProfileImpl>
-    implements _$$PublicProfileImplCopyWith<$Res> {
-  __$$PublicProfileImplCopyWithImpl(
-      _$PublicProfileImpl _value, $Res Function(_$PublicProfileImpl) _then)
-      : super(_value, _then);
-
-  /// Create a copy of PublicProfile
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? displayName = null,
-    Object? searchId = null,
-    Object? iconUrl = freezed,
-    Object? shortBio = freezed,
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>(
+    TResult Function(_PublicProfile value)? $default, {
+    required TResult orElse(),
   }) {
-    return _then(_$PublicProfileImpl(
-      displayName: null == displayName
-          ? _value.displayName
-          : displayName // ignore: cast_nullable_to_non_nullable
-              as String,
-      searchId: null == searchId
-          ? _value.searchId
-          : searchId // ignore: cast_nullable_to_non_nullable
-              as String,
-      iconUrl: freezed == iconUrl
-          ? _value.iconUrl
-          : iconUrl // ignore: cast_nullable_to_non_nullable
-              as String?,
-      shortBio: freezed == shortBio
-          ? _value.shortBio
-          : shortBio // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ));
+    final _that = this;
+    switch (_that) {
+      case _PublicProfile() when $default != null:
+        return $default(_that);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>(
+    TResult Function(_PublicProfile value) $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _PublicProfile():
+        return $default(_that);
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>(
+    TResult? Function(_PublicProfile value)? $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _PublicProfile() when $default != null:
+        return $default(_that);
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>(
+    TResult Function(
+      String displayName,
+      String searchId,
+      String? iconUrl,
+      String? shortBio,
+    )?
+    $default, {
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _PublicProfile() when $default != null:
+        return $default(
+          _that.displayName,
+          _that.searchId,
+          _that.iconUrl,
+          _that.shortBio,
+        );
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>(
+    TResult Function(
+      String displayName,
+      String searchId,
+      String? iconUrl,
+      String? shortBio,
+    )
+    $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _PublicProfile():
+        return $default(
+          _that.displayName,
+          _that.searchId,
+          _that.iconUrl,
+          _that.shortBio,
+        );
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>(
+    TResult? Function(
+      String displayName,
+      String searchId,
+      String? iconUrl,
+      String? shortBio,
+    )?
+    $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _PublicProfile() when $default != null:
+        return $default(
+          _that.displayName,
+          _that.searchId,
+          _that.iconUrl,
+          _that.shortBio,
+        );
+      case _:
+        return null;
+    }
   }
 }
 
 /// @nodoc
 
-class _$PublicProfileImpl implements _PublicProfile {
-  const _$PublicProfileImpl(
-      {required this.displayName,
-      required this.searchId,
-      this.iconUrl,
-      this.shortBio});
+class _PublicProfile implements PublicProfile {
+  const _PublicProfile({
+    required this.displayName,
+    required this.searchId,
+    this.iconUrl,
+    this.shortBio,
+  });
 
   @override
   final String displayName;
@@ -148,16 +329,19 @@ class _$PublicProfileImpl implements _PublicProfile {
   @override
   final String? shortBio;
 
+  /// Create a copy of PublicProfile
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  String toString() {
-    return 'PublicProfile(displayName: $displayName, searchId: $searchId, iconUrl: $iconUrl, shortBio: $shortBio)';
-  }
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  _$PublicProfileCopyWith<_PublicProfile> get copyWith =>
+      __$PublicProfileCopyWithImpl<_PublicProfile>(this, _$identity);
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$PublicProfileImpl &&
+            other is _PublicProfile &&
             (identical(other.displayName, displayName) ||
                 other.displayName == displayName) &&
             (identical(other.searchId, searchId) ||
@@ -168,75 +352,146 @@ class _$PublicProfileImpl implements _PublicProfile {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, displayName, searchId, iconUrl, shortBio);
+  int get hashCode {
+    return Object.hash(runtimeType, displayName, searchId, iconUrl, shortBio);
+  }
 
-  /// Create a copy of PublicProfile
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  @pragma('vm:prefer-inline')
-  _$$PublicProfileImplCopyWith<_$PublicProfileImpl> get copyWith =>
-      __$$PublicProfileImplCopyWithImpl<_$PublicProfileImpl>(this, _$identity);
+  String toString() {
+    return 'PublicProfile(displayName: $displayName, searchId: $searchId, iconUrl: $iconUrl, shortBio: $shortBio)';
+  }
 }
 
-abstract class _PublicProfile implements PublicProfile {
-  const factory _PublicProfile(
-      {required final String displayName,
-      required final String searchId,
-      final String? iconUrl,
-      final String? shortBio}) = _$PublicProfileImpl;
+/// @nodoc
+abstract mixin class _$PublicProfileCopyWith<$Res>
+    implements $PublicProfileCopyWith<$Res> {
+  factory _$PublicProfileCopyWith(
+    _PublicProfile value,
+    $Res Function(_PublicProfile) _then,
+  ) = __$PublicProfileCopyWithImpl;
+  @override
+  @useResult
+  $Res call({
+    String displayName,
+    String searchId,
+    String? iconUrl,
+    String? shortBio,
+  });
+}
 
-  @override
-  String get displayName;
-  @override
-  String get searchId;
-  @override
-  String? get iconUrl;
-  @override
-  String? get shortBio;
+/// @nodoc
+class __$PublicProfileCopyWithImpl<$Res>
+    implements _$PublicProfileCopyWith<$Res> {
+  __$PublicProfileCopyWithImpl(this._self, this._then);
+
+  final _PublicProfile _self;
+  final $Res Function(_PublicProfile) _then;
 
   /// Create a copy of PublicProfile
   /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$PublicProfileImplCopyWith<_$PublicProfileImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? displayName = null,
+    Object? searchId = null,
+    Object? iconUrl = freezed,
+    Object? shortBio = freezed,
+  }) {
+    return _then(
+      _PublicProfile(
+        displayName: null == displayName
+            ? _self.displayName
+            : displayName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        searchId: null == searchId
+            ? _self.searchId
+            : searchId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        iconUrl: freezed == iconUrl
+            ? _self.iconUrl
+            : iconUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        shortBio: freezed == shortBio
+            ? _self.shortBio
+            : shortBio // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
 }
 
 /// @nodoc
 mixin _$PrivateProfile {
-  String get name => throw _privateConstructorUsedError;
-  List<String> get lists => throw _privateConstructorUsedError;
-  DateTime get createdAt => throw _privateConstructorUsedError;
-  String? get fcmToken => throw _privateConstructorUsedError;
+  String get name;
+  List<String> get lists;
+  DateTime get createdAt;
+  String? get fcmToken;
 
   /// Create a copy of PrivateProfile
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
   $PrivateProfileCopyWith<PrivateProfile> get copyWith =>
-      throw _privateConstructorUsedError;
+      _$PrivateProfileCopyWithImpl<PrivateProfile>(
+        this as PrivateProfile,
+        _$identity,
+      );
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as PrivateProfile;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is PrivateProfile &&
+            (identical(other.name, _this.name) || other.name == _this.name) &&
+            const DeepCollectionEquality().equals(other.lists, _this.lists) &&
+            (identical(other.createdAt, _this.createdAt) ||
+                other.createdAt == _this.createdAt) &&
+            (identical(other.fcmToken, _this.fcmToken) ||
+                other.fcmToken == _this.fcmToken));
+  }
+
+  @override
+  int get hashCode {
+    final _this = this as PrivateProfile;
+    return Object.hash(
+      runtimeType,
+      _this.name,
+      const DeepCollectionEquality().hash(_this.lists),
+      _this.createdAt,
+      _this.fcmToken,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as PrivateProfile;
+    return 'PrivateProfile(name: ${_this.name}, lists: ${_this.lists}, createdAt: ${_this.createdAt}, fcmToken: ${_this.fcmToken})';
+  }
 }
 
 /// @nodoc
-abstract class $PrivateProfileCopyWith<$Res> {
+abstract mixin class $PrivateProfileCopyWith<$Res> {
   factory $PrivateProfileCopyWith(
-          PrivateProfile value, $Res Function(PrivateProfile) then) =
-      _$PrivateProfileCopyWithImpl<$Res, PrivateProfile>;
+    PrivateProfile value,
+    $Res Function(PrivateProfile) _then,
+  ) = _$PrivateProfileCopyWithImpl;
   @useResult
-  $Res call(
-      {String name, List<String> lists, DateTime createdAt, String? fcmToken});
+  $Res call({
+    String name,
+    List<String> lists,
+    DateTime createdAt,
+    String? fcmToken,
+  });
 }
 
 /// @nodoc
-class _$PrivateProfileCopyWithImpl<$Res, $Val extends PrivateProfile>
+class _$PrivateProfileCopyWithImpl<$Res>
     implements $PrivateProfileCopyWith<$Res> {
-  _$PrivateProfileCopyWithImpl(this._value, this._then);
+  _$PrivateProfileCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final PrivateProfile _self;
+  final $Res Function(PrivateProfile) _then;
 
   /// Create a copy of PrivateProfile
   /// with the given fields replaced by the non-null parameter values.
@@ -248,87 +503,228 @@ class _$PrivateProfileCopyWithImpl<$Res, $Val extends PrivateProfile>
     Object? createdAt = null,
     Object? fcmToken = freezed,
   }) {
-    return _then(_value.copyWith(
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      lists: null == lists
-          ? _value.lists
-          : lists // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-      createdAt: null == createdAt
-          ? _value.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-      fcmToken: freezed == fcmToken
-          ? _value.fcmToken
-          : fcmToken // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ) as $Val);
+    return _then(
+      PrivateProfile(
+        name: null == name
+            ? _self.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        lists: null == lists
+            ? _self.lists
+            : lists // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        createdAt: null == createdAt
+            ? _self.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        fcmToken: freezed == fcmToken
+            ? _self.fcmToken
+            : fcmToken // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
   }
 }
 
-/// @nodoc
-abstract class _$$PrivateProfileImplCopyWith<$Res>
-    implements $PrivateProfileCopyWith<$Res> {
-  factory _$$PrivateProfileImplCopyWith(_$PrivateProfileImpl value,
-          $Res Function(_$PrivateProfileImpl) then) =
-      __$$PrivateProfileImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {String name, List<String> lists, DateTime createdAt, String? fcmToken});
-}
+/// Adds pattern-matching-related methods to [PrivateProfile].
+extension PrivateProfilePatterns on PrivateProfile {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
 
-/// @nodoc
-class __$$PrivateProfileImplCopyWithImpl<$Res>
-    extends _$PrivateProfileCopyWithImpl<$Res, _$PrivateProfileImpl>
-    implements _$$PrivateProfileImplCopyWith<$Res> {
-  __$$PrivateProfileImplCopyWithImpl(
-      _$PrivateProfileImpl _value, $Res Function(_$PrivateProfileImpl) _then)
-      : super(_value, _then);
-
-  /// Create a copy of PrivateProfile
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? name = null,
-    Object? lists = null,
-    Object? createdAt = null,
-    Object? fcmToken = freezed,
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>(
+    TResult Function(_PrivateProfile value)? $default, {
+    required TResult orElse(),
   }) {
-    return _then(_$PrivateProfileImpl(
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      lists: null == lists
-          ? _value._lists
-          : lists // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-      createdAt: null == createdAt
-          ? _value.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-      fcmToken: freezed == fcmToken
-          ? _value.fcmToken
-          : fcmToken // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ));
+    final _that = this;
+    switch (_that) {
+      case _PrivateProfile() when $default != null:
+        return $default(_that);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>(
+    TResult Function(_PrivateProfile value) $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _PrivateProfile():
+        return $default(_that);
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>(
+    TResult? Function(_PrivateProfile value)? $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _PrivateProfile() when $default != null:
+        return $default(_that);
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>(
+    TResult Function(
+      String name,
+      List<String> lists,
+      DateTime createdAt,
+      String? fcmToken,
+    )?
+    $default, {
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _PrivateProfile() when $default != null:
+        return $default(
+          _that.name,
+          _that.lists,
+          _that.createdAt,
+          _that.fcmToken,
+        );
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>(
+    TResult Function(
+      String name,
+      List<String> lists,
+      DateTime createdAt,
+      String? fcmToken,
+    )
+    $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _PrivateProfile():
+        return $default(
+          _that.name,
+          _that.lists,
+          _that.createdAt,
+          _that.fcmToken,
+        );
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>(
+    TResult? Function(
+      String name,
+      List<String> lists,
+      DateTime createdAt,
+      String? fcmToken,
+    )?
+    $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _PrivateProfile() when $default != null:
+        return $default(
+          _that.name,
+          _that.lists,
+          _that.createdAt,
+          _that.fcmToken,
+        );
+      case _:
+        return null;
+    }
   }
 }
 
 /// @nodoc
 
-class _$PrivateProfileImpl implements _PrivateProfile {
-  const _$PrivateProfileImpl(
-      {required this.name,
-      required final List<String> lists,
-      required this.createdAt,
-      this.fcmToken})
-      : _lists = lists;
+class _PrivateProfile implements PrivateProfile {
+  const _PrivateProfile({
+    required this.name,
+    required List<String> lists,
+    required this.createdAt,
+    this.fcmToken,
+  }) : _lists = lists;
 
   @override
   final String name;
@@ -345,18 +741,21 @@ class _$PrivateProfileImpl implements _PrivateProfile {
   @override
   final String? fcmToken;
 
+  /// Create a copy of PrivateProfile
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  String toString() {
-    return 'PrivateProfile(name: $name, lists: $lists, createdAt: $createdAt, fcmToken: $fcmToken)';
-  }
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  _$PrivateProfileCopyWith<_PrivateProfile> get copyWith =>
+      __$PrivateProfileCopyWithImpl<_PrivateProfile>(this, _$identity);
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$PrivateProfileImpl &&
+            other is _PrivateProfile &&
             (identical(other.name, name) || other.name == name) &&
-            const DeepCollectionEquality().equals(other._lists, _lists) &&
+            const DeepCollectionEquality().equals(other.lists, _lists) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.fcmToken, fcmToken) ||
@@ -364,86 +763,163 @@ class _$PrivateProfileImpl implements _PrivateProfile {
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, name,
-      const DeepCollectionEquality().hash(_lists), createdAt, fcmToken);
+  int get hashCode {
+    return Object.hash(
+      runtimeType,
+      name,
+      const DeepCollectionEquality().hash(_lists),
+      createdAt,
+      fcmToken,
+    );
+  }
 
-  /// Create a copy of PrivateProfile
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  @pragma('vm:prefer-inline')
-  _$$PrivateProfileImplCopyWith<_$PrivateProfileImpl> get copyWith =>
-      __$$PrivateProfileImplCopyWithImpl<_$PrivateProfileImpl>(
-          this, _$identity);
+  String toString() {
+    return 'PrivateProfile(name: $name, lists: $lists, createdAt: $createdAt, fcmToken: $fcmToken)';
+  }
 }
 
-abstract class _PrivateProfile implements PrivateProfile {
-  const factory _PrivateProfile(
-      {required final String name,
-      required final List<String> lists,
-      required final DateTime createdAt,
-      final String? fcmToken}) = _$PrivateProfileImpl;
+/// @nodoc
+abstract mixin class _$PrivateProfileCopyWith<$Res>
+    implements $PrivateProfileCopyWith<$Res> {
+  factory _$PrivateProfileCopyWith(
+    _PrivateProfile value,
+    $Res Function(_PrivateProfile) _then,
+  ) = __$PrivateProfileCopyWithImpl;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    List<String> lists,
+    DateTime createdAt,
+    String? fcmToken,
+  });
+}
 
-  @override
-  String get name;
-  @override
-  List<String> get lists;
-  @override
-  DateTime get createdAt;
-  @override
-  String? get fcmToken;
+/// @nodoc
+class __$PrivateProfileCopyWithImpl<$Res>
+    implements _$PrivateProfileCopyWith<$Res> {
+  __$PrivateProfileCopyWithImpl(this._self, this._then);
+
+  final _PrivateProfile _self;
+  final $Res Function(_PrivateProfile) _then;
 
   /// Create a copy of PrivateProfile
   /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$PrivateProfileImplCopyWith<_$PrivateProfileImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? name = null,
+    Object? lists = null,
+    Object? createdAt = null,
+    Object? fcmToken = freezed,
+  }) {
+    return _then(
+      _PrivateProfile(
+        name: null == name
+            ? _self.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        lists: null == lists
+            ? _self._lists
+            : lists // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        createdAt: null == createdAt
+            ? _self.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        fcmToken: freezed == fcmToken
+            ? _self.fcmToken
+            : fcmToken // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
 }
 
 /// @nodoc
 mixin _$UserProfile {
-  String get id => throw _privateConstructorUsedError;
-  PublicProfile get publicProfile => throw _privateConstructorUsedError;
-  PrivateProfile get privateProfile => throw _privateConstructorUsedError;
-  List<String> get friends => throw _privateConstructorUsedError;
-  List<String> get groups => throw _privateConstructorUsedError;
-  String? get fcmToken => throw _privateConstructorUsedError;
+  String get id;
+  PublicProfile get publicProfile;
+  PrivateProfile get privateProfile;
+  List<String> get friends;
+  List<String> get groups;
+  String? get fcmToken;
 
   /// Create a copy of UserProfile
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
   $UserProfileCopyWith<UserProfile> get copyWith =>
-      throw _privateConstructorUsedError;
+      _$UserProfileCopyWithImpl<UserProfile>(this as UserProfile, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    final _this = this as UserProfile;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is UserProfile &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.publicProfile, _this.publicProfile) ||
+                other.publicProfile == _this.publicProfile) &&
+            (identical(other.privateProfile, _this.privateProfile) ||
+                other.privateProfile == _this.privateProfile) &&
+            const DeepCollectionEquality().equals(
+              other.friends,
+              _this.friends,
+            ) &&
+            const DeepCollectionEquality().equals(other.groups, _this.groups) &&
+            (identical(other.fcmToken, _this.fcmToken) ||
+                other.fcmToken == _this.fcmToken));
+  }
+
+  @override
+  int get hashCode {
+    final _this = this as UserProfile;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.publicProfile,
+      _this.privateProfile,
+      const DeepCollectionEquality().hash(_this.friends),
+      const DeepCollectionEquality().hash(_this.groups),
+      _this.fcmToken,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as UserProfile;
+    return 'UserProfile(id: ${_this.id}, publicProfile: ${_this.publicProfile}, privateProfile: ${_this.privateProfile}, friends: ${_this.friends}, groups: ${_this.groups}, fcmToken: ${_this.fcmToken})';
+  }
 }
 
 /// @nodoc
-abstract class $UserProfileCopyWith<$Res> {
+abstract mixin class $UserProfileCopyWith<$Res> {
   factory $UserProfileCopyWith(
-          UserProfile value, $Res Function(UserProfile) then) =
-      _$UserProfileCopyWithImpl<$Res, UserProfile>;
+    UserProfile value,
+    $Res Function(UserProfile) _then,
+  ) = _$UserProfileCopyWithImpl;
   @useResult
-  $Res call(
-      {String id,
-      PublicProfile publicProfile,
-      PrivateProfile privateProfile,
-      List<String> friends,
-      List<String> groups,
-      String? fcmToken});
+  $Res call({
+    String id,
+    PublicProfile publicProfile,
+    PrivateProfile privateProfile,
+    List<String> friends,
+    List<String> groups,
+    String? fcmToken,
+  });
 
   $PublicProfileCopyWith<$Res> get publicProfile;
   $PrivateProfileCopyWith<$Res> get privateProfile;
 }
 
 /// @nodoc
-class _$UserProfileCopyWithImpl<$Res, $Val extends UserProfile>
-    implements $UserProfileCopyWith<$Res> {
-  _$UserProfileCopyWithImpl(this._value, this._then);
+class _$UserProfileCopyWithImpl<$Res> implements $UserProfileCopyWith<$Res> {
+  _$UserProfileCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final UserProfile _self;
+  final $Res Function(UserProfile) _then;
 
   /// Create a copy of UserProfile
   /// with the given fields replaced by the non-null parameter values.
@@ -457,32 +933,34 @@ class _$UserProfileCopyWithImpl<$Res, $Val extends UserProfile>
     Object? groups = null,
     Object? fcmToken = freezed,
   }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      publicProfile: null == publicProfile
-          ? _value.publicProfile
-          : publicProfile // ignore: cast_nullable_to_non_nullable
-              as PublicProfile,
-      privateProfile: null == privateProfile
-          ? _value.privateProfile
-          : privateProfile // ignore: cast_nullable_to_non_nullable
-              as PrivateProfile,
-      friends: null == friends
-          ? _value.friends
-          : friends // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-      groups: null == groups
-          ? _value.groups
-          : groups // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-      fcmToken: freezed == fcmToken
-          ? _value.fcmToken
-          : fcmToken // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ) as $Val);
+    return _then(
+      UserProfile(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        publicProfile: null == publicProfile
+            ? _self.publicProfile
+            : publicProfile // ignore: cast_nullable_to_non_nullable
+                  as PublicProfile,
+        privateProfile: null == privateProfile
+            ? _self.privateProfile
+            : privateProfile // ignore: cast_nullable_to_non_nullable
+                  as PrivateProfile,
+        friends: null == friends
+            ? _self.friends
+            : friends // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        groups: null == groups
+            ? _self.groups
+            : groups // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        fcmToken: freezed == fcmToken
+            ? _self.fcmToken
+            : fcmToken // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
   }
 
   /// Create a copy of UserProfile
@@ -490,8 +968,8 @@ class _$UserProfileCopyWithImpl<$Res, $Val extends UserProfile>
   @override
   @pragma('vm:prefer-inline')
   $PublicProfileCopyWith<$Res> get publicProfile {
-    return $PublicProfileCopyWith<$Res>(_value.publicProfile, (value) {
-      return _then(_value.copyWith(publicProfile: value) as $Val);
+    return $PublicProfileCopyWith<$Res>(_self.publicProfile, (value) {
+      return _then(_self.copyWith(publicProfile: value));
     });
   }
 
@@ -500,95 +978,226 @@ class _$UserProfileCopyWithImpl<$Res, $Val extends UserProfile>
   @override
   @pragma('vm:prefer-inline')
   $PrivateProfileCopyWith<$Res> get privateProfile {
-    return $PrivateProfileCopyWith<$Res>(_value.privateProfile, (value) {
-      return _then(_value.copyWith(privateProfile: value) as $Val);
+    return $PrivateProfileCopyWith<$Res>(_self.privateProfile, (value) {
+      return _then(_self.copyWith(privateProfile: value));
     });
   }
 }
 
-/// @nodoc
-abstract class _$$UserProfileImplCopyWith<$Res>
-    implements $UserProfileCopyWith<$Res> {
-  factory _$$UserProfileImplCopyWith(
-          _$UserProfileImpl value, $Res Function(_$UserProfileImpl) then) =
-      __$$UserProfileImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {String id,
+/// Adds pattern-matching-related methods to [UserProfile].
+extension UserProfilePatterns on UserProfile {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>(
+    TResult Function(_UserProfile value)? $default, {
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _UserProfile() when $default != null:
+        return $default(_that);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>(
+    TResult Function(_UserProfile value) $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _UserProfile():
+        return $default(_that);
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>(
+    TResult? Function(_UserProfile value)? $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _UserProfile() when $default != null:
+        return $default(_that);
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>(
+    TResult Function(
+      String id,
       PublicProfile publicProfile,
       PrivateProfile privateProfile,
       List<String> friends,
       List<String> groups,
-      String? fcmToken});
-
-  @override
-  $PublicProfileCopyWith<$Res> get publicProfile;
-  @override
-  $PrivateProfileCopyWith<$Res> get privateProfile;
-}
-
-/// @nodoc
-class __$$UserProfileImplCopyWithImpl<$Res>
-    extends _$UserProfileCopyWithImpl<$Res, _$UserProfileImpl>
-    implements _$$UserProfileImplCopyWith<$Res> {
-  __$$UserProfileImplCopyWithImpl(
-      _$UserProfileImpl _value, $Res Function(_$UserProfileImpl) _then)
-      : super(_value, _then);
-
-  /// Create a copy of UserProfile
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? publicProfile = null,
-    Object? privateProfile = null,
-    Object? friends = null,
-    Object? groups = null,
-    Object? fcmToken = freezed,
+      String? fcmToken,
+    )?
+    $default, {
+    required TResult orElse(),
   }) {
-    return _then(_$UserProfileImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      publicProfile: null == publicProfile
-          ? _value.publicProfile
-          : publicProfile // ignore: cast_nullable_to_non_nullable
-              as PublicProfile,
-      privateProfile: null == privateProfile
-          ? _value.privateProfile
-          : privateProfile // ignore: cast_nullable_to_non_nullable
-              as PrivateProfile,
-      friends: null == friends
-          ? _value._friends
-          : friends // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-      groups: null == groups
-          ? _value._groups
-          : groups // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-      fcmToken: freezed == fcmToken
-          ? _value.fcmToken
-          : fcmToken // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ));
+    final _that = this;
+    switch (_that) {
+      case _UserProfile() when $default != null:
+        return $default(
+          _that.id,
+          _that.publicProfile,
+          _that.privateProfile,
+          _that.friends,
+          _that.groups,
+          _that.fcmToken,
+        );
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>(
+    TResult Function(
+      String id,
+      PublicProfile publicProfile,
+      PrivateProfile privateProfile,
+      List<String> friends,
+      List<String> groups,
+      String? fcmToken,
+    )
+    $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _UserProfile():
+        return $default(
+          _that.id,
+          _that.publicProfile,
+          _that.privateProfile,
+          _that.friends,
+          _that.groups,
+          _that.fcmToken,
+        );
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>(
+    TResult? Function(
+      String id,
+      PublicProfile publicProfile,
+      PrivateProfile privateProfile,
+      List<String> friends,
+      List<String> groups,
+      String? fcmToken,
+    )?
+    $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _UserProfile() when $default != null:
+        return $default(
+          _that.id,
+          _that.publicProfile,
+          _that.privateProfile,
+          _that.friends,
+          _that.groups,
+          _that.fcmToken,
+        );
+      case _:
+        return null;
+    }
   }
 }
 
 /// @nodoc
 
-class _$UserProfileImpl implements _UserProfile {
-  const _$UserProfileImpl(
-      {required this.id,
-      required this.publicProfile,
-      required this.privateProfile,
-      required final List<String> friends,
-      required final List<String> groups,
-      this.fcmToken})
-      : _friends = friends,
-        _groups = groups;
+class _UserProfile implements UserProfile {
+  const _UserProfile({
+    required this.id,
+    required this.publicProfile,
+    required this.privateProfile,
+    required List<String> friends,
+    required List<String> groups,
+    this.fcmToken,
+  }) : _friends = friends,
+       _groups = groups;
 
   @override
   final String id;
@@ -615,72 +1224,139 @@ class _$UserProfileImpl implements _UserProfile {
   @override
   final String? fcmToken;
 
+  /// Create a copy of UserProfile
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  String toString() {
-    return 'UserProfile(id: $id, publicProfile: $publicProfile, privateProfile: $privateProfile, friends: $friends, groups: $groups, fcmToken: $fcmToken)';
-  }
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  _$UserProfileCopyWith<_UserProfile> get copyWith =>
+      __$UserProfileCopyWithImpl<_UserProfile>(this, _$identity);
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$UserProfileImpl &&
+            other is _UserProfile &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.publicProfile, publicProfile) ||
                 other.publicProfile == publicProfile) &&
             (identical(other.privateProfile, privateProfile) ||
                 other.privateProfile == privateProfile) &&
-            const DeepCollectionEquality().equals(other._friends, _friends) &&
-            const DeepCollectionEquality().equals(other._groups, _groups) &&
+            const DeepCollectionEquality().equals(other.friends, _friends) &&
+            const DeepCollectionEquality().equals(other.groups, _groups) &&
             (identical(other.fcmToken, fcmToken) ||
                 other.fcmToken == fcmToken));
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode {
+    return Object.hash(
       runtimeType,
       id,
       publicProfile,
       privateProfile,
       const DeepCollectionEquality().hash(_friends),
       const DeepCollectionEquality().hash(_groups),
-      fcmToken);
+      fcmToken,
+    );
+  }
 
-  /// Create a copy of UserProfile
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  @pragma('vm:prefer-inline')
-  _$$UserProfileImplCopyWith<_$UserProfileImpl> get copyWith =>
-      __$$UserProfileImplCopyWithImpl<_$UserProfileImpl>(this, _$identity);
+  String toString() {
+    return 'UserProfile(id: $id, publicProfile: $publicProfile, privateProfile: $privateProfile, friends: $friends, groups: $groups, fcmToken: $fcmToken)';
+  }
 }
 
-abstract class _UserProfile implements UserProfile {
-  const factory _UserProfile(
-      {required final String id,
-      required final PublicProfile publicProfile,
-      required final PrivateProfile privateProfile,
-      required final List<String> friends,
-      required final List<String> groups,
-      final String? fcmToken}) = _$UserProfileImpl;
+/// @nodoc
+abstract mixin class _$UserProfileCopyWith<$Res>
+    implements $UserProfileCopyWith<$Res> {
+  factory _$UserProfileCopyWith(
+    _UserProfile value,
+    $Res Function(_UserProfile) _then,
+  ) = __$UserProfileCopyWithImpl;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    PublicProfile publicProfile,
+    PrivateProfile privateProfile,
+    List<String> friends,
+    List<String> groups,
+    String? fcmToken,
+  });
 
   @override
-  String get id;
+  $PublicProfileCopyWith<$Res> get publicProfile;
   @override
-  PublicProfile get publicProfile;
-  @override
-  PrivateProfile get privateProfile;
-  @override
-  List<String> get friends;
-  @override
-  List<String> get groups;
-  @override
-  String? get fcmToken;
+  $PrivateProfileCopyWith<$Res> get privateProfile;
+}
+
+/// @nodoc
+class __$UserProfileCopyWithImpl<$Res> implements _$UserProfileCopyWith<$Res> {
+  __$UserProfileCopyWithImpl(this._self, this._then);
+
+  final _UserProfile _self;
+  final $Res Function(_UserProfile) _then;
 
   /// Create a copy of UserProfile
   /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$UserProfileImplCopyWith<_$UserProfileImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? id = null,
+    Object? publicProfile = null,
+    Object? privateProfile = null,
+    Object? friends = null,
+    Object? groups = null,
+    Object? fcmToken = freezed,
+  }) {
+    return _then(
+      _UserProfile(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        publicProfile: null == publicProfile
+            ? _self.publicProfile
+            : publicProfile // ignore: cast_nullable_to_non_nullable
+                  as PublicProfile,
+        privateProfile: null == privateProfile
+            ? _self.privateProfile
+            : privateProfile // ignore: cast_nullable_to_non_nullable
+                  as PrivateProfile,
+        friends: null == friends
+            ? _self._friends
+            : friends // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        groups: null == groups
+            ? _self._groups
+            : groups // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        fcmToken: freezed == fcmToken
+            ? _self.fcmToken
+            : fcmToken // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+
+  /// Create a copy of UserProfile
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $PublicProfileCopyWith<$Res> get publicProfile {
+    return $PublicProfileCopyWith<$Res>(_self.publicProfile, (value) {
+      return _then(_self.copyWith(publicProfile: value));
+    });
+  }
+
+  /// Create a copy of UserProfile
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $PrivateProfileCopyWith<$Res> get privateProfile {
+    return $PrivateProfileCopyWith<$Res>(_self.privateProfile, (value) {
+      return _then(_self.copyWith(privateProfile: value));
+    });
+  }
 }

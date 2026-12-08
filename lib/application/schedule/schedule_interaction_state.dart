@@ -5,7 +5,7 @@ import 'package:lakiite/domain/entity/schedule_comment.dart';
 part 'schedule_interaction_state.freezed.dart';
 
 @freezed
-class ScheduleInteractionState with _$ScheduleInteractionState {
+abstract class ScheduleInteractionState with _$ScheduleInteractionState {
   const factory ScheduleInteractionState({
     @Default([]) List<ScheduleReaction> reactions,
     @Default([]) List<ScheduleComment> comments,
@@ -17,9 +17,9 @@ class ScheduleInteractionState with _$ScheduleInteractionState {
 
   ScheduleReaction? getUserReaction(String userId) {
     return reactions.cast<ScheduleReaction?>().firstWhere(
-          (reaction) => reaction?.userId == userId,
-          orElse: () => null,
-        );
+      (reaction) => reaction?.userId == userId,
+      orElse: () => null,
+    );
   }
 
   Map<ReactionType, int> get reactionCounts {

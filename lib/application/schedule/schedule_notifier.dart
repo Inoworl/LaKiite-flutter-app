@@ -1,5 +1,6 @@
 import 'dart:async';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lakiite/app/di/providers.dart';
 import 'package:lakiite/application/auth/auth_notifier.dart';
 import 'package:lakiite/application/auth/auth_state.dart';
@@ -7,10 +8,13 @@ import 'package:lakiite/application/schedule/schedule_state.dart';
 import 'package:lakiite/domain/entity/schedule.dart';
 import 'package:lakiite/utils/logger.dart';
 
-part 'schedule_notifier.g.dart';
+final scheduleNotifierProvider =
+    AsyncNotifierProvider.autoDispose<ScheduleNotifier, ScheduleState>(
+      ScheduleNotifier.new,
+      name: 'scheduleNotifierProvider',
+    );
 
 /// スケジュール状態を管理するNotifierクラス
-@riverpod
 class ScheduleNotifier extends AutoDisposeAsyncNotifier<ScheduleState> {
   // State management
   StreamSubscription<List<Schedule>>? _scheduleSubscription;
@@ -115,8 +119,9 @@ class ScheduleNotifier extends AutoDisposeAsyncNotifier<ScheduleState> {
         state = const AsyncValue.loading();
       }
 
-      final stream =
-          ref.read(scheduleRepositoryProvider).watchUserSchedules(userId);
+      final stream = ref
+          .read(scheduleRepositoryProvider)
+          .watchUserSchedules(userId);
 
       // エラー発生時の再試行カウンター
       int retryCount = 0;
@@ -139,7 +144,7 @@ class ScheduleNotifier extends AutoDisposeAsyncNotifier<ScheduleState> {
           final errorText = error.toString();
           final isPermissionOrAuthError =
               errorText.contains('permission-denied') ||
-                  errorText.contains('User not authenticated');
+              errorText.contains('User not authenticated');
 
           if (isPermissionOrAuthError) {
             AppLogger.warning('ScheduleNotifier: 認証解除後の購読エラーとして処理を終了します');
@@ -180,7 +185,7 @@ class ScheduleNotifier extends AutoDisposeAsyncNotifier<ScheduleState> {
                     final retryErrorText = retryError.toString();
                     final isPermissionOrAuthRetryError =
                         retryErrorText.contains('permission-denied') ||
-                            retryErrorText.contains('User not authenticated');
+                        retryErrorText.contains('User not authenticated');
                     if (isPermissionOrAuthRetryError) {
                       AppLogger.warning(
                         'ScheduleNotifier: 認証解除後の再試行エラーとして処理を終了します',
@@ -354,7 +359,7 @@ class ScheduleNotifier extends AutoDisposeAsyncNotifier<ScheduleState> {
           final errorText = error.toString();
           final isPermissionOrAuthError =
               errorText.contains('permission-denied') ||
-                  errorText.contains('User not authenticated');
+              errorText.contains('User not authenticated');
           if (isPermissionOrAuthError) {
             AppLogger.warning('ScheduleNotifier: 認証解除後の月別購読エラーとして処理を終了します');
             _stopWatchingSchedules(resetState: true);
@@ -442,7 +447,7 @@ class ScheduleNotifier extends AutoDisposeAsyncNotifier<ScheduleState> {
           final errorText = error.toString();
           final isPermissionOrAuthError =
               errorText.contains('permission-denied') ||
-                  errorText.contains('User not authenticated');
+              errorText.contains('User not authenticated');
           _preloadingMonths.remove(monthKey);
           if (isPermissionOrAuthError) {
             subscription?.cancel();
@@ -525,11 +530,14 @@ class ScheduleNotifier extends AutoDisposeAsyncNotifier<ScheduleState> {
       );
 
       AppLogger.debug('ScheduleNotifier: Sending schedule to ScheduleManager');
-      final createdSchedule =
-          await ref.read(scheduleManagerProvider).createSchedule(schedule);
+      final createdSchedule = await ref
+          .read(scheduleManagerProvider)
+          .createSchedule(schedule);
       final recipientIds = createdSchedule.visibleTo.toSet()
         ..remove(createdSchedule.ownerId);
-      ref.read(growthAnalyticsProvider).trackScheduleCreated(
+      ref
+          .read(growthAnalyticsProvider)
+          .trackScheduleCreated(
             recipientCount: recipientIds.length,
             sharedListCount: createdSchedule.sharedLists.toSet().length,
             isAllDay: createdSchedule.isAllDay,

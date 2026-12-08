@@ -6,8 +6,8 @@ part of 'schedule_comment.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-ScheduleComment _$ScheduleCommentFromJson(Map<String, dynamic> json) =>
-    ScheduleComment(
+_ScheduleComment _$ScheduleCommentFromJson(Map<String, dynamic> json) =>
+    _ScheduleComment(
       id: json['id'] as String,
       userId: json['userId'] as String,
       content: json['content'] as String,
@@ -15,12 +15,12 @@ ScheduleComment _$ScheduleCommentFromJson(Map<String, dynamic> json) =>
       updatedAt: json['updatedAt'] == null
           ? null
           : DateTime.parse(json['updatedAt'] as String),
-      isEdited: json['isEdited'] as bool,
+      isEdited: json['isEdited'] as bool? ?? false,
       userDisplayName: json['userDisplayName'] as String?,
       userPhotoUrl: json['userPhotoUrl'] as String?,
     );
 
-Map<String, dynamic> _$ScheduleCommentToJson(ScheduleComment instance) =>
+Map<String, dynamic> _$ScheduleCommentToJson(_ScheduleComment instance) =>
     <String, dynamic>{
       'id': instance.id,
       'userId': instance.userId,

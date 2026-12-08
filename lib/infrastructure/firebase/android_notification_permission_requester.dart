@@ -2,8 +2,8 @@ typedef AndroidNotificationPermissionRequest = Future<bool?> Function();
 
 class AndroidNotificationPermissionRequester {
   const AndroidNotificationPermissionRequester({
-    required AndroidNotificationPermissionRequest requestPermission,
-  }) : _requestPermission = requestPermission;
+    required this._requestPermission,
+  });
 
   final AndroidNotificationPermissionRequest _requestPermission;
 

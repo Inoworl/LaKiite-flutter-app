@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+
 import '../value/user_id.dart';
 import '../service/user_id_generator.dart';
 
@@ -18,7 +19,7 @@ class UserIdConverter implements JsonConverter<UserId, String> {
 
 /// ユーザーの公開情報を表現するモデルクラス
 @freezed
-class PublicUserModel with _$PublicUserModel {
+abstract class PublicUserModel with _$PublicUserModel {
   const factory PublicUserModel({
     required String id,
     required String displayName,
@@ -35,7 +36,7 @@ class PublicUserModel with _$PublicUserModel {
 
 /// ユーザーの非公開情報を表現するモデルクラス
 @freezed
-class PrivateUserModel with _$PrivateUserModel {
+abstract class PrivateUserModel with _$PrivateUserModel {
   const factory PrivateUserModel({
     required String id,
     required String name,
@@ -54,7 +55,7 @@ class PrivateUserModel with _$PrivateUserModel {
 
 /// ユーザー情報を表現するモデルクラス
 @freezed
-class UserModel with _$UserModel {
+abstract class UserModel with _$UserModel {
   const factory UserModel({
     required PublicUserModel publicProfile,
     required PrivateUserModel privateProfile,

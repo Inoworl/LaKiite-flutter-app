@@ -15,7 +15,7 @@ part 'list_state.freezed.dart';
 /// - [freezed]パッケージによるイミュータブルな状態管理
 /// - Union型による型安全な状態遷移
 @freezed
-class ListState with _$ListState {
+sealed class ListState with _$ListState {
   /// 初期状態を表すファクトリーメソッド
   ///
   /// 用途:

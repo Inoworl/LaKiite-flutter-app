@@ -6,9 +6,8 @@ part of 'user.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$PublicUserModelImpl _$$PublicUserModelImplFromJson(
-        Map<String, dynamic> json) =>
-    _$PublicUserModelImpl(
+_PublicUserModel _$PublicUserModelFromJson(Map<String, dynamic> json) =>
+    _PublicUserModel(
       id: json['id'] as String,
       displayName: json['displayName'] as String,
       searchId: const UserIdConverter().fromJson(json['searchId'] as String),
@@ -16,8 +15,7 @@ _$PublicUserModelImpl _$$PublicUserModelImplFromJson(
       shortBio: json['shortBio'] as String?,
     );
 
-Map<String, dynamic> _$$PublicUserModelImplToJson(
-        _$PublicUserModelImpl instance) =>
+Map<String, dynamic> _$PublicUserModelToJson(_PublicUserModel instance) =>
     <String, dynamic>{
       'id': instance.id,
       'displayName': instance.displayName,
@@ -26,22 +24,19 @@ Map<String, dynamic> _$$PublicUserModelImplToJson(
       'shortBio': instance.shortBio,
     };
 
-_$PrivateUserModelImpl _$$PrivateUserModelImplFromJson(
-        Map<String, dynamic> json) =>
-    _$PrivateUserModelImpl(
-      id: json['id'] as String,
-      name: json['name'] as String,
-      friends:
-          (json['friends'] as List<dynamic>).map((e) => e as String).toList(),
-      groups:
-          (json['groups'] as List<dynamic>).map((e) => e as String).toList(),
-      lists: (json['lists'] as List<dynamic>).map((e) => e as String).toList(),
-      createdAt: DateTime.parse(json['createdAt'] as String),
-      fcmToken: json['fcmToken'] as String?,
-    );
+_PrivateUserModel _$PrivateUserModelFromJson(
+  Map<String, dynamic> json,
+) => _PrivateUserModel(
+  id: json['id'] as String,
+  name: json['name'] as String,
+  friends: (json['friends'] as List<dynamic>).map((e) => e as String).toList(),
+  groups: (json['groups'] as List<dynamic>).map((e) => e as String).toList(),
+  lists: (json['lists'] as List<dynamic>).map((e) => e as String).toList(),
+  createdAt: DateTime.parse(json['createdAt'] as String),
+  fcmToken: json['fcmToken'] as String?,
+);
 
-Map<String, dynamic> _$$PrivateUserModelImplToJson(
-        _$PrivateUserModelImpl instance) =>
+Map<String, dynamic> _$PrivateUserModelToJson(_PrivateUserModel instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
@@ -52,15 +47,16 @@ Map<String, dynamic> _$$PrivateUserModelImplToJson(
       'fcmToken': instance.fcmToken,
     };
 
-_$UserModelImpl _$$UserModelImplFromJson(Map<String, dynamic> json) =>
-    _$UserModelImpl(
-      publicProfile: PublicUserModel.fromJson(
-          json['publicProfile'] as Map<String, dynamic>),
-      privateProfile: PrivateUserModel.fromJson(
-          json['privateProfile'] as Map<String, dynamic>),
-    );
+_UserModel _$UserModelFromJson(Map<String, dynamic> json) => _UserModel(
+  publicProfile: PublicUserModel.fromJson(
+    json['publicProfile'] as Map<String, dynamic>,
+  ),
+  privateProfile: PrivateUserModel.fromJson(
+    json['privateProfile'] as Map<String, dynamic>,
+  ),
+);
 
-Map<String, dynamic> _$$UserModelImplToJson(_$UserModelImpl instance) =>
+Map<String, dynamic> _$UserModelToJson(_UserModel instance) =>
     <String, dynamic>{
       'publicProfile': instance.publicProfile,
       'privateProfile': instance.privateProfile,

@@ -5,10 +5,9 @@ import '../../domain/entity/notification.dart';
 /// 友達申請通知の承認に伴う業務処理を担うUseCase。
 class AcceptFriendRequestUseCase {
   const AcceptFriendRequestUseCase({
-    required INotificationRepository notificationRepository,
-    required IGrowthAnalytics growthAnalytics,
-  })  : _notificationRepository = notificationRepository,
-        _growthAnalytics = growthAnalytics;
+    required this._notificationRepository,
+    required this._growthAnalytics,
+  });
 
   final INotificationRepository _notificationRepository;
   final IGrowthAnalytics _growthAnalytics;
@@ -17,8 +16,9 @@ class AcceptFriendRequestUseCase {
   ///
   /// フレンド関係の更新は Cloud Functions の通知ステータス更新トリガーに任せる。
   Future<void> execute(String notificationId) async {
-    final notification =
-        await _notificationRepository.getNotification(notificationId);
+    final notification = await _notificationRepository.getNotification(
+      notificationId,
+    );
     if (notification == null) {
       throw Exception('Notification not found');
     }
@@ -26,8 +26,9 @@ class AcceptFriendRequestUseCase {
       throw StateError('Notification is not a friend request');
     }
 
-    final didAccept =
-        await _notificationRepository.acceptNotification(notificationId);
+    final didAccept = await _notificationRepository.acceptNotification(
+      notificationId,
+    );
     if (didAccept) {
       _growthAnalytics.trackFriendRequestAccepted();
     }

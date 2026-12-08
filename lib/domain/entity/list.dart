@@ -17,7 +17,7 @@ part 'list.g.dart';
 /// - アイコンURL（任意）
 /// - リストの説明（任意）
 @freezed
-class UserList with _$UserList {
+abstract class UserList with _$UserList {
   /// UserListのコンストラクタ
   ///
   /// [id] リストの一意識別子

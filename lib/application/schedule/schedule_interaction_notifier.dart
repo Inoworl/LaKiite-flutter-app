@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:lakiite/domain/entity/schedule_reaction.dart';
 import 'package:lakiite/domain/entity/schedule_comment.dart';
@@ -9,22 +10,23 @@ import 'package:lakiite/application/auth/auth_notifier.dart';
 import 'package:lakiite/application/schedule/schedule_interaction_state.dart';
 import 'package:lakiite/utils/logger.dart';
 import 'package:lakiite/application/notification/notification_notifier.dart';
+
 import '../../infrastructure/firebase/push_notification_sender.dart';
 
 final scheduleInteractionNotifierProvider = StateNotifierProvider.autoDispose
     .family<ScheduleInteractionNotifier, ScheduleInteractionState, String>((
-  ref,
-  scheduleId,
-) {
-  ref.watch(repositorySessionKeyProvider);
+      ref,
+      scheduleId,
+    ) {
+      ref.watch(repositorySessionKeyProvider);
 
-  return ScheduleInteractionNotifier(
-    ref.watch(scheduleInteractionRepositoryProvider),
-    scheduleId,
-    ref,
-    pushNotificationSender: ref.watch(pushNotificationSenderProvider),
-  );
-});
+      return ScheduleInteractionNotifier(
+        ref.watch(scheduleInteractionRepositoryProvider),
+        scheduleId,
+        ref,
+        pushNotificationSender: ref.watch(pushNotificationSenderProvider),
+      );
+    });
 
 class ScheduleInteractionNotifier
     extends StateNotifier<ScheduleInteractionState> {
@@ -33,9 +35,8 @@ class ScheduleInteractionNotifier
     this._scheduleId,
     this._ref, {
     PushNotificationSender? pushNotificationSender,
-    bool enablePushNotifications = true,
-  })  : _enablePushNotifications = enablePushNotifications,
-        super(const ScheduleInteractionState()) {
+    this._enablePushNotifications = true,
+  }) : super(const ScheduleInteractionState()) {
     if (_enablePushNotifications) {
       _pushNotificationSender =
           pushNotificationSender ?? PushNotificationSender();
@@ -62,27 +63,31 @@ class ScheduleInteractionNotifier
         throw Exception('User not authenticated');
       }
 
-      _reactionsSubscription = _repository.watchReactions(_scheduleId).listen(
-        (reactions) {
-          if (!mounted) return;
-          state = state.copyWith(reactions: reactions);
-        },
-        onError: (error) {
-          if (!mounted) return;
-          state = state.copyWith(error: error.toString());
-        },
-      );
+      _reactionsSubscription = _repository
+          .watchReactions(_scheduleId)
+          .listen(
+            (reactions) {
+              if (!mounted) return;
+              state = state.copyWith(reactions: reactions);
+            },
+            onError: (error) {
+              if (!mounted) return;
+              state = state.copyWith(error: error.toString());
+            },
+          );
 
-      _commentsSubscription = _repository.watchComments(_scheduleId).listen(
-        (comments) {
-          if (!mounted) return;
-          state = state.copyWith(comments: comments);
-        },
-        onError: (error) {
-          if (!mounted) return;
-          state = state.copyWith(error: error.toString());
-        },
-      );
+      _commentsSubscription = _repository
+          .watchComments(_scheduleId)
+          .listen(
+            (comments) {
+              if (!mounted) return;
+              state = state.copyWith(comments: comments);
+            },
+            onError: (error) {
+              if (!mounted) return;
+              state = state.copyWith(error: error.toString());
+            },
+          );
     } catch (e) {
       AppLogger.error('Error initializing subscriptions: $e');
       if (mounted) {
@@ -103,8 +108,9 @@ class ScheduleInteractionNotifier
 
       state = state.copyWith(isLoading: true, error: null);
 
-      final scheduleStream =
-          _ref.read(scheduleRepositoryProvider).watchSchedule(_scheduleId);
+      final scheduleStream = _ref
+          .read(scheduleRepositoryProvider)
+          .watchSchedule(_scheduleId);
       final schedule = await scheduleStream.first;
       if (!mounted) {
         return;
@@ -136,8 +142,9 @@ class ScheduleInteractionNotifier
           await _repository.removeReaction(_scheduleId, userId);
 
           final latestReactions = state.reactions;
-          final updatedReactions =
-              latestReactions.where((r) => r.userId != userId).toList();
+          final updatedReactions = latestReactions
+              .where((r) => r.userId != userId)
+              .toList();
           AppLogger.debug(
             'Optimistically updating state after removing reaction: ${updatedReactions.length} reactions',
           );
@@ -154,7 +161,9 @@ class ScheduleInteractionNotifier
             userId,
             type,
           );
-          _ref.read(growthAnalyticsProvider).trackScheduleReactionSent(
+          _ref
+              .read(growthAnalyticsProvider)
+              .trackScheduleReactionSent(
                 reactionType: type,
                 changeKind: ReactionChangeKind.changed,
               );
@@ -220,7 +229,9 @@ class ScheduleInteractionNotifier
           userId,
           type,
         );
-        _ref.read(growthAnalyticsProvider).trackScheduleReactionSent(
+        _ref
+            .read(growthAnalyticsProvider)
+            .trackScheduleReactionSent(
               reactionType: type,
               changeKind: ReactionChangeKind.added,
             );
@@ -292,8 +303,9 @@ class ScheduleInteractionNotifier
     try {
       state = state.copyWith(isLoading: true, error: null);
 
-      final scheduleStream =
-          _ref.read(scheduleRepositoryProvider).watchSchedule(_scheduleId);
+      final scheduleStream = _ref
+          .read(scheduleRepositoryProvider)
+          .watchSchedule(_scheduleId);
       final schedule = await scheduleStream.first;
       if (!mounted) {
         return;

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 env:
-  FLUTTER_VERSION: "3.41.5"
+  FLUTTER_VERSION: "3.47.9"
   FIREBASE_EMULATOR_PROJECT_ID: demo-lakiite-emulator-test
 
 concurrency:
@@ -109,7 +109,7 @@ jobs:
       - name: Install Flutter dependencies
         run: |
           flutter pub get
-          flutter packages pub run build_runner build --delete-conflicting-outputs
+          dart run build_runner build
 
       - name: Run Android integration test
         timeout-minutes: 45
@@ -235,7 +235,7 @@ jobs:
       - name: Install Flutter dependencies
         run: |
           flutter pub get
-          flutter packages pub run build_runner build --delete-conflicting-outputs
+          dart run build_runner build
 
       - name: Boot iOS simulator
         run: |

@@ -4,7 +4,7 @@ part 'schedule_like.freezed.dart';
 part 'schedule_like.g.dart';
 
 @freezed
-class ScheduleLike with _$ScheduleLike {
+abstract class ScheduleLike with _$ScheduleLike {
   const factory ScheduleLike({
     required String id,
     required String scheduleId,

@@ -1,8 +1,12 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart';
+
 import 'dart:io';
+
 import '../../domain/interfaces/i_auth_repository.dart';
 import '../../domain/interfaces/i_growth_analytics.dart';
 import '../../domain/entity/user.dart';
@@ -13,7 +17,11 @@ import '../../utils/logger.dart';
 import '../../utils/webview_monitor.dart';
 import 'auth_state.dart';
 
-part 'auth_notifier.g.dart';
+final authNotifierProvider =
+    AsyncNotifierProvider.autoDispose<AuthNotifier, AuthState>(
+      AuthNotifier.new,
+      name: 'authNotifierProvider',
+    );
 
 /// 認証リポジトリのグローバルプロバイダー
 ///
@@ -63,8 +71,7 @@ final authImageCacheClearerProvider = Provider<void Function()>((ref) {
 ///
 /// 依存:
 /// - [authRepositoryProvider] 認証操作用
-@riverpod
-class AuthNotifier extends _$AuthNotifier {
+class AuthNotifier extends AutoDisposeAsyncNotifier<AuthState> {
   UserFcmTokenService? _fcmTokenService;
 
   @override
@@ -180,9 +187,9 @@ class AuthNotifier extends _$AuthNotifier {
         }
 
         await ref.read(userRepositoryProvider).updateUser(finalUser);
-        ref.read(growthAnalyticsProvider).trackSignUpCompleted(
-              authMethod: GrowthAuthMethod.emailPassword,
-            );
+        ref
+            .read(growthAnalyticsProvider)
+            .trackSignUpCompleted(authMethod: GrowthAuthMethod.emailPassword);
         AppLogger.debugOnly('signUp後プロフィール更新完了: userId=${finalUser.id}');
 
         AppLogger.debug('サインアップ成功: ユーザーID=${finalUser.id}');
@@ -298,9 +305,8 @@ class AuthNotifier extends _$AuthNotifier {
       // iOS の場合のみ実行
       if (Platform.isIOS) {
         // WKWebView のキャッシュを完全にクリア
-        await const MethodChannel(
-          'flutter/webview',
-        ).invokeMethod('clearWebViewCache');
+        await const MethodChannel('flutter/webview')
+            .invokeMethod('clearWebViewCache');
         AppLogger.debug('WebViewキャッシュをクリアしました');
       }
     } on MissingPluginException catch (e) {
@@ -315,9 +321,8 @@ class AuthNotifier extends _$AuthNotifier {
     try {
       if (Platform.isIOS) {
         // iOS WebView プラットフォームビューのリセット
-        const MethodChannel(
-          'flutter/platform_views',
-        ).setMethodCallHandler(null);
+        const MethodChannel('flutter/platform_views')
+            .setMethodCallHandler(null);
         AppLogger.debug('プラットフォームビューをリセットしました');
       }
     } catch (e) {

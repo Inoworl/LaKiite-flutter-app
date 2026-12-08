@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'reaction.dart';
@@ -9,132 +9,95 @@ part of 'reaction.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
-
-Reaction _$ReactionFromJson(Map<String, dynamic> json) {
-  return _Reaction.fromJson(json);
-}
 
 /// @nodoc
 mixin _$Reaction {
-  String get id => throw _privateConstructorUsedError;
-  String get scheduleId => throw _privateConstructorUsedError;
-  String get userId => throw _privateConstructorUsedError;
-  ReactionType get type => throw _privateConstructorUsedError;
-  String get userDisplayName => throw _privateConstructorUsedError;
-  String? get userPhotoUrl => throw _privateConstructorUsedError;
+  String get id;
+  String get scheduleId;
+  String get userId;
+  ReactionType get type;
+  String get userDisplayName;
+  String? get userPhotoUrl;
   @TimestampConverter()
-  DateTime get createdAt => throw _privateConstructorUsedError;
-
-  /// Serializes this Reaction to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  DateTime get createdAt;
 
   /// Create a copy of Reaction
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $ReactionCopyWith<Reaction> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $ReactionCopyWith<$Res> {
-  factory $ReactionCopyWith(Reaction value, $Res Function(Reaction) then) =
-      _$ReactionCopyWithImpl<$Res, Reaction>;
-  @useResult
-  $Res call(
-      {String id,
-      String scheduleId,
-      String userId,
-      ReactionType type,
-      String userDisplayName,
-      String? userPhotoUrl,
-      @TimestampConverter() DateTime createdAt});
-}
-
-/// @nodoc
-class _$ReactionCopyWithImpl<$Res, $Val extends Reaction>
-    implements $ReactionCopyWith<$Res> {
-  _$ReactionCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of Reaction
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
+  $ReactionCopyWith<Reaction> get copyWith =>
+      _$ReactionCopyWithImpl<Reaction>(this as Reaction, _$identity);
+
+  /// Serializes this Reaction to a JSON map.
+  Map<String, dynamic> toJson();
+
   @override
-  $Res call({
-    Object? id = null,
-    Object? scheduleId = null,
-    Object? userId = null,
-    Object? type = null,
-    Object? userDisplayName = null,
-    Object? userPhotoUrl = freezed,
-    Object? createdAt = null,
-  }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      scheduleId: null == scheduleId
-          ? _value.scheduleId
-          : scheduleId // ignore: cast_nullable_to_non_nullable
-              as String,
-      userId: null == userId
-          ? _value.userId
-          : userId // ignore: cast_nullable_to_non_nullable
-              as String,
-      type: null == type
-          ? _value.type
-          : type // ignore: cast_nullable_to_non_nullable
-              as ReactionType,
-      userDisplayName: null == userDisplayName
-          ? _value.userDisplayName
-          : userDisplayName // ignore: cast_nullable_to_non_nullable
-              as String,
-      userPhotoUrl: freezed == userPhotoUrl
-          ? _value.userPhotoUrl
-          : userPhotoUrl // ignore: cast_nullable_to_non_nullable
-              as String?,
-      createdAt: null == createdAt
-          ? _value.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-    ) as $Val);
+  bool operator ==(Object other) {
+    final _this = this as Reaction;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is Reaction &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.scheduleId, _this.scheduleId) ||
+                other.scheduleId == _this.scheduleId) &&
+            (identical(other.userId, _this.userId) ||
+                other.userId == _this.userId) &&
+            (identical(other.type, _this.type) || other.type == _this.type) &&
+            (identical(other.userDisplayName, _this.userDisplayName) ||
+                other.userDisplayName == _this.userDisplayName) &&
+            (identical(other.userPhotoUrl, _this.userPhotoUrl) ||
+                other.userPhotoUrl == _this.userPhotoUrl) &&
+            (identical(other.createdAt, _this.createdAt) ||
+                other.createdAt == _this.createdAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as Reaction;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.scheduleId,
+      _this.userId,
+      _this.type,
+      _this.userDisplayName,
+      _this.userPhotoUrl,
+      _this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as Reaction;
+    return 'Reaction(id: ${_this.id}, scheduleId: ${_this.scheduleId}, userId: ${_this.userId}, type: ${_this.type}, userDisplayName: ${_this.userDisplayName}, userPhotoUrl: ${_this.userPhotoUrl}, createdAt: ${_this.createdAt})';
   }
 }
 
 /// @nodoc
-abstract class _$$ReactionImplCopyWith<$Res>
-    implements $ReactionCopyWith<$Res> {
-  factory _$$ReactionImplCopyWith(
-          _$ReactionImpl value, $Res Function(_$ReactionImpl) then) =
-      __$$ReactionImplCopyWithImpl<$Res>;
-  @override
+abstract mixin class $ReactionCopyWith<$Res> {
+  factory $ReactionCopyWith(Reaction value, $Res Function(Reaction) _then) =
+      _$ReactionCopyWithImpl;
   @useResult
-  $Res call(
-      {String id,
-      String scheduleId,
-      String userId,
-      ReactionType type,
-      String userDisplayName,
-      String? userPhotoUrl,
-      @TimestampConverter() DateTime createdAt});
+  $Res call({
+    String id,
+    String scheduleId,
+    String userId,
+    ReactionType type,
+    String userDisplayName,
+    String? userPhotoUrl,
+    @TimestampConverter() DateTime createdAt,
+  });
 }
 
 /// @nodoc
-class __$$ReactionImplCopyWithImpl<$Res>
-    extends _$ReactionCopyWithImpl<$Res, _$ReactionImpl>
-    implements _$$ReactionImplCopyWith<$Res> {
-  __$$ReactionImplCopyWithImpl(
-      _$ReactionImpl _value, $Res Function(_$ReactionImpl) _then)
-      : super(_value, _then);
+class _$ReactionCopyWithImpl<$Res> implements $ReactionCopyWith<$Res> {
+  _$ReactionCopyWithImpl(this._self, this._then);
+
+  final Reaction _self;
+  final $Res Function(Reaction) _then;
 
   /// Create a copy of Reaction
   /// with the given fields replaced by the non-null parameter values.
@@ -149,53 +112,263 @@ class __$$ReactionImplCopyWithImpl<$Res>
     Object? userPhotoUrl = freezed,
     Object? createdAt = null,
   }) {
-    return _then(_$ReactionImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      scheduleId: null == scheduleId
-          ? _value.scheduleId
-          : scheduleId // ignore: cast_nullable_to_non_nullable
-              as String,
-      userId: null == userId
-          ? _value.userId
-          : userId // ignore: cast_nullable_to_non_nullable
-              as String,
-      type: null == type
-          ? _value.type
-          : type // ignore: cast_nullable_to_non_nullable
-              as ReactionType,
-      userDisplayName: null == userDisplayName
-          ? _value.userDisplayName
-          : userDisplayName // ignore: cast_nullable_to_non_nullable
-              as String,
-      userPhotoUrl: freezed == userPhotoUrl
-          ? _value.userPhotoUrl
-          : userPhotoUrl // ignore: cast_nullable_to_non_nullable
-              as String?,
-      createdAt: null == createdAt
-          ? _value.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-    ));
+    return _then(
+      Reaction(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        scheduleId: null == scheduleId
+            ? _self.scheduleId
+            : scheduleId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        userId: null == userId
+            ? _self.userId
+            : userId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        type: null == type
+            ? _self.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as ReactionType,
+        userDisplayName: null == userDisplayName
+            ? _self.userDisplayName
+            : userDisplayName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        userPhotoUrl: freezed == userPhotoUrl
+            ? _self.userPhotoUrl
+            : userPhotoUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        createdAt: null == createdAt
+            ? _self.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [Reaction].
+extension ReactionPatterns on Reaction {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>(
+    TResult Function(_Reaction value)? $default, {
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _Reaction() when $default != null:
+        return $default(_that);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>(
+    TResult Function(_Reaction value) $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _Reaction():
+        return $default(_that);
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>(
+    TResult? Function(_Reaction value)? $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _Reaction() when $default != null:
+        return $default(_that);
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>(
+    TResult Function(
+      String id,
+      String scheduleId,
+      String userId,
+      ReactionType type,
+      String userDisplayName,
+      String? userPhotoUrl,
+      @TimestampConverter() DateTime createdAt,
+    )?
+    $default, {
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _Reaction() when $default != null:
+        return $default(
+          _that.id,
+          _that.scheduleId,
+          _that.userId,
+          _that.type,
+          _that.userDisplayName,
+          _that.userPhotoUrl,
+          _that.createdAt,
+        );
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>(
+    TResult Function(
+      String id,
+      String scheduleId,
+      String userId,
+      ReactionType type,
+      String userDisplayName,
+      String? userPhotoUrl,
+      @TimestampConverter() DateTime createdAt,
+    )
+    $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _Reaction():
+        return $default(
+          _that.id,
+          _that.scheduleId,
+          _that.userId,
+          _that.type,
+          _that.userDisplayName,
+          _that.userPhotoUrl,
+          _that.createdAt,
+        );
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>(
+    TResult? Function(
+      String id,
+      String scheduleId,
+      String userId,
+      ReactionType type,
+      String userDisplayName,
+      String? userPhotoUrl,
+      @TimestampConverter() DateTime createdAt,
+    )?
+    $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _Reaction() when $default != null:
+        return $default(
+          _that.id,
+          _that.scheduleId,
+          _that.userId,
+          _that.type,
+          _that.userDisplayName,
+          _that.userPhotoUrl,
+          _that.createdAt,
+        );
+      case _:
+        return null;
+    }
   }
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$ReactionImpl implements _Reaction {
-  const _$ReactionImpl(
-      {required this.id,
-      required this.scheduleId,
-      required this.userId,
-      required this.type,
-      required this.userDisplayName,
-      this.userPhotoUrl,
-      @TimestampConverter() required this.createdAt});
-
-  factory _$ReactionImpl.fromJson(Map<String, dynamic> json) =>
-      _$$ReactionImplFromJson(json);
+class _Reaction implements Reaction {
+  const _Reaction({
+    required this.id,
+    required this.scheduleId,
+    required this.userId,
+    required this.type,
+    required this.userDisplayName,
+    this.userPhotoUrl,
+    @TimestampConverter() required this.createdAt,
+  });
+  factory _Reaction.fromJson(Map<String, dynamic> json) =>
+      _$ReactionFromJson(json);
 
   @override
   final String id;
@@ -213,16 +386,24 @@ class _$ReactionImpl implements _Reaction {
   @TimestampConverter()
   final DateTime createdAt;
 
+  /// Create a copy of Reaction
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  String toString() {
-    return 'Reaction(id: $id, scheduleId: $scheduleId, userId: $userId, type: $type, userDisplayName: $userDisplayName, userPhotoUrl: $userPhotoUrl, createdAt: $createdAt)';
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  _$ReactionCopyWith<_Reaction> get copyWith =>
+      __$ReactionCopyWithImpl<_Reaction>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$ReactionToJson(this);
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$ReactionImpl &&
+            other is _Reaction &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.scheduleId, scheduleId) ||
                 other.scheduleId == scheduleId) &&
@@ -238,59 +419,94 @@ class _$ReactionImpl implements _Reaction {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, scheduleId, userId, type,
-      userDisplayName, userPhotoUrl, createdAt);
-
-  /// Create a copy of Reaction
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$ReactionImplCopyWith<_$ReactionImpl> get copyWith =>
-      __$$ReactionImplCopyWithImpl<_$ReactionImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$ReactionImplToJson(
-      this,
+  int get hashCode {
+    return Object.hash(
+      runtimeType,
+      id,
+      scheduleId,
+      userId,
+      type,
+      userDisplayName,
+      userPhotoUrl,
+      createdAt,
     );
+  }
+
+  @override
+  String toString() {
+    return 'Reaction(id: $id, scheduleId: $scheduleId, userId: $userId, type: $type, userDisplayName: $userDisplayName, userPhotoUrl: $userPhotoUrl, createdAt: $createdAt)';
   }
 }
 
-abstract class _Reaction implements Reaction {
-  const factory _Reaction(
-          {required final String id,
-          required final String scheduleId,
-          required final String userId,
-          required final ReactionType type,
-          required final String userDisplayName,
-          final String? userPhotoUrl,
-          @TimestampConverter() required final DateTime createdAt}) =
-      _$ReactionImpl;
+/// @nodoc
+abstract mixin class _$ReactionCopyWith<$Res>
+    implements $ReactionCopyWith<$Res> {
+  factory _$ReactionCopyWith(_Reaction value, $Res Function(_Reaction) _then) =
+      __$ReactionCopyWithImpl;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String scheduleId,
+    String userId,
+    ReactionType type,
+    String userDisplayName,
+    String? userPhotoUrl,
+    @TimestampConverter() DateTime createdAt,
+  });
+}
 
-  factory _Reaction.fromJson(Map<String, dynamic> json) =
-      _$ReactionImpl.fromJson;
+/// @nodoc
+class __$ReactionCopyWithImpl<$Res> implements _$ReactionCopyWith<$Res> {
+  __$ReactionCopyWithImpl(this._self, this._then);
 
-  @override
-  String get id;
-  @override
-  String get scheduleId;
-  @override
-  String get userId;
-  @override
-  ReactionType get type;
-  @override
-  String get userDisplayName;
-  @override
-  String? get userPhotoUrl;
-  @override
-  @TimestampConverter()
-  DateTime get createdAt;
+  final _Reaction _self;
+  final $Res Function(_Reaction) _then;
 
   /// Create a copy of Reaction
   /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$ReactionImplCopyWith<_$ReactionImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? id = null,
+    Object? scheduleId = null,
+    Object? userId = null,
+    Object? type = null,
+    Object? userDisplayName = null,
+    Object? userPhotoUrl = freezed,
+    Object? createdAt = null,
+  }) {
+    return _then(
+      _Reaction(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        scheduleId: null == scheduleId
+            ? _self.scheduleId
+            : scheduleId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        userId: null == userId
+            ? _self.userId
+            : userId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        type: null == type
+            ? _self.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as ReactionType,
+        userDisplayName: null == userDisplayName
+            ? _self.userDisplayName
+            : userDisplayName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        userPhotoUrl: freezed == userPhotoUrl
+            ? _self.userPhotoUrl
+            : userPhotoUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        createdAt: null == createdAt
+            ? _self.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+      ),
+    );
+  }
 }

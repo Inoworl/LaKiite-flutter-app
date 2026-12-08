@@ -19,7 +19,7 @@ part 'schedule.g.dart';
 /// - インタラクション情報（リアクション数、コメント数）
 /// - タイムスタンプ情報(作成日時、更新日時)
 @freezed
-class Schedule with _$Schedule {
+abstract class Schedule with _$Schedule {
   const factory Schedule({
     required String id,
     required String title,

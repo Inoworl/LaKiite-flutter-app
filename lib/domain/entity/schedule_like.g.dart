@@ -6,15 +6,15 @@ part of 'schedule_like.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$ScheduleLikeImpl _$$ScheduleLikeImplFromJson(Map<String, dynamic> json) =>
-    _$ScheduleLikeImpl(
+_ScheduleLike _$ScheduleLikeFromJson(Map<String, dynamic> json) =>
+    _ScheduleLike(
       id: json['id'] as String,
       scheduleId: json['scheduleId'] as String,
       userId: json['userId'] as String,
       createdAt: DateTime.parse(json['createdAt'] as String),
     );
 
-Map<String, dynamic> _$$ScheduleLikeImplToJson(_$ScheduleLikeImpl instance) =>
+Map<String, dynamic> _$ScheduleLikeToJson(_ScheduleLike instance) =>
     <String, dynamic>{
       'id': instance.id,
       'scheduleId': instance.scheduleId,
