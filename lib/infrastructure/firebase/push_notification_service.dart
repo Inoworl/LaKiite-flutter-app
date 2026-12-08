@@ -68,7 +68,7 @@ class PushNotificationService {
       AppLogger.debug('アプリアイコンのバッジカウントをクリアします');
 
       if (Platform.isIOS) {
-        // iOSの場合、ネイティブ側（AppDelegate.swift）でバッジクリアを処理
+        // iOSの場合、ネイティブ側でバッジクリアを処理
         // ここではログ出力のみ行う
         AppLogger.info('✅ iOSアプリアイコンのバッジカウントクリア（ネイティブ側で処理）');
       } else if (Platform.isAndroid) {

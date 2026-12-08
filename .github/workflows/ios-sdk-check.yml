@@ -8,6 +8,8 @@ on:
       - 'pubspec.yaml'
       - 'pubspec.lock'
       - '.github/workflows/ios-sdk-check.yml'
+      - 'integration_test/ios_scene_launch.dart'
+      - 'scripts/test_ios_scene_launch.sh'
   workflow_dispatch:
 
 permissions:
@@ -15,6 +17,11 @@ permissions:
 
 jobs:
   build:
+    name: Xcode 27 - ${{ matrix.check }}
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [archives, simulator]
     runs-on: xcode-27
     timeout-minutes: 60
     steps:
@@ -32,16 +39,32 @@ jobs:
           DART
           for flavor in Dev Prod; do
             mkdir -p "ios/Runner/Firebase/$flavor"
-            plutil -create xml1 "ios/Runner/Firebase/$flavor/GoogleService-Info.plist"
+            plist="ios/Runner/Firebase/$flavor/GoogleService-Info.plist"
+            plutil -create xml1 "$plist"
+            plutil -insert PLIST_VERSION -string 1 "$plist"
+            plutil -insert IS_GCM_ENABLED -bool false "$plist"
+            plutil -insert GOOGLE_APP_ID -string '1:123456789012:ios:0123456789abcdef' "$plist"
+            plutil -insert GCM_SENDER_ID -string '123456789012' "$plist"
+            plutil -insert PROJECT_ID -string 'demo-lakiite-build' "$plist"
+            plutil -insert API_KEY -string 'AIzaSyXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX' "$plist"
+            bundle=com.inoworl.lakiite
+            if [[ "$flavor" == Dev ]]; then bundle="$bundle.dev"; fi
+            plutil -insert BUNDLE_ID -string "$bundle" "$plist"
           done
 
       - uses: ./.github/actions/setup
 
-      - name: Verify dev and prod iOS release builds
+      - name: Verify dev and prod iOS release archives
+        if: matrix.check == 'archives'
         run: |
           for flavor in dev prod; do
-            flutter build ios --release --no-codesign --no-pub --flavor "$flavor"
-            plist=build/ios/iphoneos/Runner.app/Info.plist
+            environment=development
+            if [[ "$flavor" == prod ]]; then environment=production; fi
+            flutter build ipa --release --no-codesign --no-pub --flavor "$flavor" \
+              --dart-define="FLAVOR=$environment"
+            archive=build/ios/archive/Runner.xcarchive
+            app=$(plutil -extract ApplicationProperties.ApplicationPath raw "$archive/Info.plist")
+            plist="$archive/Products/$app/Info.plist"
             sdk=$(plutil -extract DTPlatformVersion raw "$plist")
             minimum=$(plutil -extract MinimumOSVersion raw "$plist")
             echo "$flavor SDK $sdk, deployment target $minimum"
@@ -49,3 +72,26 @@ jobs:
             test "$minimum" = '15.0'
           done
           git diff --exit-code -- ios/Podfile.lock
+
+      - name: Install simulator UI test tool
+        if: matrix.check == 'simulator'
+        run: |
+          mkdir -p "$RUNNER_TEMP/scene-tools"
+          cd "$RUNNER_TEMP/scene-tools"
+          curl -fsSL --retry 3 -o axe.tar.gz \
+            https://github.com/cameroncooke/AXe/releases/download/v2.2.0/AXe-macOS-v2.2.0-universal.tar.gz
+          echo '456772eeec29cc3a4bcdf7f8fa46dfea39aa5e21350feea027e7e7c2f1c76922  axe.tar.gz' | shasum -a 256 -c -
+          tar -xzf axe.tar.gz
+          echo "$RUNNER_TEMP/scene-tools" >> "$GITHUB_PATH"
+
+      - name: Verify cold and warm invite links on iOS 27
+        if: matrix.check == 'simulator'
+        run: |
+          device=$(xcrun simctl list devices available -j | jq -er '
+            [.devices | to_entries[] | select(.key | startswith("com.apple.CoreSimulator.SimRuntime.iOS-27-"))
+             | .value[] | select(.isAvailable and (.name | startswith("iPhone")))]
+            | first.udid')
+          xcrun simctl bootstatus "$device" -b
+          flutter build ios --simulator --debug --no-pub --flavor dev \
+            --target=integration_test/ios_scene_launch.dart --dart-define=TEST_MODE=true --dart-define=FLUTTER_TEST=true
+          bash scripts/test_ios_scene_launch.sh "$device"
