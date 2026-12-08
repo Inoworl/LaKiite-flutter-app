@@ -122,11 +122,11 @@ jobs:
           emulator-boot-timeout: 1800
           script: |
             adb devices -l
-            adb reverse tcp:9099 tcp:9099 || true
-            adb reverse tcp:8080 tcp:8080 || true
-            adb reverse tcp:9199 tcp:9199 || true
+            adb reverse tcp:9099 tcp:9099
+            adb reverse tcp:8080 tcp:8080
+            adb reverse tcp:9199 tcp:9199
             adb reverse --list || true
-            firebase --config firebase.ci.json emulators:exec --only auth,firestore,storage --project "$FIREBASE_EMULATOR_PROJECT_ID" "bash -lc 'set -euo pipefail; nc -vz 127.0.0.1 9099; nc -vz 127.0.0.1 8080; nc -vz 127.0.0.1 9199; adb reverse --list || true; patrol test --target patrol_test/firebase_emulator_smoke_test.dart --device emulator-5554 --flavor dev --show-flutter-logs --dart-define=USE_FIREBASE_EMULATOR=true --dart-define=FIREBASE_EMULATOR_HOST=10.0.2.2 --dart-define=TEST_MODE=true --dart-define=FLAVOR=development'"
+            firebase --config firebase.ci.json emulators:exec --only auth,firestore,storage --project "$FIREBASE_EMULATOR_PROJECT_ID" "bash -lc 'set -euo pipefail; nc -vz 127.0.0.1 9099; nc -vz 127.0.0.1 8080; nc -vz 127.0.0.1 9199; adb reverse --list || true; patrol test --target patrol_test/firebase_emulator_smoke_test.dart --device emulator-5554 --flavor dev --show-flutter-logs --dart-define=USE_FIREBASE_EMULATOR=true --dart-define=FIREBASE_EMULATOR_HOST=127.0.0.1 --dart-define=TEST_MODE=true --dart-define=FLAVOR=development'"
 
       - name: Collect Android Patrol diagnostics
         if: always()
