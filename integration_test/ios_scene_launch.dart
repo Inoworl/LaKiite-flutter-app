@@ -9,6 +9,8 @@ import '../mock/providers/test_providers.dart';
 
 Future<void> main() async {
   await app.startApp(Environment.development, TestProviders.forLoginForm, true);
+  final starts = File('${Directory.systemTemp.path}/scene-starts.txt');
+  await starts.writeAsString('$pid\n', mode: FileMode.append);
   final received = File('${Directory.systemTemp.path}/scene-invite.txt');
   final navigation = DeepLinkNavigationService(
     friendSearchNavigator: (searchId) async {
