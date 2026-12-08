@@ -23,7 +23,7 @@ jobs:
       matrix:
         check: [archives, simulator]
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: ${{ matrix.check == 'simulator' && 90 || 60 }}
     steps:
       - uses: actions/checkout@v5.0.1
 
@@ -73,25 +73,19 @@ jobs:
           done
           git diff --exit-code -- ios/Podfile.lock
 
-      - name: Install simulator UI test tool
+      - name: Build the iOS 27 simulator app
         if: matrix.check == 'simulator'
+        timeout-minutes: 70
         run: |
-          mkdir -p "$RUNNER_TEMP/scene-tools"
-          cd "$RUNNER_TEMP/scene-tools"
-          curl -fsSL --retry 3 -o axe.tar.gz \
-            https://github.com/cameroncooke/AXe/releases/download/v2.2.0/AXe-macOS-v2.2.0-universal.tar.gz
-          echo '456772eeec29cc3a4bcdf7f8fa46dfea39aa5e21350feea027e7e7c2f1c76922  axe.tar.gz' | shasum -a 256 -c -
-          tar -xzf axe.tar.gz
-          echo "$RUNNER_TEMP/scene-tools" >> "$GITHUB_PATH"
+          flutter build ios --simulator --debug --no-pub --flavor dev \
+            --target=integration_test/ios_scene_launch.dart --dart-define=TEST_MODE=true --dart-define=FLUTTER_TEST=true
 
       - name: Verify cold and warm invite links on iOS 27
         if: matrix.check == 'simulator'
+        timeout-minutes: 12
         run: |
           device=$(xcrun simctl list devices available -j | jq -er '
             [.devices | to_entries[] | select(.key | startswith("com.apple.CoreSimulator.SimRuntime.iOS-27-"))
              | .value[] | select(.isAvailable and (.name | startswith("iPhone")))]
             | first.udid')
-          xcrun simctl bootstatus "$device" -b
-          flutter build ios --simulator --debug --no-pub --flavor dev \
-            --target=integration_test/ios_scene_launch.dart --dart-define=TEST_MODE=true --dart-define=FLUTTER_TEST=true
           bash scripts/test_ios_scene_launch.sh "$device"
