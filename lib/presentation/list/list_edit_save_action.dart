@@ -21,10 +21,7 @@ class ListEditSaveAction extends StatelessWidget {
                 child: CircularProgressIndicator(strokeWidth: 2),
               ),
             )
-          : FilledButton(
-              onPressed: onSave,
-              child: const Text('保存'),
-            ),
+          : FilledButton(onPressed: onSave, child: const Text('保存')),
     );
   }
 }

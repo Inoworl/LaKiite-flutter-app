@@ -8,6 +8,7 @@ import 'package:lakiite/domain/entity/notification.dart';
 import 'package:lakiite/domain/entity/schedule_encryption.dart';
 import 'package:lakiite/infrastructure/encryption/schedule_encryption_service.dart';
 import 'package:lakiite/infrastructure/how_to_use_prompt_preferences.dart';
+
 import '../repository/mock_auth_repository.dart';
 import '../repository/mock_schedule_repository.dart';
 import '../repository/mock_list_repository.dart';
@@ -24,21 +25,21 @@ class TestProviders {
 
   /// 基本的なモックプロバイダー
   static List<Override> get basic => [
-        authRepositoryProvider.overrideWithValue(mockAuthRepository),
-        scheduleRepositoryProvider.overrideWithValue(mockScheduleRepository),
-        listRepositoryProvider.overrideWithValue(mockListRepository),
-        notificationRepositoryProvider.overrideWithValue(
-          mockNotificationRepository,
-        ),
-        userRepositoryProvider.overrideWithValue(mockUserRepository),
-        forceUpdateFeatureEnabledProvider.overrideWithValue(false),
-        scheduleEncryptionServiceProvider.overrideWithValue(
-          _ReadyScheduleEncryptionService(),
-        ),
-        howToUsePromptPreferencesProvider.overrideWithValue(
-          const _SeenHowToUsePromptPreferences(),
-        ),
-      ];
+    authRepositoryProvider.overrideWithValue(mockAuthRepository),
+    scheduleRepositoryProvider.overrideWithValue(mockScheduleRepository),
+    listRepositoryProvider.overrideWithValue(mockListRepository),
+    notificationRepositoryProvider.overrideWithValue(
+      mockNotificationRepository,
+    ),
+    userRepositoryProvider.overrideWithValue(mockUserRepository),
+    forceUpdateFeatureEnabledProvider.overrideWithValue(false),
+    scheduleEncryptionServiceProvider.overrideWithValue(
+      _ReadyScheduleEncryptionService(),
+    ),
+    howToUsePromptPreferencesProvider.overrideWithValue(
+      const _SeenHowToUsePromptPreferences(),
+    ),
+  ];
 
   /// 認証済み状態のモックプロバイダー
   static List<Override> get authenticated {

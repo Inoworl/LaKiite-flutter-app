@@ -1,11 +1,7 @@
 import 'package:flutter/material.dart';
 
 class UserListIcon extends StatelessWidget {
-  const UserListIcon({
-    super.key,
-    this.iconUrl,
-    this.radius = 20,
-  });
+  const UserListIcon({super.key, this.iconUrl, this.radius = 20});
 
   final String? iconUrl;
   final double radius;

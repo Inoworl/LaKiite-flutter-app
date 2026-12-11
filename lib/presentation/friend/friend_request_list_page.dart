@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+
 import '../../application/notification/notification_notifier.dart';
 import '../../domain/entity/notification.dart' as domain;
 import '../../presentation/user_display_text.dart';
@@ -18,20 +19,20 @@ class FriendRequestListPage extends ConsumerWidget {
     final notifier = ref.watch(notificationNotifierProvider.notifier);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('友達申請'),
-      ),
+      appBar: AppBar(title: const Text('友達申請')),
       body: requestsAsyncValue.when(
         data: (requests) {
           if (requests.isNotEmpty) {
             AppLogger.debug(
-                'FriendRequestListPage - Received ${requests.length} requests');
+              'FriendRequestListPage - Received ${requests.length} requests',
+            );
 
             // 未読リクエストを一度だけ既読にする
             WidgetsBinding.instance.addPostFrameCallback((_) {
               for (final request in requests.where((r) => !r.isRead)) {
                 AppLogger.debug(
-                    'FriendRequestListPage - Marking request ${request.id} as read');
+                  'FriendRequestListPage - Marking request ${request.id} as read',
+                );
                 notifier.markAsRead(request.id);
               }
             });
@@ -43,15 +44,11 @@ class FriendRequestListPage extends ConsumerWidget {
         },
         loading: () {
           AppLogger.debug('FriendRequestListPage - Loading state');
-          return const Center(
-            child: CircularProgressIndicator(),
-          );
+          return const Center(child: CircularProgressIndicator());
         },
         error: (error, stack) {
           AppLogger.error('FriendRequestListPage - Error: $error\n$stack');
-          return Center(
-            child: Text('エラーが発生しました: $error'),
-          );
+          return Center(child: Text('エラーが発生しました: $error'));
         },
       ),
     );
@@ -64,18 +61,21 @@ class FriendRequestListPage extends ConsumerWidget {
   ) {
     final notifier = ref.watch(notificationNotifierProvider.notifier);
     AppLogger.debug(
-        'FriendRequestListPage - Building ListView with ${requests.length} items');
+      'FriendRequestListPage - Building ListView with ${requests.length} items',
+    );
     return ListView.builder(
       itemCount: requests.length,
       itemBuilder: (context, index) {
         final request = requests[index];
         AppLogger.debug(
-            'FriendRequestListPage - Building card for request ${request.id}');
+          'FriendRequestListPage - Building card for request ${request.id}',
+        );
         return FriendRequestCard(
           request: request,
           onAccept: () async {
             AppLogger.debug(
-                'FriendRequestListPage - Accepting request ${request.id}');
+              'FriendRequestListPage - Accepting request ${request.id}',
+            );
             try {
               await notifier.acceptNotification(request.id);
 
@@ -84,14 +84,16 @@ class FriendRequestListPage extends ConsumerWidget {
               await Future.delayed(const Duration(milliseconds: 1500));
 
               AppLogger.debug(
-                  'FriendRequestListPage - Friend request accepted successfully');
+                'FriendRequestListPage - Friend request accepted successfully',
+              );
 
               // StreamProviderを使用している場合は自動更新されるため、
               // 手動でのinvalidateは不要だが、確実性のため実行
               ref.invalidate(userFriendsStreamProvider);
             } catch (e) {
               AppLogger.error(
-                  'FriendRequestListPage - Error accepting request: $e');
+                'FriendRequestListPage - Error accepting request: $e',
+              );
               // エラーハンドリング（必要に応じてユーザーに通知）
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
@@ -105,7 +107,8 @@ class FriendRequestListPage extends ConsumerWidget {
           },
           onReject: () {
             AppLogger.debug(
-                'FriendRequestListPage - Rejecting request ${request.id}');
+              'FriendRequestListPage - Rejecting request ${request.id}',
+            );
             notifier.rejectNotification(request.id);
           },
         );
@@ -114,9 +117,7 @@ class FriendRequestListPage extends ConsumerWidget {
   }
 
   Widget _buildEmptyState() {
-    return const Center(
-      child: Text('友達申請はありません'),
-    );
+    return const Center(child: Text('友達申請はありません'));
   }
 }
 
@@ -156,10 +157,11 @@ class FriendRequestCard extends StatelessWidget {
             Text(
               _title,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: request.isRead ? Colors.black87 : Colors.black,
-                    fontWeight:
-                        request.isRead ? FontWeight.normal : FontWeight.bold,
-                  ),
+                color: request.isRead ? Colors.black87 : Colors.black,
+                fontWeight: request.isRead
+                    ? FontWeight.normal
+                    : FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 16),
             if (_isExpired)
@@ -174,15 +176,9 @@ class FriendRequestCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  TextButton(
-                    onPressed: onReject,
-                    child: const Text('拒否'),
-                  ),
+                  TextButton(onPressed: onReject, child: const Text('拒否')),
                   const SizedBox(width: 8),
-                  ElevatedButton(
-                    onPressed: onAccept,
-                    child: const Text('承認'),
-                  ),
+                  ElevatedButton(onPressed: onAccept, child: const Text('承認')),
                 ],
               )
             else

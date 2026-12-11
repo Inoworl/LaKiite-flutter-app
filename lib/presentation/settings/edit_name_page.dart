@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../domain/entity/user.dart';
 import '../my_page/my_page_view_model.dart';
 
@@ -42,7 +43,9 @@ class _EditNamePageState extends ConsumerState<EditNamePage> {
     try {
       final user = userState.value!;
       final navigator = Navigator.of(context);
-      await ref.read(myPageViewModelProvider.notifier).updateProfile(
+      await ref
+          .read(myPageViewModelProvider.notifier)
+          .updateProfile(
             name: _nameController.text,
             displayName: _displayNameController.text,
             searchIdStr: user.searchId.toString(),
@@ -102,10 +105,7 @@ class _EditNamePageState extends ConsumerState<EditNamePage> {
               children: [
                 const Text(
                   '名前（フルネーム）',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
                 TextField(
@@ -118,10 +118,7 @@ class _EditNamePageState extends ConsumerState<EditNamePage> {
                 const SizedBox(height: 24),
                 const Text(
                   '表示名（ニックネーム）',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
                 TextField(

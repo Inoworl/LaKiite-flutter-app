@@ -6,6 +6,7 @@ import 'package:lakiite/app/di/providers.dart';
 import 'package:lakiite/domain/interfaces/i_schedule_repository.dart';
 import 'package:lakiite/domain/interfaces/i_user_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../mock/repository/mock_auth_repository.dart';
 
 class _ThrowingUserRepository implements IUserRepository {
@@ -134,8 +135,10 @@ void main() {
           }
           await Future<void>.delayed(const Duration(milliseconds: 10));
         }
-        expect(isolatedContainer.read(notifier.authNotifierProvider).hasValue,
-            isTrue);
+        expect(
+          isolatedContainer.read(notifier.authNotifierProvider).hasValue,
+          isTrue,
+        );
 
         await isolatedContainer
             .read(notifier.authNotifierProvider.notifier)

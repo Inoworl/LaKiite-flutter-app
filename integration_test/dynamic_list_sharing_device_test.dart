@@ -160,10 +160,7 @@ void main() {
 }
 
 class _TestAccount {
-  const _TestAccount({
-    required this.user,
-    required this.email,
-  });
+  const _TestAccount({required this.user, required this.email});
 
   final UserModel user;
   final String email;
@@ -254,8 +251,9 @@ Future<void> _expectScheduleVisibleFromUser(
 }) async {
   await _signIn(authRepository, user);
   final schedules = await ScheduleRepository().getUserSchedules(user.id);
-  final containsSchedule =
-      schedules.any((schedule) => schedule.id == scheduleId);
+  final containsSchedule = schedules.any(
+    (schedule) => schedule.id == scheduleId,
+  );
 
   expect(containsSchedule, isVisible);
 }

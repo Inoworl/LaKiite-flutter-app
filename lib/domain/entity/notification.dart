@@ -41,7 +41,7 @@ enum NotificationStatus {
 /// Firestore の Timestamp や FieldValue などの保存形式は持たず、
 /// domain では通知種別・状態・関連 ID を型付きの値として扱う。
 @freezed
-class Notification with _$Notification {
+abstract class Notification with _$Notification {
   const factory Notification({
     required String id,
     required NotificationType type,

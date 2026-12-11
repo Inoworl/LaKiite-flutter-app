@@ -63,7 +63,9 @@ abstract class IScheduleRepository {
   ///
   /// 返値: ユーザーに関連するスケジュールリストの変更を通知するStream
   Stream<List<Schedule>> watchUserSchedulesForMonth(
-      String userId, DateTime displayMonth);
+    String userId,
+    DateTime displayMonth,
+  );
 
   /// 特定のスケジュールを監視する
   ///

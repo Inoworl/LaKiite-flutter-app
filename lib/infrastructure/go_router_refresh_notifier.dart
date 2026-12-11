@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../application/auth/auth_notifier.dart';
 
 class GoRouterRefreshNotifier extends ChangeNotifier {

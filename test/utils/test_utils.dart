@@ -18,10 +18,7 @@ class TestUtils {
 
   static Finder _findElevatedButtonByText(String text) {
     return find
-        .descendant(
-          of: find.byType(ElevatedButton),
-          matching: find.text(text),
-        )
+        .descendant(of: find.byType(ElevatedButton), matching: find.text(text))
         .last;
   }
 
@@ -33,21 +30,16 @@ class TestUtils {
     // テスト用のGoRouterを作成
     final router = GoRouter(
       routes: [
-        GoRoute(
-          path: '/',
-          builder: (context, state) => child,
-        ),
+        GoRoute(path: '/', builder: (context, state) => child),
         GoRoute(
           path: '/signup',
-          builder: (context, state) => const Scaffold(
-            body: Center(child: Text('サインアップページ')),
-          ),
+          builder: (context, state) =>
+              const Scaffold(body: Center(child: Text('サインアップページ'))),
         ),
         GoRoute(
           path: '/main',
-          builder: (context, state) => const Scaffold(
-            body: Center(child: Text('メインページ')),
-          ),
+          builder: (context, state) =>
+              const Scaffold(body: Center(child: Text('メインページ'))),
         ),
       ],
     );
@@ -175,8 +167,9 @@ class TestUtils {
     if (confirmPasswordField.evaluate().isNotEmpty) {
       await tester.enterText(confirmPasswordField, confirmPassword ?? password);
     } else {
-      final confirmPasswordFieldByKey =
-          find.byKey(const Key('confirm_password_field'));
+      final confirmPasswordFieldByKey = find.byKey(
+        const Key('confirm_password_field'),
+      );
       if (confirmPasswordFieldByKey.evaluate().isNotEmpty) {
         await tester.enterText(
           confirmPasswordFieldByKey,

@@ -71,10 +71,7 @@ class ScheduleShareCalculator {
 }
 
 class ViewerDiff {
-  const ViewerDiff({
-    required this.toAdd,
-    required this.toRemove,
-  });
+  const ViewerDiff({required this.toAdd, required this.toRemove});
 
   final List<String> toAdd;
   final List<String> toRemove;

@@ -26,10 +26,7 @@ void main() {
     await tester.tap(find.text('復元する'));
     await tester.pump();
 
-    expect(
-      find.text('保存されている引き継ぎキーが現在の暗号化キーと一致しません'),
-      findsOneWidget,
-    );
+    expect(find.text('保存されている引き継ぎキーが現在の暗号化キーと一致しません'), findsOneWidget);
   });
 }
 

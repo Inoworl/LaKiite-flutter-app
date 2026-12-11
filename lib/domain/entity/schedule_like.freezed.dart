@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'schedule_like.dart';
@@ -9,95 +9,83 @@ part of 'schedule_like.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
-
-ScheduleLike _$ScheduleLikeFromJson(Map<String, dynamic> json) {
-  return _ScheduleLike.fromJson(json);
-}
 
 /// @nodoc
 mixin _$ScheduleLike {
-  String get id => throw _privateConstructorUsedError;
-  String get scheduleId => throw _privateConstructorUsedError;
-  String get userId => throw _privateConstructorUsedError;
-  DateTime get createdAt => throw _privateConstructorUsedError;
+  String get id;
+  String get scheduleId;
+  String get userId;
+  DateTime get createdAt;
 
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $ScheduleLikeCopyWith<ScheduleLike> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $ScheduleLikeCopyWith<$Res> {
-  factory $ScheduleLikeCopyWith(
-          ScheduleLike value, $Res Function(ScheduleLike) then) =
-      _$ScheduleLikeCopyWithImpl<$Res, ScheduleLike>;
-  @useResult
-  $Res call({String id, String scheduleId, String userId, DateTime createdAt});
-}
-
-/// @nodoc
-class _$ScheduleLikeCopyWithImpl<$Res, $Val extends ScheduleLike>
-    implements $ScheduleLikeCopyWith<$Res> {
-  _$ScheduleLikeCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
+  /// Create a copy of ScheduleLike
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
+  $ScheduleLikeCopyWith<ScheduleLike> get copyWith =>
+      _$ScheduleLikeCopyWithImpl<ScheduleLike>(
+        this as ScheduleLike,
+        _$identity,
+      );
+
+  /// Serializes this ScheduleLike to a JSON map.
+  Map<String, dynamic> toJson();
+
   @override
-  $Res call({
-    Object? id = null,
-    Object? scheduleId = null,
-    Object? userId = null,
-    Object? createdAt = null,
-  }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      scheduleId: null == scheduleId
-          ? _value.scheduleId
-          : scheduleId // ignore: cast_nullable_to_non_nullable
-              as String,
-      userId: null == userId
-          ? _value.userId
-          : userId // ignore: cast_nullable_to_non_nullable
-              as String,
-      createdAt: null == createdAt
-          ? _value.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-    ) as $Val);
+  bool operator ==(Object other) {
+    final _this = this as ScheduleLike;
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ScheduleLike &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.scheduleId, _this.scheduleId) ||
+                other.scheduleId == _this.scheduleId) &&
+            (identical(other.userId, _this.userId) ||
+                other.userId == _this.userId) &&
+            (identical(other.createdAt, _this.createdAt) ||
+                other.createdAt == _this.createdAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode {
+    final _this = this as ScheduleLike;
+    return Object.hash(
+      runtimeType,
+      _this.id,
+      _this.scheduleId,
+      _this.userId,
+      _this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    final _this = this as ScheduleLike;
+    return 'ScheduleLike(id: ${_this.id}, scheduleId: ${_this.scheduleId}, userId: ${_this.userId}, createdAt: ${_this.createdAt})';
   }
 }
 
 /// @nodoc
-abstract class _$$ScheduleLikeImplCopyWith<$Res>
-    implements $ScheduleLikeCopyWith<$Res> {
-  factory _$$ScheduleLikeImplCopyWith(
-          _$ScheduleLikeImpl value, $Res Function(_$ScheduleLikeImpl) then) =
-      __$$ScheduleLikeImplCopyWithImpl<$Res>;
-  @override
+abstract mixin class $ScheduleLikeCopyWith<$Res> {
+  factory $ScheduleLikeCopyWith(
+    ScheduleLike value,
+    $Res Function(ScheduleLike) _then,
+  ) = _$ScheduleLikeCopyWithImpl;
   @useResult
   $Res call({String id, String scheduleId, String userId, DateTime createdAt});
 }
 
 /// @nodoc
-class __$$ScheduleLikeImplCopyWithImpl<$Res>
-    extends _$ScheduleLikeCopyWithImpl<$Res, _$ScheduleLikeImpl>
-    implements _$$ScheduleLikeImplCopyWith<$Res> {
-  __$$ScheduleLikeImplCopyWithImpl(
-      _$ScheduleLikeImpl _value, $Res Function(_$ScheduleLikeImpl) _then)
-      : super(_value, _then);
+class _$ScheduleLikeCopyWithImpl<$Res> implements $ScheduleLikeCopyWith<$Res> {
+  _$ScheduleLikeCopyWithImpl(this._self, this._then);
 
+  final ScheduleLike _self;
+  final $Res Function(ScheduleLike) _then;
+
+  /// Create a copy of ScheduleLike
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -106,38 +94,230 @@ class __$$ScheduleLikeImplCopyWithImpl<$Res>
     Object? userId = null,
     Object? createdAt = null,
   }) {
-    return _then(_$ScheduleLikeImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      scheduleId: null == scheduleId
-          ? _value.scheduleId
-          : scheduleId // ignore: cast_nullable_to_non_nullable
-              as String,
-      userId: null == userId
-          ? _value.userId
-          : userId // ignore: cast_nullable_to_non_nullable
-              as String,
-      createdAt: null == createdAt
-          ? _value.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-    ));
+    return _then(
+      ScheduleLike(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        scheduleId: null == scheduleId
+            ? _self.scheduleId
+            : scheduleId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        userId: null == userId
+            ? _self.userId
+            : userId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        createdAt: null == createdAt
+            ? _self.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+      ),
+    );
+  }
+}
+
+/// Adds pattern-matching-related methods to [ScheduleLike].
+extension ScheduleLikePatterns on ScheduleLike {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>(
+    TResult Function(_ScheduleLike value)? $default, {
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _ScheduleLike() when $default != null:
+        return $default(_that);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>(
+    TResult Function(_ScheduleLike value) $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _ScheduleLike():
+        return $default(_that);
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>(
+    TResult? Function(_ScheduleLike value)? $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _ScheduleLike() when $default != null:
+        return $default(_that);
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>(
+    TResult Function(
+      String id,
+      String scheduleId,
+      String userId,
+      DateTime createdAt,
+    )?
+    $default, {
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _ScheduleLike() when $default != null:
+        return $default(
+          _that.id,
+          _that.scheduleId,
+          _that.userId,
+          _that.createdAt,
+        );
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>(
+    TResult Function(
+      String id,
+      String scheduleId,
+      String userId,
+      DateTime createdAt,
+    )
+    $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _ScheduleLike():
+        return $default(
+          _that.id,
+          _that.scheduleId,
+          _that.userId,
+          _that.createdAt,
+        );
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>(
+    TResult? Function(
+      String id,
+      String scheduleId,
+      String userId,
+      DateTime createdAt,
+    )?
+    $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _ScheduleLike() when $default != null:
+        return $default(
+          _that.id,
+          _that.scheduleId,
+          _that.userId,
+          _that.createdAt,
+        );
+      case _:
+        return null;
+    }
   }
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$ScheduleLikeImpl implements _ScheduleLike {
-  const _$ScheduleLikeImpl(
-      {required this.id,
-      required this.scheduleId,
-      required this.userId,
-      required this.createdAt});
-
-  factory _$ScheduleLikeImpl.fromJson(Map<String, dynamic> json) =>
-      _$$ScheduleLikeImplFromJson(json);
+class _ScheduleLike implements ScheduleLike {
+  const _ScheduleLike({
+    required this.id,
+    required this.scheduleId,
+    required this.userId,
+    required this.createdAt,
+  });
+  factory _ScheduleLike.fromJson(Map<String, dynamic> json) =>
+      _$ScheduleLikeFromJson(json);
 
   @override
   final String id;
@@ -148,16 +328,24 @@ class _$ScheduleLikeImpl implements _ScheduleLike {
   @override
   final DateTime createdAt;
 
+  /// Create a copy of ScheduleLike
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  String toString() {
-    return 'ScheduleLike(id: $id, scheduleId: $scheduleId, userId: $userId, createdAt: $createdAt)';
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  _$ScheduleLikeCopyWith<_ScheduleLike> get copyWith =>
+      __$ScheduleLikeCopyWithImpl<_ScheduleLike>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$ScheduleLikeToJson(this);
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$ScheduleLikeImpl &&
+            other is _ScheduleLike &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.scheduleId, scheduleId) ||
                 other.scheduleId == scheduleId) &&
@@ -166,45 +354,67 @@ class _$ScheduleLikeImpl implements _ScheduleLike {
                 other.createdAt == createdAt));
   }
 
-  @JsonKey(ignore: true)
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, scheduleId, userId, createdAt);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$ScheduleLikeImplCopyWith<_$ScheduleLikeImpl> get copyWith =>
-      __$$ScheduleLikeImplCopyWithImpl<_$ScheduleLikeImpl>(this, _$identity);
+  int get hashCode {
+    return Object.hash(runtimeType, id, scheduleId, userId, createdAt);
+  }
 
   @override
-  Map<String, dynamic> toJson() {
-    return _$$ScheduleLikeImplToJson(
-      this,
-    );
+  String toString() {
+    return 'ScheduleLike(id: $id, scheduleId: $scheduleId, userId: $userId, createdAt: $createdAt)';
   }
 }
 
-abstract class _ScheduleLike implements ScheduleLike {
-  const factory _ScheduleLike(
-      {required final String id,
-      required final String scheduleId,
-      required final String userId,
-      required final DateTime createdAt}) = _$ScheduleLikeImpl;
+/// @nodoc
+abstract mixin class _$ScheduleLikeCopyWith<$Res>
+    implements $ScheduleLikeCopyWith<$Res> {
+  factory _$ScheduleLikeCopyWith(
+    _ScheduleLike value,
+    $Res Function(_ScheduleLike) _then,
+  ) = __$ScheduleLikeCopyWithImpl;
+  @override
+  @useResult
+  $Res call({String id, String scheduleId, String userId, DateTime createdAt});
+}
 
-  factory _ScheduleLike.fromJson(Map<String, dynamic> json) =
-      _$ScheduleLikeImpl.fromJson;
+/// @nodoc
+class __$ScheduleLikeCopyWithImpl<$Res>
+    implements _$ScheduleLikeCopyWith<$Res> {
+  __$ScheduleLikeCopyWithImpl(this._self, this._then);
 
+  final _ScheduleLike _self;
+  final $Res Function(_ScheduleLike) _then;
+
+  /// Create a copy of ScheduleLike
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  String get id;
-  @override
-  String get scheduleId;
-  @override
-  String get userId;
-  @override
-  DateTime get createdAt;
-  @override
-  @JsonKey(ignore: true)
-  _$$ScheduleLikeImplCopyWith<_$ScheduleLikeImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? id = null,
+    Object? scheduleId = null,
+    Object? userId = null,
+    Object? createdAt = null,
+  }) {
+    return _then(
+      _ScheduleLike(
+        id: null == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        scheduleId: null == scheduleId
+            ? _self.scheduleId
+            : scheduleId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        userId: null == userId
+            ? _self.userId
+            : userId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        createdAt: null == createdAt
+            ? _self.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+      ),
+    );
+  }
 }

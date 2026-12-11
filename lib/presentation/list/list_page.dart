@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lakiite/domain/entity/display_list.dart';
 import 'package:lakiite/domain/entity/list.dart';
+
 import 'create_list_page.dart';
 import 'create_display_list_page.dart';
 import 'display_list_detail_page.dart';
@@ -46,10 +47,7 @@ class _ListPageState extends ConsumerState<ListPage> {
       appBar: AppBar(
         title: const SizedBox(
           width: double.infinity,
-          child: Text(
-            'リスト',
-            textAlign: TextAlign.center,
-          ),
+          child: Text('リスト', textAlign: TextAlign.center),
         ),
         centerTitle: true,
         titleSpacing: 0,
@@ -215,9 +213,8 @@ class _DisplayListsView extends StatelessWidget {
               onTap: () {
                 Navigator.of(context).push(
                   MaterialPageRoute(
-                    builder: (context) => DisplayListDetailPage(
-                      displayList: displayList,
-                    ),
+                    builder: (context) =>
+                        DisplayListDetailPage(displayList: displayList),
                   ),
                 );
               },

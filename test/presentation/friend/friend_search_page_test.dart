@@ -122,12 +122,11 @@ void main() {
       await tester.tap(find.text('自分のQR'));
       await tester.pumpAndSettle();
 
+      expect(find.text('QRコードを友達に読み込んでもらうと、フレンド追加できます'), findsOneWidget);
       expect(
-        find.text('QRコードを友達に読み込んでもらうと、フレンド追加できます'),
+        find.byKey(const ValueKey('friend-search-qr-center-icon')),
         findsOneWidget,
       );
-      expect(find.byKey(const ValueKey('friend-search-qr-center-icon')),
-          findsOneWidget);
       expect(find.text(inviteLink.toString()), findsNothing);
       expect(find.text('@${currentUser.searchId}'), findsNothing);
       expect(analytics.inviteLinkSurfaces, [FriendInviteSurface.qr]);
@@ -160,11 +159,11 @@ void main() {
                 Uri.parse('https://lakiite.inoworl.com/friend_cached'),
               ),
             ),
-            infrastructure.friendInviteShareProvider.overrideWithValue(
-              (params) async {
-                shareCallCount += 1;
-              },
-            ),
+            infrastructure.friendInviteShareProvider.overrideWithValue((
+              params,
+            ) async {
+              shareCallCount += 1;
+            }),
             growthAnalyticsProvider.overrideWithValue(analytics),
           ],
           child: const MaterialApp(home: FriendSearchPage()),
@@ -289,9 +288,7 @@ void main() {
 
       expect(find.text('友人をアプリに招待する'), findsOneWidget);
       expect(
-        find.text(
-          'アプリをまだ使っていない人にも、すでに使っている人にも、フレンド追加の招待を送れます。',
-        ),
+        find.text('アプリをまだ使っていない人にも、すでに使っている人にも、フレンド追加の招待を送れます。'),
         findsOneWidget,
       );
       expect(find.text('友人を招待する'), findsNothing);
@@ -335,7 +332,9 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.enterText(
-          find.byType(TextField), friend.searchId.toString());
+        find.byType(TextField),
+        friend.searchId.toString(),
+      );
       await tester.tap(find.byIcon(Icons.search));
       await tester.pumpAndSettle();
 
@@ -377,9 +376,7 @@ void main() {
             ),
           ],
           child: MaterialApp(
-            home: FriendSearchPage(
-              initialSearchId: friend.searchId.toString(),
-            ),
+            home: FriendSearchPage(initialSearchId: friend.searchId.toString()),
           ),
         ),
       );
@@ -414,8 +411,9 @@ void main() {
         ProviderScope(
           overrides: [
             auth.authNotifierProvider.overrideWith(
-              () => authNotifier =
-                  _MutableAuthNotifier(AuthState.unauthenticated()),
+              () => authNotifier = _MutableAuthNotifier(
+                AuthState.unauthenticated(),
+              ),
             ),
             userRepositoryProvider.overrideWithValue(userRepository),
             notificationRepositoryProvider.overrideWithValue(
@@ -426,9 +424,7 @@ void main() {
             ),
           ],
           child: MaterialApp(
-            home: FriendSearchPage(
-              initialSearchId: friend.searchId.toString(),
-            ),
+            home: FriendSearchPage(initialSearchId: friend.searchId.toString()),
           ),
         ),
       );
@@ -522,7 +518,9 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.enterText(
-          find.byType(TextField), friend.searchId.toString());
+        find.byType(TextField),
+        friend.searchId.toString(),
+      );
       await tester.tap(find.byIcon(Icons.search));
       await tester.pumpAndSettle();
 

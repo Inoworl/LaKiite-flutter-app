@@ -21,13 +21,8 @@ class HomeTabBar extends StatelessWidget {
         unselectedLabelColor: Colors.grey[600],
         indicatorColor: Theme.of(context).primaryColor,
         indicatorWeight: 3,
-        labelStyle: const TextStyle(
-          fontWeight: FontWeight.bold,
-          fontSize: 16,
-        ),
-        unselectedLabelStyle: const TextStyle(
-          fontSize: 16,
-        ),
+        labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+        unselectedLabelStyle: const TextStyle(fontSize: 16),
         tabs: const [
           Tab(text: 'カレンダー'),
           Tab(text: 'タイムライン'),

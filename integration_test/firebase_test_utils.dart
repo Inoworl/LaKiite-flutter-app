@@ -3,6 +3,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lakiite/application/auth/auth_notifier.dart';
+
 import 'mock_auth_repository.dart';
 
 class FirebaseTestUtils {
@@ -55,7 +56,8 @@ class FirebaseTestUtils {
   static ProviderContainer get container {
     if (_container == null) {
       throw StateError(
-          'Provider container not initialized. Call setupFirebaseForTesting() first.');
+        'Provider container not initialized. Call setupFirebaseForTesting() first.',
+      );
     }
     return _container!;
   }

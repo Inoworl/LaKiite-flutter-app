@@ -18,8 +18,8 @@ final packageInfoProvider = FutureProvider<PackageInfo>(
 /// アプリ更新設定リポジトリを提供するプロバイダー。
 final appUpdateSettingsRepositoryProvider =
     Provider<IAppUpdateSettingsRepository>(
-  (ref) => AppUpdateSettingsRepository(),
-);
+      (ref) => AppUpdateSettingsRepository(),
+    );
 
 /// Firestore のアプリ更新設定を監視するプロバイダー。
 final appUpdateSettingsStreamProvider = StreamProvider<AppUpdateSettings?>(

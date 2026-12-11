@@ -20,21 +20,17 @@ typedef DeepLinkDebugLogger = void Function(String message);
 class DeepLinkNavigationService {
   DeepLinkNavigationService({
     GlobalKey<NavigatorState>? navigatorKey,
-    FriendSearchPageBuilder? friendSearchPageBuilder,
-    FriendSearchNavigator? friendSearchNavigator,
+    this._friendSearchPageBuilder,
+    this._friendSearchNavigator,
     DeepLinkInvitePreferences? deepLinkInvitePreferences,
-    IGrowthAnalytics? growthAnalytics,
+    this._growthAnalytics,
     GrowthAnalyticsClock? now,
-    DeepLinkDebugLogger debugLogger = AppLogger.debug,
-  })  : navigatorKey =
-            navigatorKey ?? NotificationNavigationService.instance.navigatorKey,
-        _friendSearchPageBuilder = friendSearchPageBuilder,
-        _friendSearchNavigator = friendSearchNavigator,
-        _deepLinkInvitePreferences =
-            deepLinkInvitePreferences ?? const DeepLinkInvitePreferences(),
-        _growthAnalytics = growthAnalytics,
-        _now = now ?? DateTime.now,
-        _debugLogger = debugLogger;
+    this._debugLogger = AppLogger.debug,
+  }) : navigatorKey =
+           navigatorKey ?? NotificationNavigationService.instance.navigatorKey,
+       _deepLinkInvitePreferences =
+           deepLinkInvitePreferences ?? const DeepLinkInvitePreferences(),
+       _now = now ?? DateTime.now;
 
   static final DeepLinkNavigationService instance = DeepLinkNavigationService();
 
@@ -106,9 +102,7 @@ class DeepLinkNavigationService {
     }
 
     _recentInviteOpens[searchId] = receivedAt;
-    analytics.trackFriendInviteOpened(
-      transport: _linkTransport(deepLink),
-    );
+    analytics.trackFriendInviteOpened(transport: _linkTransport(deepLink));
   }
 
   FriendInviteLinkTransport _linkTransport(String deepLink) {
@@ -179,15 +173,15 @@ class DeepLinkNavigationService {
 
     navigator!
         .push(
-      MaterialPageRoute<void>(
-        builder: (context) => friendSearchPageBuilder!(context, searchId),
-      ),
-    )
+          MaterialPageRoute<void>(
+            builder: (context) => friendSearchPageBuilder!(context, searchId),
+          ),
+        )
         .whenComplete(() {
-      if (_activeFriendSearchId == searchId) {
-        _activeFriendSearchId = null;
-      }
-    });
+          if (_activeFriendSearchId == searchId) {
+            _activeFriendSearchId = null;
+          }
+        });
     return true;
   }
 
@@ -196,7 +190,8 @@ class DeepLinkNavigationService {
       return false;
     }
 
-    final pendingFriendSearchId = _pendingFriendSearchId ??
+    final pendingFriendSearchId =
+        _pendingFriendSearchId ??
         await _deepLinkInvitePreferences.getPendingFriendSearchId();
     if (pendingFriendSearchId == null) {
       return false;

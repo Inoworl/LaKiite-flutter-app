@@ -111,7 +111,8 @@ class _AccountDeletionWebViewPageState
       }
     } catch (e) {
       AppLogger.error(
-          'WebViewController initialization error: ${e.toString()}');
+        'WebViewController initialization error: ${e.toString()}',
+      );
       if (mounted && !_isDisposed) {
         setState(() {
           _hasError = true;
@@ -230,10 +231,7 @@ class _AccountDeletionWebViewPageState
             SizedBox(height: 16),
             Text(
               'アカウント削除ページを読み込み中...',
-              style: TextStyle(
-                fontSize: 16,
-                color: Colors.grey,
-              ),
+              style: TextStyle(fontSize: 16, color: Colors.grey),
             ),
           ],
         ),
@@ -247,11 +245,7 @@ class _AccountDeletionWebViewPageState
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            Icons.error_outline,
-            size: 64,
-            color: Colors.red.shade300,
-          ),
+          Icon(Icons.error_outline, size: 64, color: Colors.red.shade300),
           const SizedBox(height: 16),
           Text(
             'ページの読み込みに失敗しました',
@@ -265,10 +259,7 @@ class _AccountDeletionWebViewPageState
           Text(
             _errorMessage,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 14,
-              color: Colors.grey,
-            ),
+            style: const TextStyle(fontSize: 14, color: Colors.grey),
           ),
           const SizedBox(height: 24),
           Row(

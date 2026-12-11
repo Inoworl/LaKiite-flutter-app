@@ -18,9 +18,8 @@ enum ReactionType {
   thinking,
 }
 
-@freezed
-@JsonSerializable()
-class ScheduleReaction with _$ScheduleReaction {
+@Freezed(fromJson: true, toJson: true)
+abstract class ScheduleReaction with _$ScheduleReaction {
   const factory ScheduleReaction({
     required String id,
     required String userId,
@@ -35,7 +34,8 @@ class ScheduleReaction with _$ScheduleReaction {
 
     // デバッグ用ログ追加
     AppLogger.debug(
-        'ScheduleReaction.fromJson: createdAt=$createdAt (${createdAt?.runtimeType})');
+      'ScheduleReaction.fromJson: createdAt=$createdAt (${createdAt?.runtimeType})',
+    );
     AppLogger.debug('Full JSON: $json');
 
     if (createdAt == null) {

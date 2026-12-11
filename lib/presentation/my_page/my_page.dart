@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
 import 'dart:io';
+
 import '../../application/auth/auth_notifier.dart';
 import '../../domain/entity/user.dart';
 import 'my_page_view_model.dart';
@@ -94,18 +96,11 @@ class _MyPageState extends ConsumerState<MyPage> {
         appBar: AppBar(
           title: const Text(
             'マイページ',
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
           ),
           centerTitle: true,
         ),
-        body: const SafeArea(
-          child: Center(
-            child: CircularProgressIndicator(),
-          ),
-        ),
+        body: const SafeArea(child: Center(child: CircularProgressIndicator())),
       );
     }
 
@@ -116,10 +111,7 @@ class _MyPageState extends ConsumerState<MyPage> {
       appBar: AppBar(
         title: const Text(
           'マイページ',
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
         actions: [
@@ -185,8 +177,8 @@ class _MyPageState extends ConsumerState<MyPage> {
                                 ),
                                 const SizedBox(height: 16),
                                 ShortBioCard(
-                                    shortBio:
-                                        user.publicProfile.shortBio ?? ''),
+                                  shortBio: user.publicProfile.shortBio ?? '',
+                                ),
                                 const SizedBox(height: 24),
                                 const SectionHeader(
                                   icon: Icons.event,
@@ -275,18 +267,11 @@ class _EmptyUserState extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            Icons.error_outline,
-            size: 64,
-            color: Colors.grey[400],
-          ),
+          Icon(Icons.error_outline, size: 64, color: Colors.grey[400]),
           const SizedBox(height: 16),
           Text(
             'ユーザー情報が見つかりません',
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.grey[600],
-            ),
+            style: TextStyle(fontSize: 16, color: Colors.grey[600]),
           ),
           const SizedBox(height: 16),
           ElevatedButton(
@@ -311,26 +296,16 @@ class _InvalidUserDataState extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            Icons.warning_outlined,
-            size: 64,
-            color: Colors.orange[400],
-          ),
+          Icon(Icons.warning_outlined, size: 64, color: Colors.orange[400]),
           const SizedBox(height: 16),
           Text(
             'ユーザーデータに問題があります',
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.grey[600],
-            ),
+            style: TextStyle(fontSize: 16, color: Colors.grey[600]),
           ),
           const SizedBox(height: 8),
           Text(
             'アプリを再起動してください',
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.grey[500],
-            ),
+            style: TextStyle(fontSize: 14, color: Colors.grey[500]),
           ),
           const SizedBox(height: 16),
           ElevatedButton(
@@ -356,26 +331,16 @@ class _ErrorState extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            Icons.error_outline,
-            size: 64,
-            color: Colors.red[300],
-          ),
+          Icon(Icons.error_outline, size: 64, color: Colors.red[300]),
           const SizedBox(height: 16),
           Text(
             'エラーが発生しました',
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.grey[600],
-            ),
+            style: TextStyle(fontSize: 16, color: Colors.grey[600]),
           ),
           const SizedBox(height: 8),
           Text(
             error.toString(),
-            style: TextStyle(
-              fontSize: 12,
-              color: Colors.grey[500],
-            ),
+            style: TextStyle(fontSize: 12, color: Colors.grey[500]),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 16),

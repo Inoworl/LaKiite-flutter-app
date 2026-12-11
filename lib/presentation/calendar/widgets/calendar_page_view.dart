@@ -13,8 +13,10 @@ import 'package:lakiite/presentation/list/display_list_providers.dart';
 import 'package:lakiite/presentation/schedule/schedule_display_order.dart';
 import 'package:lakiite/presentation/theme/app_theme.dart';
 import 'package:lakiite/presentation/calendar/create_schedule_page.dart';
+
 import 'dart:convert';
 import 'dart:async'; // Timerのインポートを追加
+
 import 'package:flutter/gestures.dart' show DragStartBehavior;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:lakiite/utils/logger.dart'; // AppLoggerのインポートを追加
@@ -22,7 +24,8 @@ import 'package:lakiite/utils/logger.dart'; // AppLoggerのインポートを追
 // 現在表示中のカレンダーページインデックスを保持するプロバイダー
 final calendarCurrentIndexProvider =
     AutoDisposeStateNotifierProvider<CalendarIndexNotifier, int>(
-        (ref) => CalendarIndexNotifier());
+      (ref) => CalendarIndexNotifier(),
+    );
 
 // カレンダーインデックスを管理するStateNotifier
 class CalendarIndexNotifier extends StateNotifier<int> {
@@ -73,10 +76,7 @@ const double _calendarPageTurnThreshold = 0.07;
 
 /// カレンダーの横スワイプ向けに、短い低速ドラッグでも前後月へスナップする物理挙動。
 class CalendarPageScrollPhysics extends PageScrollPhysics {
-  const CalendarPageScrollPhysics({
-    required this.pageTarget,
-    super.parent,
-  });
+  const CalendarPageScrollPhysics({required this.pageTarget, super.parent});
 
   /// ユーザーのドラッグ量から決めたスナップ先ページ。
   final int? Function() pageTarget;
@@ -124,8 +124,9 @@ class CalendarPageScrollPhysics extends PageScrollPhysics {
 
 // 祝日データを取得して永続的にキャッシュするプロバイダー
 final holidaysProvider = FutureProvider<Map<String, String>>((ref) async {
-  final String jsonString =
-      await rootBundle.loadString('assets/data/japanese_holidays.json');
+  final String jsonString = await rootBundle.loadString(
+    'assets/data/japanese_holidays.json',
+  );
   final Map<String, dynamic> jsonMap = json.decode(jsonString);
   return Map<String, String>.from(jsonMap);
 });
@@ -179,32 +180,30 @@ class CalendarPageView extends HookConsumerWidget {
     final visibleMonthSchedules = currentUserId == null
         ? const AsyncValue<List<Schedule>>.data([])
         : ref.watch(
-            calendarMonthSchedulesProvider(
-              (
-                userId: currentUserId,
-                displayMonth: visibleDateTime,
-              ),
-            ),
+            calendarMonthSchedulesProvider((
+              userId: currentUserId,
+              displayMonth: visibleDateTime,
+            )),
           );
     if (currentUserId != null) {
-      for (int offset = -_schedulePrefetchMonthsRange;
-          offset <= _schedulePrefetchMonthsRange;
-          offset++) {
+      for (
+        int offset = -_schedulePrefetchMonthsRange;
+        offset <= _schedulePrefetchMonthsRange;
+        offset++
+      ) {
         if (offset == 0) {
           continue;
         }
 
         ref.watch(
-          calendarMonthSchedulesProvider(
-            (
-              userId: currentUserId,
-              displayMonth: DateTime(
-                visibleDateTime.year,
-                visibleDateTime.month + offset,
-                1,
-              ),
+          calendarMonthSchedulesProvider((
+            userId: currentUserId,
+            displayMonth: DateTime(
+              visibleDateTime.year,
+              visibleDateTime.month + offset,
+              1,
             ),
-          ),
+          )),
         );
       }
     }
@@ -295,15 +294,13 @@ class CalendarPageView extends HookConsumerWidget {
       _scheduleCleanup(ref, index, isMounted);
     }
 
-    void commitPageChange(
-      int index, {
-      required bool updateCacheWindow,
-    }) {
+    void commitPageChange(int index, {required bool updateCacheWindow}) {
       try {
         final currentIndex = ref.read(calendarCurrentIndexProvider);
         if ((index - currentIndex).abs() > 15) {
-          final safeIndex =
-              index > currentIndex ? currentIndex + 15 : currentIndex - 15;
+          final safeIndex = index > currentIndex
+              ? currentIndex + 15
+              : currentIndex - 15;
 
           if (ref.exists(calendarCurrentIndexProvider)) {
             ref.read(calendarCurrentIndexProvider.notifier).update(safeIndex);
@@ -452,7 +449,9 @@ class CalendarPageView extends HookConsumerWidget {
                 Text(
                   '$visibleYear年$visibleMonth',
                   style: const TextStyle(
-                      fontSize: 18, fontWeight: FontWeight.bold),
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 ElevatedButton.icon(
                   onPressed: () {
@@ -463,10 +462,7 @@ class CalendarPageView extends HookConsumerWidget {
                     );
                   },
                   icon: const Icon(Icons.add, size: 20),
-                  label: const Text(
-                    '予定を作成',
-                    style: TextStyle(fontSize: 14),
-                  ),
+                  label: const Text('予定を作成', style: TextStyle(fontSize: 14)),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Theme.of(context).primaryColor,
                     foregroundColor: Colors.white,
@@ -523,11 +519,13 @@ class CalendarPageView extends HookConsumerWidget {
                     dragStartIndex.value != null &&
                     pageController.hasClients) {
                   dragDistance.value += notification.dragDetails!.delta.dx;
-                  final dragThreshold = notification.metrics.viewportDimension *
+                  final dragThreshold =
+                      notification.metrics.viewportDimension *
                       _calendarPageTurnThreshold;
 
                   if (dragDistance.value.abs() >= dragThreshold) {
-                    final targetPage = dragStartIndex.value! +
+                    final targetPage =
+                        dragStartIndex.value! +
                         (dragDistance.value < 0 ? 1 : -1);
                     if (targetPage >= 800 && targetPage <= 1600) {
                       pendingPageTarget.value = targetPage;
@@ -542,31 +540,31 @@ class CalendarPageView extends HookConsumerWidget {
                   dragStartIndex.value = null;
                   dragDistance.value = 0;
 
-                  final settledIndex = pendingPageChangedIndex.value ??
+                  final settledIndex =
+                      pendingPageChangedIndex.value ??
                       pageController.page?.round();
                   pendingPageChangedIndex.value = null;
 
                   if (settledIndex != null) {
-                    commitPageChange(
-                      settledIndex,
-                      updateCacheWindow: false,
-                    );
+                    commitPageChange(settledIndex, updateCacheWindow: false);
                   }
 
                   // タイマーをキャンセルして再設定
                   _scheduleUiRestoreTimer?.cancel();
-                  _scheduleUiRestoreTimer =
-                      Timer(_calendarScheduleUiRestoreDelay, () {
-                    if (!isMounted()) {
-                      return;
-                    }
-                    _isSliding = false;
+                  _scheduleUiRestoreTimer = Timer(
+                    _calendarScheduleUiRestoreDelay,
+                    () {
+                      if (!isMounted()) {
+                        return;
+                      }
+                      _isSliding = false;
 
-                    if (ref.exists(calendarOptimizationProvider)) {
-                      ref.read(calendarOptimizationProvider.notifier).state =
-                          false;
-                    }
-                  });
+                      if (ref.exists(calendarOptimizationProvider)) {
+                        ref.read(calendarOptimizationProvider.notifier).state =
+                            false;
+                      }
+                    },
+                  );
 
                   _slidingTimer?.cancel();
                   _slidingTimer = Timer(_calendarSettledFetchDelay, () {
@@ -580,8 +578,9 @@ class CalendarPageView extends HookConsumerWidget {
                           false;
                     }
 
-                    final committedIndex =
-                        ref.read(calendarCurrentIndexProvider);
+                    final committedIndex = ref.read(
+                      calendarCurrentIndexProvider,
+                    );
                     updateMonthCacheWindow(committedIndex);
                   });
                 }
@@ -599,7 +598,7 @@ class CalendarPageView extends HookConsumerWidget {
                   // インデックスが事前レンダリング範囲外で未レンダリングの場合は空のプレースホルダーを表示
                   final isPreRendered =
                       (index >= currentIndexValue - _preRenderMonthsRange &&
-                          index <= currentIndexValue + _preRenderMonthsRange);
+                      index <= currentIndexValue + _preRenderMonthsRange);
                   final isAlreadyRendered = renderedMonths.contains(index);
 
                   if (!isPreRendered && !isAlreadyRendered) {
@@ -616,7 +615,7 @@ class CalendarPageView extends HookConsumerWidget {
                         if (!current.contains(index)) {
                           ref.read(renderedMonthsProvider.notifier).state = {
                             ...current,
-                            index
+                            index,
                           };
                         }
                       }
@@ -640,13 +639,15 @@ class CalendarPageView extends HookConsumerWidget {
                     child: shouldCache
                         ? KeepAliveCalendarPage(
                             key: ValueKey(
-                                'calendar_page_${dateTime.year}_${dateTime.month}'),
+                              'calendar_page_${dateTime.year}_${dateTime.month}',
+                            ),
                             visiblePageDate: dateTime,
                             monthKey: monthKey,
                           )
                         : CalendarPageFrame(
                             key: ValueKey(
-                                'calendar_page_${dateTime.year}_${dateTime.month}'),
+                              'calendar_page_${dateTime.year}_${dateTime.month}',
+                            ),
                             visiblePageDate: dateTime,
                             monthKey: monthKey,
                           ),
@@ -660,10 +661,7 @@ class CalendarPageView extends HookConsumerWidget {
 
                   // ビルド中に状態を変更しないよう、非同期処理で実行
                   Future.microtask(
-                    () => commitPageChange(
-                      index,
-                      updateCacheWindow: true,
-                    ),
+                    () => commitPageChange(index, updateCacheWindow: true),
                   );
                 },
               ),
@@ -676,7 +674,10 @@ class CalendarPageView extends HookConsumerWidget {
 
   // 不要なページのクリーンアップをスケジュール
   void _scheduleCleanup(
-      WidgetRef ref, int currentIndex, bool Function() isMounted) {
+    WidgetRef ref,
+    int currentIndex,
+    bool Function() isMounted,
+  ) {
     final lastCleanup = ref.read(lastCleanupTimeProvider);
     final now = DateTime.now();
 
@@ -710,14 +711,17 @@ class CalendarPageView extends HookConsumerWidget {
 
           // アクティブ範囲外かつ保持範囲外のインデックスをフィルタリング
           final toRemove = renderedIndices
-              .where((idx) =>
-                  !activeIndices.contains(idx) && !retainIndices.contains(idx))
+              .where(
+                (idx) =>
+                    !activeIndices.contains(idx) &&
+                    !retainIndices.contains(idx),
+              )
               .toSet();
 
           // 削除対象がある場合、レンダリング済みセットから除外
           if (toRemove.isNotEmpty) {
             ref.read(renderedMonthsProvider.notifier).state = {
-              ...renderedIndices.difference(toRemove)
+              ...renderedIndices.difference(toRemove),
             };
           }
 
@@ -744,7 +748,7 @@ class CalendarPageView extends HookConsumerWidget {
       '9月',
       '10月',
       '11月',
-      '12月'
+      '12月',
     ];
     return monthNames[month - 1];
   }
@@ -869,10 +873,11 @@ class CalendarPageContent extends HookConsumerWidget {
 
   // より効率的なスケジュールマップの生成
   Map<String, List<Schedule>> _generateOptimizedScheduleMap(
-      List<DateTime> dates,
-      List<Schedule> schedules,
-      DateTime visibleMonth,
-      bool optimized) {
+    List<DateTime> dates,
+    List<Schedule> schedules,
+    DateTime visibleMonth,
+    bool optimized,
+  ) {
     final Map<String, List<Schedule>> result = {};
 
     // 日付キーを事前に作成
@@ -906,8 +911,9 @@ class CalendarPageContent extends HookConsumerWidget {
 
     // 最適化モード時は表示月のみ処理
     if (optimized) {
-      final relevantDates =
-          dates.where((date) => date.month == visibleMonth.month).toList();
+      final relevantDates = dates
+          .where((date) => date.month == visibleMonth.month)
+          .toList();
 
       for (final date in relevantDates) {
         final targetDate = DateTime(date.year, date.month, date.day);
@@ -959,56 +965,61 @@ class CalendarPageContent extends HookConsumerWidget {
     final schedulesAsync = currentUserId == null
         ? const AsyncValue<List<Schedule>>.data([])
         : ref.watch(
-            calendarMonthSchedulesProvider(
-              (
-                userId: currentUserId,
-                displayMonth: visiblePageDate,
-              ),
-            ),
+            calendarMonthSchedulesProvider((
+              userId: currentUserId,
+              displayMonth: visiblePageDate,
+            )),
           );
 
     // メモ化して再計算を防止
-    final currentDates =
-        useMemoized(() => _getCurrentDates(visiblePageDate), [visiblePageDate]);
+    final currentDates = useMemoized(() => _getCurrentDates(visiblePageDate), [
+      visiblePageDate,
+    ]);
     final schedules = schedulesAsync.valueOrNull ?? const <Schedule>[];
 
     // 日付ごとにスケジュールをフィルタリング（最適化）- 高速アルゴリズムを使用
     final dateSchedulesMap = useMemoized(() {
       return _generateOptimizedScheduleMap(
-          currentDates, schedules, visiblePageDate, isOptimized);
+        currentDates,
+        schedules,
+        visiblePageDate,
+        isOptimized,
+      );
     }, [currentDates, schedules, visiblePageDate, isOptimized]);
     final stableDateSchedulesMap = useRef(dateSchedulesMap);
-    final hasStableSchedules =
-        stableDateSchedulesMap.value.values.any((items) => items.isNotEmpty);
+    final hasStableSchedules = stableDateSchedulesMap.value.values.any(
+      (items) => items.isNotEmpty,
+    );
     if (!isOptimized || !hasStableSchedules) {
       stableDateSchedulesMap.value = dateSchedulesMap;
     }
-    final displayDateSchedulesMap =
-        isOptimized ? stableDateSchedulesMap.value : dateSchedulesMap;
+    final displayDateSchedulesMap = isOptimized
+        ? stableDateSchedulesMap.value
+        : dateSchedulesMap;
 
     // 日付別セルを事前に計算してパフォーマンスを向上（最適化モードではシンプルなセル）
     final dateCells = useMemoized(
-        () => List.generate(6, (rowIndex) {
-              final rowDates =
-                  currentDates.sublist(rowIndex * 7, (rowIndex + 1) * 7);
+      () => List.generate(6, (rowIndex) {
+        final rowDates = currentDates.sublist(rowIndex * 7, (rowIndex + 1) * 7);
 
-              // 最適化モードでは簡易表示
-              if (isOptimized) {
-                return OptimizedDatesRow(
-                  rowIndex: rowIndex,
-                  dates: rowDates,
-                  dateSchedulesMap: displayDateSchedulesMap,
-                  visibleMonth: visiblePageDate,
-                );
-              }
+        // 最適化モードでは簡易表示
+        if (isOptimized) {
+          return OptimizedDatesRow(
+            rowIndex: rowIndex,
+            dates: rowDates,
+            dateSchedulesMap: displayDateSchedulesMap,
+            visibleMonth: visiblePageDate,
+          );
+        }
 
-              return DatesRow(
-                dates: rowDates,
-                dateSchedulesMap: displayDateSchedulesMap,
-                visibleMonth: visiblePageDate,
-              );
-            }),
-        [currentDates, displayDateSchedulesMap, visiblePageDate, isOptimized]);
+        return DatesRow(
+          dates: rowDates,
+          dateSchedulesMap: displayDateSchedulesMap,
+          visibleMonth: visiblePageDate,
+        );
+      }),
+      [currentDates, displayDateSchedulesMap, visiblePageDate, isOptimized],
+    );
 
     // パフォーマンス最適化のためのコンテナ
     return RepaintBoundary(
@@ -1016,9 +1027,7 @@ class CalendarPageContent extends HookConsumerWidget {
           ? OptimizedCalendarLayout(
               children: [const DaysOfTheWeek(), ...dateCells],
             )
-          : Column(
-              children: [const DaysOfTheWeek(), ...dateCells],
-            ),
+          : Column(children: [const DaysOfTheWeek(), ...dateCells]),
     );
   }
 }
@@ -1044,8 +1053,8 @@ class DaysOfTheWeek extends StatelessWidget {
                 color: day == '日'
                     ? AppTheme.weekendColor
                     : day == '土'
-                        ? Colors.blue
-                        : null,
+                    ? Colors.blue
+                    : null,
               ),
             ),
           ),
@@ -1086,9 +1095,7 @@ class DatesRow extends StatelessWidget {
       );
     }).toList();
 
-    return Expanded(
-      child: Row(children: dateCells),
-    );
+    return Expanded(child: Row(children: dateCells));
   }
 }
 
@@ -1115,7 +1122,7 @@ class DateCell extends ConsumerWidget {
     final currentUserId = ref.watch(currentUserIdProvider);
     final displayLists =
         ref.watch(userDisplayListsStreamProvider).valueOrNull ??
-            const <DisplayList>[];
+        const <DisplayList>[];
 
     // 祝日のチェック（コンテキストからProviderScopeを取得）
     final dateString =
@@ -1127,8 +1134,8 @@ class DateCell extends ConsumerWidget {
     try {
       // 安全に祝日データを取得
       if (ProviderScope.containerOf(context).exists(cachedHolidaysProvider)) {
-        cachedHolidays =
-            ProviderScope.containerOf(context).read(cachedHolidaysProvider);
+        cachedHolidays = ProviderScope.containerOf(context)
+            .read(cachedHolidaysProvider);
         isHoliday = cachedHolidays.containsKey(dateString);
       }
     } catch (e) {
@@ -1244,15 +1251,15 @@ class OptimizedDateCell extends StatelessWidget {
     final cellColor = isToday
         ? Colors.blue.shade50
         : !isCurrentMonth
-            ? Colors.grey.shade100
-            : null;
+        ? Colors.grey.shade100
+        : null;
     final dayTextColor = isHoliday || isWeekend
         ? AppTheme.weekendColor
         : isSaturday
-            ? Colors.blue
-            : !isCurrentMonth
-                ? Colors.grey.shade500
-                : null;
+        ? Colors.blue
+        : !isCurrentMonth
+        ? Colors.grey.shade500
+        : null;
 
     return RepaintBoundary(
       child: Material(
@@ -1261,8 +1268,9 @@ class OptimizedDateCell extends StatelessWidget {
           onTap: () {
             // 選択された日付をProviderに保存
             ProviderScope.containerOf(context)
-                .read(selectedDateProvider.notifier)
-                .state = date;
+                    .read(selectedDateProvider.notifier)
+                    .state =
+                date;
 
             // DailyScheduleViewに遷移
             Navigator.of(context).push(
@@ -1282,9 +1290,13 @@ class OptimizedDateCell extends StatelessWidget {
                   decoration: BoxDecoration(
                     border: Border(
                       top: BorderSide(
-                          color: Theme.of(context).dividerColor, width: 1),
+                        color: Theme.of(context).dividerColor,
+                        width: 1,
+                      ),
                       right: BorderSide(
-                          color: Theme.of(context).dividerColor, width: 1),
+                        color: Theme.of(context).dividerColor,
+                        width: 1,
+                      ),
                     ),
                     color: cellColor,
                   ),
@@ -1309,10 +1321,13 @@ class OptimizedDateCell extends StatelessWidget {
                       ...visibleSchedules.map((schedule) {
                         final isOwner =
                             ScheduleOwnershipStyle.isOwnedByCurrentUser(
-                                schedule, currentUserId);
+                              schedule,
+                              currentUserId,
+                            );
                         // デバッグログを追加
                         AppLogger.debug(
-                            'OptimizedDateCell - 予定: ${schedule.title}, オーナーID: ${schedule.ownerId}, currentUserId: $currentUserId, isOwner: $isOwner');
+                          'OptimizedDateCell - 予定: ${schedule.title}, オーナーID: ${schedule.ownerId}, currentUserId: $currentUserId, isOwner: $isOwner',
+                        );
 
                         final ownershipStyle = ScheduleOwnershipStyle.resolve(
                           context,
@@ -1326,12 +1341,15 @@ class OptimizedDateCell extends StatelessWidget {
                           ownerBorderColor: Colors.grey.shade400,
                         );
                         AppLogger.debug(
-                            'OptimizedDateCell - 判定結果: ${schedule.title}, isOwner=$isOwner');
+                          'OptimizedDateCell - 判定結果: ${schedule.title}, isOwner=$isOwner',
+                        );
 
                         return Container(
                           margin: const EdgeInsets.only(bottom: 0.5),
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 2, vertical: 0.5),
+                            horizontal: 2,
+                            vertical: 0.5,
+                          ),
                           decoration: BoxDecoration(
                             color: ownershipStyle.backgroundColor,
                             border: Border.all(
@@ -1399,20 +1417,13 @@ class OptimizedDateCell extends StatelessWidget {
 
 // スクロール中の軽量表示用ウィジェット
 class OptimizedCalendarLayout extends StatelessWidget {
-  const OptimizedCalendarLayout({
-    required this.children,
-    super.key,
-  });
+  const OptimizedCalendarLayout({required this.children, super.key});
 
   final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: Column(
-        children: children,
-      ),
-    );
+    return RepaintBoundary(child: Column(children: children));
   }
 }
 
@@ -1451,9 +1462,7 @@ class OptimizedDatesRow extends StatelessWidget {
     }).toList();
 
     return Expanded(
-      child: RepaintBoundary(
-        child: Row(children: dateCells),
-      ),
+      child: RepaintBoundary(child: Row(children: dateCells)),
     );
   }
 }
@@ -1489,8 +1498,8 @@ class LightweightDateCell extends StatelessWidget {
     try {
       // 安全に祝日データを取得
       if (ProviderScope.containerOf(context).exists(cachedHolidaysProvider)) {
-        cachedHolidays =
-            ProviderScope.containerOf(context).read(cachedHolidaysProvider);
+        cachedHolidays = ProviderScope.containerOf(context)
+            .read(cachedHolidaysProvider);
         isHoliday = cachedHolidays.containsKey(dateString);
       }
     } catch (e) {
@@ -1502,16 +1511,16 @@ class LightweightDateCell extends StatelessWidget {
     final dayTextColor = isHoliday || isWeekend
         ? AppTheme.weekendColor
         : isSaturday
-            ? Colors.blue
-            : !isCurrentMonth
-                ? Colors.grey.shade500
-                : null;
+        ? Colors.blue
+        : !isCurrentMonth
+        ? Colors.grey.shade500
+        : null;
 
     final cellColor = isToday
         ? Colors.blue.shade50
         : !isCurrentMonth
-            ? Colors.grey.shade100
-            : null;
+        ? Colors.grey.shade100
+        : null;
 
     return Material(
       color: Colors.transparent,
@@ -1519,8 +1528,9 @@ class LightweightDateCell extends StatelessWidget {
         onTap: () {
           // 選択された日付をProviderに保存
           ProviderScope.containerOf(context)
-              .read(selectedDateProvider.notifier)
-              .state = date;
+                  .read(selectedDateProvider.notifier)
+                  .state =
+              date;
 
           // DailyScheduleViewに遷移
           Navigator.of(context).push(
@@ -1536,8 +1546,10 @@ class LightweightDateCell extends StatelessWidget {
           decoration: BoxDecoration(
             border: Border(
               top: BorderSide(color: Theme.of(context).dividerColor, width: 1),
-              right:
-                  BorderSide(color: Theme.of(context).dividerColor, width: 1),
+              right: BorderSide(
+                color: Theme.of(context).dividerColor,
+                width: 1,
+              ),
             ),
             color: cellColor,
           ),
@@ -1580,10 +1592,7 @@ class LightweightDateCell extends StatelessWidget {
 
 // 未レンダリングページのプレースホルダー
 class CalendarPlaceholder extends StatelessWidget {
-  const CalendarPlaceholder({
-    required this.index,
-    super.key,
-  });
+  const CalendarPlaceholder({required this.index, super.key});
 
   final int index;
 

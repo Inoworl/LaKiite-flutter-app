@@ -41,10 +41,7 @@ abstract class IListManager {
 }
 
 class ListManager implements IListManager {
-  ListManager(
-    this._listRepository, {
-    IScheduleAccessGrantRepository? scheduleAccessGrantRepository,
-  }) : _scheduleAccessGrantRepository = scheduleAccessGrantRepository;
+  ListManager(this._listRepository, {this._scheduleAccessGrantRepository});
 
   final IListRepository _listRepository;
   final IScheduleAccessGrantRepository? _scheduleAccessGrantRepository;

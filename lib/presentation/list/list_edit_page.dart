@@ -1,7 +1,9 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
+
 import '../../application/list/list_notifier.dart';
 import '../../domain/entity/list.dart';
 import '../../infrastructure/providers.dart';
@@ -51,13 +53,14 @@ class _ListEditPageState extends ConsumerState<ListEditPage> {
         return;
       }
 
-      final compressedImage =
-          await ref.read(imageProcessorServiceProvider).compressImage(
-                croppedImage,
-                minWidth: 1024,
-                minHeight: 1024,
-                quality: 90,
-              );
+      final compressedImage = await ref
+          .read(imageProcessorServiceProvider)
+          .compressImage(
+            croppedImage,
+            minWidth: 1024,
+            minHeight: 1024,
+            quality: 90,
+          );
 
       if (!mounted) {
         return;
@@ -76,9 +79,8 @@ class _ListEditPageState extends ConsumerState<ListEditPage> {
 
   Future<void> _saveChanges(UserList currentList) async {
     if (_nameController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('リスト名を入力してください')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('リスト名を入力してください')));
       return;
     }
 
@@ -87,14 +89,16 @@ class _ListEditPageState extends ConsumerState<ListEditPage> {
     try {
       String? newIconUrl = currentList.iconUrl;
       if (_selectedImage != null) {
-        newIconUrl = await ref.read(storageServiceProvider).uploadFile(
-          path: 'v1/lists/icon/${currentList.ownerId}/${currentList.id}',
-          file: _selectedImage!,
-          metadata: {
-            'ownerId': currentList.ownerId,
-            'listId': currentList.id,
-          },
-        );
+        newIconUrl = await ref
+            .read(storageServiceProvider)
+            .uploadFile(
+              path: 'v1/lists/icon/${currentList.ownerId}/${currentList.id}',
+              file: _selectedImage!,
+              metadata: {
+                'ownerId': currentList.ownerId,
+                'listId': currentList.id,
+              },
+            );
       }
 
       // メンバーリストの更新
@@ -163,12 +167,13 @@ class _ListEditPageState extends ConsumerState<ListEditPage> {
                       backgroundImage: _selectedImage != null
                           ? FileImage(_selectedImage!)
                           : (currentList.iconUrl != null
-                              ? NetworkImage(currentList.iconUrl!)
-                              : null) as ImageProvider?,
+                                    ? NetworkImage(currentList.iconUrl!)
+                                    : null)
+                                as ImageProvider?,
                       child:
                           _selectedImage == null && currentList.iconUrl == null
-                              ? const Icon(Icons.list, size: 50)
-                              : null,
+                          ? const Icon(Icons.list, size: 50)
+                          : null,
                     ),
                     Positioned(
                       right: 0,

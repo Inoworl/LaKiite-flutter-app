@@ -17,7 +17,7 @@ part 'schedule_state.freezed.dart';
 /// - [freezed]パッケージによるイミュータブルな状態管理
 /// - Union型による型安全な状態遷移
 @freezed
-class ScheduleState with _$ScheduleState {
+sealed class ScheduleState with _$ScheduleState {
   /// 初期状態を表すファクトリーメソッド
   ///
   /// 用途:
@@ -97,5 +97,7 @@ class ScheduleState with _$ScheduleState {
   /// - 既存データを保持したままエラー状態を表現
   /// - UIでのデータ表示を継続しながらエラーを通知
   const factory ScheduleState.errorWithData(
-      List<Schedule> schedules, String message) = _ErrorWithData;
+    List<Schedule> schedules,
+    String message,
+  ) = _ErrorWithData;
 }

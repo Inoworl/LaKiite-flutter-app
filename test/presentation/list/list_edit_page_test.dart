@@ -127,8 +127,7 @@ class _CapturingListRepository implements IListRepository {
     required String ownerId,
     String? iconUrl,
     String? description,
-  }) =>
-      Future.error(UnimplementedError());
+  }) => Future.error(UnimplementedError());
 
   @override
   Future<void> deleteList(String listId) => Future.error(UnimplementedError());

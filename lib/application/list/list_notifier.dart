@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lakiite/application/auth/auth_state.dart';
 import 'package:lakiite/application/auth/auth_notifier.dart';
 import 'package:lakiite/application/list/list_state.dart';
@@ -8,7 +8,11 @@ import 'package:lakiite/domain/entity/list.dart';
 import 'package:lakiite/app/di/providers.dart';
 import 'package:lakiite/utils/logger.dart';
 
-part 'list_notifier.g.dart';
+final listNotifierProvider =
+    AsyncNotifierProvider.autoDispose<ListNotifier, ListState>(
+      ListNotifier.new,
+      name: 'listNotifierProvider',
+    );
 
 /// プライベートリスト状態を管理するNotifierクラス
 ///
@@ -19,7 +23,6 @@ part 'list_notifier.g.dart';
 ///
 /// Riverpodの状態管理システムと統合され、
 /// アプリケーション全体でリスト状態を共有します。
-@riverpod
 class ListNotifier extends AutoDisposeAsyncNotifier<ListState> {
   StreamSubscription<List<UserList>>? _listSubscription;
 
@@ -72,7 +75,9 @@ class ListNotifier extends AutoDisposeAsyncNotifier<ListState> {
   }) async {
     state = const AsyncValue.loading();
     try {
-      await ref.read(listManagerProvider).createList(
+      await ref
+          .read(listManagerProvider)
+          .createList(
             userId: ownerId,
             listName: listName,
             memberIds: memberIds,
@@ -170,7 +175,8 @@ class ListNotifier extends AutoDisposeAsyncNotifier<ListState> {
     );
     if (!isAuthenticated) {
       AppLogger.debug(
-          'ListNotifier: 認証状態が一致しないためリスト監視を開始しません - ownerId: $ownerId');
+        'ListNotifier: 認証状態が一致しないためリスト監視を開始しません - ownerId: $ownerId',
+      );
       state = const AsyncValue.data(ListState.initial());
       return;
     }
@@ -179,19 +185,19 @@ class ListNotifier extends AutoDisposeAsyncNotifier<ListState> {
         .read(listManagerProvider)
         .watchAuthenticatedUserLists(ownerId)
         .listen(
-      (lists) {
-        state = AsyncValue.data(ListState.loaded(lists));
-      },
-      onError: (error) {
-        final message = error.toString();
-        if (message.contains('permission-denied') ||
-            message.contains('User not authenticated')) {
-          AppLogger.warning('ListNotifier: 認証解除後のリスト監視エラーを無視します: $error');
-          unawaited(_stopWatchingLists(resetState: true));
-          return;
-        }
-        state = AsyncValue.data(ListState.error(error.toString()));
-      },
-    );
+          (lists) {
+            state = AsyncValue.data(ListState.loaded(lists));
+          },
+          onError: (error) {
+            final message = error.toString();
+            if (message.contains('permission-denied') ||
+                message.contains('User not authenticated')) {
+              AppLogger.warning('ListNotifier: 認証解除後のリスト監視エラーを無視します: $error');
+              unawaited(_stopWatchingLists(resetState: true));
+              return;
+            }
+            state = AsyncValue.data(ListState.error(error.toString()));
+          },
+        );
   }
 }

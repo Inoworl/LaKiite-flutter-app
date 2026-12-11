@@ -5,11 +5,7 @@ void main() {
   group('UserFcmTokenService.extractFcmTokens', () {
     test('fcmTokens配列から重複排除して返す', () {
       final tokens = UserFcmTokenService.extractFcmTokens({
-        'fcmTokens': [
-          'android-token',
-          'ios-token',
-          'android-token',
-        ],
+        'fcmTokens': ['android-token', 'ios-token', 'android-token'],
       });
 
       expect(tokens, ['android-token', 'ios-token']);
@@ -26,11 +22,7 @@ void main() {
     test('空文字や不正な形式は除外する', () {
       final tokens = UserFcmTokenService.extractFcmTokens({
         'fcmToken': '',
-        'fcmTokens': [
-          '',
-          123,
-          'web-token',
-        ],
+        'fcmTokens': ['', 123, 'web-token'],
       });
 
       expect(tokens, ['web-token']);

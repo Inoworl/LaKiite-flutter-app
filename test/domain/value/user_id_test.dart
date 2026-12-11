@@ -66,8 +66,11 @@ void main() {
 
         // Act & Assert
         for (final format in validFormats) {
-          expect(UserId.isValidFormat(format), isTrue,
-              reason: '$format should be valid');
+          expect(
+            UserId.isValidFormat(format),
+            isTrue,
+            reason: '$format should be valid',
+          );
         }
       });
 
@@ -87,8 +90,11 @@ void main() {
 
         // Act & Assert
         for (final format in invalidFormats) {
-          expect(UserId.isValidFormat(format), isFalse,
-              reason: '$format should be invalid');
+          expect(
+            UserId.isValidFormat(format),
+            isFalse,
+            reason: '$format should be invalid',
+          );
         }
       });
     });
@@ -119,8 +125,10 @@ void main() {
         expect(
           () => UserId('invalid@id'),
           throwsA(
-            predicate((e) =>
-                e is ArgumentError && e.message == 'Invalid user ID format'),
+            predicate(
+              (e) =>
+                  e is ArgumentError && e.message == 'Invalid user ID format',
+            ),
           ),
         );
       });

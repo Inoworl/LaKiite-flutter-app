@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../app/di/providers.dart';
 import '../../application/auth/auth_notifier.dart';
 import '../../application/auth/auth_state.dart';
@@ -23,9 +24,7 @@ class SettingsPage extends ConsumerWidget {
         : null;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('設定'),
-      ),
+      appBar: AppBar(title: const Text('設定')),
       body: ListView(
         children: [
           ListTile(
@@ -91,7 +90,6 @@ class SettingsPage extends ConsumerWidget {
           ),
           const Divider(),
           */
-
           ListTile(
             leading: const Icon(Icons.help_outline),
             title: const Text('使い方'),
@@ -164,9 +162,8 @@ class SettingsPage extends ConsumerWidget {
                       errorMessage = '権限エラー: アプリを再起動してください';
                     }
 
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(errorMessage)),
-                    );
+                    ScaffoldMessenger.of(context)
+                        .showSnackBar(SnackBar(content: Text(errorMessage)));
                   }
                 } finally {
                   WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -180,8 +177,10 @@ class SettingsPage extends ConsumerWidget {
           ),
           ListTile(
             leading: const Icon(Icons.web, color: Colors.blue),
-            title: const Text('アカウント削除 (Web)',
-                style: TextStyle(color: Colors.blue)),
+            title: const Text(
+              'アカウント削除 (Web)',
+              style: TextStyle(color: Colors.blue),
+            ),
             subtitle: const Text('Webページでアカウントを削除'),
             trailing: const Icon(Icons.chevron_right),
             onTap: () {
@@ -190,8 +189,10 @@ class SettingsPage extends ConsumerWidget {
           ),
           ListTile(
             leading: const Icon(Icons.delete_forever, color: Colors.red),
-            title: const Text('アカウント削除 (アプリ内)',
-                style: TextStyle(color: Colors.red)),
+            title: const Text(
+              'アカウント削除 (アプリ内)',
+              style: TextStyle(color: Colors.red),
+            ),
             subtitle: const Text('アプリ内でアカウントを削除'),
             onTap: () async {
               final confirmed = await showDialog<bool>(
@@ -207,9 +208,7 @@ class SettingsPage extends ConsumerWidget {
                       child: const Text('キャンセル'),
                     ),
                     TextButton(
-                      style: TextButton.styleFrom(
-                        foregroundColor: Colors.red,
-                      ),
+                      style: TextButton.styleFrom(foregroundColor: Colors.red),
                       onPressed: () => Navigator.pop(context, true),
                       child: const Text('削除する'),
                     ),
@@ -228,9 +227,7 @@ class SettingsPage extends ConsumerWidget {
                       content: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Text(
-                            'セキュリティのため、現在のパスワードを入力してください。',
-                          ),
+                          const Text('セキュリティのため、現在のパスワードを入力してください。'),
                           const SizedBox(height: 16),
                           TextField(
                             obscureText: true,
@@ -281,8 +278,9 @@ class SettingsPage extends ConsumerWidget {
 
                   try {
                     // 再認証付きアカウント削除を試行
-                    final authNotifier =
-                        ref.read(authNotifierProvider.notifier);
+                    final authNotifier = ref.read(
+                      authNotifierProvider.notifier,
+                    );
 
                     // まず再認証を試行
                     try {

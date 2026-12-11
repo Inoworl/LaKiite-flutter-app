@@ -28,8 +28,9 @@ void main() {
     );
     final overrides = [
       ...TestProviders.authenticatedWithFriends,
-      userListsStreamProvider
-          .overrideWith((ref) => Stream.value([listA, listB])),
+      userListsStreamProvider.overrideWith(
+        (ref) => Stream.value([listA, listB]),
+      ),
       publicUserProvider.overrideWith((ref, userId) {
         return Future.value(_publicUsers[userId]);
       }),

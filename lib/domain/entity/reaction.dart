@@ -6,14 +6,12 @@ import 'schedule_reaction.dart';
 part 'reaction.freezed.dart';
 part 'reaction.g.dart';
 
-@freezed
-
 /// スケジュールに対するユーザーのリアクションを表すドメインモデル。
 ///
 /// Firestore 上ではリアクション種別は文字列で保存されるが、domain では
 /// [ReactionType] として扱うことで取り得る値を型で表現する。
 @freezed
-class Reaction with _$Reaction {
+abstract class Reaction with _$Reaction {
   const factory Reaction({
     required String id,
     required String scheduleId,

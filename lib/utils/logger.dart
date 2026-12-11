@@ -15,7 +15,7 @@ class AppLogger {
     'schedule_detail_page.dart',
     'push_notification_service.dart',
     'notification_repository.dart',
-    'notification_badge.dart'
+    'notification_badge.dart',
   ];
 
   // 常にログを表示するかどうか
@@ -65,7 +65,8 @@ class AppLogger {
     if (_alwaysShowLogs || _enabledPaths.contains(filePath)) {
       // ignore: avoid_print
       print(
-          '🔵 [DEBUG] [${filePath.isEmpty ? 'App' : filePath.split('.').first}] $message');
+        '🔵 [DEBUG] [${filePath.isEmpty ? 'App' : filePath.split('.').first}] $message',
+      );
     }
   }
 
@@ -90,8 +91,11 @@ class AppLogger {
     }());
   }
 
-  static void errorOnly(dynamic message,
-      [dynamic errorObject, StackTrace? stackTrace]) {
+  static void errorOnly(
+    dynamic message, [
+    dynamic errorObject,
+    StackTrace? stackTrace,
+  ]) {
     assert(() {
       error(message, errorObject, stackTrace);
       return true;
@@ -106,7 +110,8 @@ class AppLogger {
     if (_alwaysShowLogs || _enabledPaths.contains(filePath)) {
       // ignore: avoid_print
       print(
-          'ℹ️ [INFO] [${filePath.isEmpty ? 'App' : filePath.split('.').first}] $message');
+        'ℹ️ [INFO] [${filePath.isEmpty ? 'App' : filePath.split('.').first}] $message',
+      );
     }
   }
 
@@ -115,7 +120,8 @@ class AppLogger {
     if (_alwaysShowLogs || _enabledPaths.contains(filePath)) {
       // ignore: avoid_print
       print(
-          '⚠️ [WARN] [${filePath.isEmpty ? 'App' : filePath.split('.').first}] $message');
+        '⚠️ [WARN] [${filePath.isEmpty ? 'App' : filePath.split('.').first}] $message',
+      );
     }
   }
 
@@ -131,7 +137,8 @@ class AppLogger {
 
       // ignore: avoid_print
       print(
-          '🔴 [ERROR] [${filePath.isEmpty ? 'App' : filePath.split('.').first}] $errorMsg');
+        '🔴 [ERROR] [${filePath.isEmpty ? 'App' : filePath.split('.').first}] $errorMsg',
+      );
 
       // エラーオブジェクトがある場合、短く表示
       if (error != null) {

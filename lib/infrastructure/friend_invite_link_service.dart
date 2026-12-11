@@ -8,12 +8,10 @@ import '../domain/interfaces/i_friend_invite_link_service.dart';
 
 class FriendInviteLinkService implements IFriendInviteLinkService {
   FriendInviteLinkService({
-    required FirebaseAuth firebaseAuth,
-    required http.Client httpClient,
-    required String endpointUrl,
-  })  : _firebaseAuth = firebaseAuth,
-        _httpClient = httpClient,
-        _endpointUrl = endpointUrl;
+    required this._firebaseAuth,
+    required this._httpClient,
+    required this._endpointUrl,
+  });
 
   factory FriendInviteLinkService.fromAppConfig({
     FirebaseAuth? firebaseAuth,

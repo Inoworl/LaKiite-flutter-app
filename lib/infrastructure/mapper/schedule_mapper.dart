@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+
 import '../../domain/entity/schedule.dart';
 import '../../domain/entity/schedule_encryption.dart';
 
@@ -10,11 +11,7 @@ class ScheduleMapper {
     SchedulePlainDetails? decryptedDetails,
   }) {
     final data = doc.data() as Map<String, dynamic>;
-    return fromFirestoreData(
-      doc.id,
-      data,
-      decryptedDetails: decryptedDetails,
-    );
+    return fromFirestoreData(doc.id, data, decryptedDetails: decryptedDetails);
   }
 
   static Schedule fromFirestoreData(
@@ -25,10 +22,12 @@ class ScheduleMapper {
     final isEncrypted = data['encrypted'] == true;
     return Schedule(
       id: id,
-      title: decryptedDetails?.title ??
+      title:
+          decryptedDetails?.title ??
           (data['title'] as String?) ??
           (isEncrypted ? '予定を復号できません' : ''),
-      description: decryptedDetails?.description ??
+      description:
+          decryptedDetails?.description ??
           (data['description'] as String?) ??
           '',
       location: decryptedDetails?.location ?? (data['location'] as String?),

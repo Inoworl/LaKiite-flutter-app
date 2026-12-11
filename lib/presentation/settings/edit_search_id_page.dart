@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../app/di/providers.dart';
 import '../../domain/value/user_id.dart';
 import '../my_page/my_page_view_model.dart';
@@ -22,8 +23,9 @@ class _EditSearchIdPageState extends ConsumerState<EditSearchIdPage> {
     super.initState();
     final user = ref.read(myPageViewModelProvider).value;
     if (user != null) {
-      _searchIdController =
-          TextEditingController(text: user.searchId.toString());
+      _searchIdController = TextEditingController(
+        text: user.searchId.toString(),
+      );
     } else {
       _searchIdController = TextEditingController();
     }
@@ -70,8 +72,9 @@ class _EditSearchIdPageState extends ConsumerState<EditSearchIdPage> {
         return;
       }
 
-      final isUnique =
-          await ref.read(userRepositoryProvider).isUserIdUnique(UserId(value));
+      final isUnique = await ref
+          .read(userRepositoryProvider)
+          .isUserIdUnique(UserId(value));
       if (!isUnique) {
         setState(() {
           _errorText = 'この検索IDは既に使用されています';
@@ -146,10 +149,7 @@ class _EditSearchIdPageState extends ConsumerState<EditSearchIdPage> {
               children: [
                 const Text(
                   '検索ID',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
                 TextField(
@@ -176,10 +176,7 @@ class _EditSearchIdPageState extends ConsumerState<EditSearchIdPage> {
                 const SizedBox(height: 16),
                 const Text(
                   '検索IDは他のユーザーがあなたを見つけるために使用されます。\n一度設定すると変更できない場合がありますので、慎重に選んでください。',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.grey,
-                  ),
+                  style: TextStyle(fontSize: 12, color: Colors.grey),
                 ),
               ],
             ),

@@ -14,17 +14,11 @@ class ScheduleDigestSettingsPage extends ConsumerWidget {
     final settingsAsync = ref.watch(scheduleDigestSettingsProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('朝の共有予定通知'),
-      ),
+      appBar: AppBar(title: const Text('朝の共有予定通知')),
       body: settingsAsync.when(
-        data: (settings) => _ScheduleDigestSettingsContent(
-          settings: settings,
-        ),
+        data: (settings) => _ScheduleDigestSettingsContent(settings: settings),
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, _) => Center(
-          child: Text('通知設定の取得に失敗しました: $error'),
-        ),
+        error: (error, _) => Center(child: Text('通知設定の取得に失敗しました: $error')),
       ),
     );
   }
@@ -71,14 +65,12 @@ class _ScheduleDigestSettingsContentState
       final repository = ref.read(scheduleDigestSettingsRepositoryProvider);
       await repository.saveCurrentUserSettings(_draftSettings);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('通知設定を保存しました')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('通知設定を保存しました')));
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('通知設定の保存に失敗しました: $error')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('通知設定の保存に失敗しました: $error')));
     } finally {
       if (mounted) {
         setState(() {
@@ -94,9 +86,7 @@ class _ScheduleDigestSettingsContentState
       children: [
         const Padding(
           padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
-          child: Text(
-            '今日あなたに共有されている予定がある場合に、指定した時刻に通知を受け取れます。',
-          ),
+          child: Text('今日あなたに共有されている予定がある場合に、指定した時刻に通知を受け取れます。'),
         ),
         SwitchListTile(
           secondary: const Icon(Icons.notifications_outlined),
@@ -122,10 +112,7 @@ class _ScheduleDigestSettingsContentState
             ),
             items: [
               for (var hour = 0; hour <= 9; hour++)
-                DropdownMenuItem<int>(
-                  value: hour,
-                  child: Text('$hour時'),
-                ),
+                DropdownMenuItem<int>(value: hour, child: Text('$hour時')),
             ],
             onChanged: _draftSettings.enabled
                 ? (value) {

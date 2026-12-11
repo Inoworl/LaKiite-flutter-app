@@ -9,8 +9,9 @@ void main() {
       test('TimestampをDateTimeに変換する', () {
         final createdAt = DateTime(2026, 6, 3, 9);
 
-        final result =
-            ListRepository.parseCreatedAt(Timestamp.fromDate(createdAt));
+        final result = ListRepository.parseCreatedAt(
+          Timestamp.fromDate(createdAt),
+        );
 
         expect(result, createdAt);
       });
@@ -18,8 +19,9 @@ void main() {
       test('ISO文字列をDateTimeに変換する', () {
         final createdAt = DateTime(2026, 6, 3, 9);
 
-        final result =
-            ListRepository.parseCreatedAt(createdAt.toIso8601String());
+        final result = ListRepository.parseCreatedAt(
+          createdAt.toIso8601String(),
+        );
 
         expect(result, createdAt);
       });
@@ -68,10 +70,7 @@ void main() {
   });
 }
 
-UserList _list({
-  required String id,
-  required String listName,
-}) {
+UserList _list({required String id, required String listName}) {
   return UserList(
     id: id,
     listName: listName,

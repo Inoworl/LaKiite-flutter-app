@@ -30,49 +30,58 @@ void main() {
       );
     }
 
-    test('getAuthenticatedUserFriends returns friends sorted by display name',
-        () async {
-      final currentUser = createUser(
-        id: 'current-user',
-        displayName: 'Current User',
-        friends: const ['charlie-id', 'alice-id', 'bob-id'],
-      );
+    test(
+      'getAuthenticatedUserFriends returns friends sorted by display name',
+      () async {
+        final currentUser = createUser(
+          id: 'current-user',
+          displayName: 'Current User',
+          friends: const ['charlie-id', 'alice-id', 'bob-id'],
+        );
 
-      repository
-        ..addTestUser(currentUser)
-        ..addTestUser(createUser(id: 'charlie-id', displayName: 'Charlie'))
-        ..addTestUser(createUser(id: 'alice-id', displayName: 'Alice'))
-        ..addTestUser(createUser(id: 'bob-id', displayName: 'Bob'));
+        repository
+          ..addTestUser(currentUser)
+          ..addTestUser(createUser(id: 'charlie-id', displayName: 'Charlie'))
+          ..addTestUser(createUser(id: 'alice-id', displayName: 'Alice'))
+          ..addTestUser(createUser(id: 'bob-id', displayName: 'Bob'));
 
-      final friends = await manager.getAuthenticatedUserFriends(currentUser.id);
+        final friends = await manager.getAuthenticatedUserFriends(
+          currentUser.id,
+        );
 
-      expect(
-        friends.map((friend) => friend.displayName),
-        ['Alice', 'Bob', 'Charlie'],
-      );
-    });
+        expect(friends.map((friend) => friend.displayName), [
+          'Alice',
+          'Bob',
+          'Charlie',
+        ]);
+      },
+    );
 
-    test('watchAuthenticatedUserFriends emits friends sorted by display name',
-        () async {
-      final currentUser = createUser(
-        id: 'current-user',
-        displayName: 'Current User',
-        friends: const ['charlie-id', 'alice-id', 'bob-id'],
-      );
+    test(
+      'watchAuthenticatedUserFriends emits friends sorted by display name',
+      () async {
+        final currentUser = createUser(
+          id: 'current-user',
+          displayName: 'Current User',
+          friends: const ['charlie-id', 'alice-id', 'bob-id'],
+        );
 
-      repository
-        ..addTestUser(currentUser)
-        ..addTestUser(createUser(id: 'charlie-id', displayName: 'Charlie'))
-        ..addTestUser(createUser(id: 'alice-id', displayName: 'Alice'))
-        ..addTestUser(createUser(id: 'bob-id', displayName: 'Bob'));
+        repository
+          ..addTestUser(currentUser)
+          ..addTestUser(createUser(id: 'charlie-id', displayName: 'Charlie'))
+          ..addTestUser(createUser(id: 'alice-id', displayName: 'Alice'))
+          ..addTestUser(createUser(id: 'bob-id', displayName: 'Bob'));
 
-      final friends =
-          await manager.watchAuthenticatedUserFriends(currentUser.id).first;
+        final friends = await manager
+            .watchAuthenticatedUserFriends(currentUser.id)
+            .first;
 
-      expect(
-        friends.map((friend) => friend.displayName),
-        ['Alice', 'Bob', 'Charlie'],
-      );
-    });
+        expect(friends.map((friend) => friend.displayName), [
+          'Alice',
+          'Bob',
+          'Charlie',
+        ]);
+      },
+    );
   });
 }

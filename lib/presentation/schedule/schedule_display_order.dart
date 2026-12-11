@@ -12,9 +12,8 @@ class ScheduleDisplayOrder {
   }
 
   static int compareTimeline(Schedule a, Schedule b) {
-    final dateComparison = _dateOnly(
-      a.startDateTime,
-    ).compareTo(_dateOnly(b.startDateTime));
+    final dateComparison = _dateOnly(a.startDateTime)
+        .compareTo(_dateOnly(b.startDateTime));
     if (dateComparison != 0) {
       return dateComparison;
     }

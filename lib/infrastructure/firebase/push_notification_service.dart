@@ -1,8 +1,10 @@
 import 'dart:io';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+
 import '../../firebase_options.dart';
 import 'android_notification_permission_requester.dart';
 import '../user_fcm_token_service.dart';
@@ -66,14 +68,15 @@ class PushNotificationService {
       AppLogger.debug('アプリアイコンのバッジカウントをクリアします');
 
       if (Platform.isIOS) {
-        // iOSの場合、ネイティブ側（AppDelegate.swift）でバッジクリアを処理
+        // iOSの場合、ネイティブ側でバッジクリアを処理
         // ここではログ出力のみ行う
         AppLogger.info('✅ iOSアプリアイコンのバッジカウントクリア（ネイティブ側で処理）');
       } else if (Platform.isAndroid) {
         // Androidの場合、通知チャネルを通じてバッジをクリア
         final androidImplementation = _flutterLocalNotificationsPlugin
             .resolvePlatformSpecificImplementation<
-                AndroidFlutterLocalNotificationsPlugin>();
+              AndroidFlutterLocalNotificationsPlugin
+            >();
 
         if (androidImplementation != null) {
           // Androidでは通知をキャンセルすることでバッジをクリア
@@ -194,7 +197,8 @@ class PushNotificationService {
           newToken = await _messaging.getToken();
           if (newToken != null) {
             AppLogger.debug(
-                '新しいFCMトークンを取得: ${maskNotificationToken(newToken)}');
+              '新しいFCMトークンを取得: ${maskNotificationToken(newToken)}',
+            );
           }
         } catch (e) {
           retryCount++;
@@ -245,7 +249,8 @@ class PushNotificationService {
       AppLogger.info('🔔 Android通知権限をリクエスト開始...');
       final androidImplementation = _flutterLocalNotificationsPlugin
           .resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin>();
+            AndroidFlutterLocalNotificationsPlugin
+          >();
 
       if (androidImplementation == null) {
         AppLogger.warning('Android通知権限リクエストをスキップ: Android実装が取得できません');
@@ -282,10 +287,12 @@ class PushNotificationService {
           final apiLevel = int.tryParse(apiMatch.group(1)!);
           if (apiLevel != null && apiLevel >= 33) {
             AppLogger.info(
-                '🔔 Android 13+ (API $apiLevel) を検出: POST_NOTIFICATIONS権限が必要です');
+              '🔔 Android 13+ (API $apiLevel) を検出: POST_NOTIFICATIONS権限が必要です',
+            );
           } else {
             AppLogger.info(
-                '🔔 Android 12以下 (API $apiLevel) を検出: POST_NOTIFICATIONS権限は不要です');
+              '🔔 Android 12以下 (API $apiLevel) を検出: POST_NOTIFICATIONS権限は不要です',
+            );
           }
         }
       }
@@ -307,13 +314,15 @@ class PushNotificationService {
   void _logPermissionDetails(NotificationSettings settings) {
     AppLogger.info('🔔 通知権限ステータス: ${settings.authorizationStatus}');
     AppLogger.info(
-        '🔔 通知設定詳細: alert=${settings.alert}, badge=${settings.badge}, sound=${settings.sound}');
+      '🔔 通知設定詳細: alert=${settings.alert}, badge=${settings.badge}, sound=${settings.sound}',
+    );
 
     switch (settings.authorizationStatus) {
       case AuthorizationStatus.authorized:
         AppLogger.info('✅ プッシュ通知が許可されました');
         break;
       case AuthorizationStatus.denied:
+      case AuthorizationStatus.deniedPermanently:
         AppLogger.warning('❌ プッシュ通知が拒否されました');
         break;
       case AuthorizationStatus.notDetermined:
@@ -326,9 +335,7 @@ class PushNotificationService {
   }
 
   void _configureBackgroundHandlers() {
-    FirebaseMessaging.onBackgroundMessage(
-      _firebaseMessagingBackgroundHandler,
-    );
+    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   }
 
   Future<void> _configureForegroundNotifications() async {
@@ -375,7 +382,8 @@ class PushNotificationService {
 
         if (Platform.isAndroid) {
           AppLogger.info(
-              '🤖 Android: FirebaseMessaging.instance.getToken() 呼び出し...');
+            '🤖 Android: FirebaseMessaging.instance.getToken() 呼び出し...',
+          );
         }
 
         token = await _messaging.getToken();
@@ -389,13 +397,15 @@ class PushNotificationService {
             AppLogger.info('🤖 - トークンの先頭10文字: ${token.substring(0, 10)}...');
             AppLogger.info('🤖 - トークンにコロン含む: ${token.contains(':')}');
             AppLogger.info(
-                '🤖 - トークン形式確認: ${token.startsWith('f') || token.startsWith('c') || token.startsWith('d') ? '正常' : '異常'}');
+              '🤖 - トークン形式確認: ${token.startsWith('f') || token.startsWith('c') || token.startsWith('d') ? '正常' : '異常'}',
+            );
           }
         } else {
           AppLogger.error('❌ FCMトークンがnullで返されました');
           if (Platform.isAndroid) {
             AppLogger.error(
-                '🤖 Android: google-services.jsonとpackageNameの一致を確認してください');
+              '🤖 Android: google-services.jsonとpackageNameの一致を確認してください',
+            );
             AppLogger.error('🤖 Android: Google Play開発者サービスが利用可能か確認してください');
           }
         }
@@ -522,9 +532,7 @@ class PushNotificationService {
         AndroidInitializationSettings('@mipmap/ic_launcher');
 
     const InitializationSettings initializationSettings =
-        InitializationSettings(
-      android: initializationSettingsAndroid,
-    );
+        InitializationSettings(android: initializationSettingsAndroid);
 
     await _flutterLocalNotificationsPlugin.initialize(
       initializationSettings,
@@ -542,51 +550,52 @@ class PushNotificationService {
 
       const AndroidNotificationChannel highImportanceChannel =
           AndroidNotificationChannel(
-        'high_importance_channel',
-        'フォアグラウンド通知',
-        description: 'アプリ使用中に表示される重要な通知',
-        importance: Importance.max,
-        showBadge: true,
-        enableVibration: true,
-        enableLights: true,
-      );
+            'high_importance_channel',
+            'フォアグラウンド通知',
+            description: 'アプリ使用中に表示される重要な通知',
+            importance: Importance.max,
+            showBadge: true,
+            enableVibration: true,
+            enableLights: true,
+          );
 
       const AndroidNotificationChannel generalChannel =
           AndroidNotificationChannel(
-        'general_notifications',
-        '一般通知',
-        description: '一般的な通知を表示します',
-        importance: Importance.defaultImportance,
-      );
+            'general_notifications',
+            '一般通知',
+            description: '一般的な通知を表示します',
+            importance: Importance.defaultImportance,
+          );
 
       const AndroidNotificationChannel importantChannel =
           AndroidNotificationChannel(
-        'important_notifications',
-        '重要な通知',
-        description: '重要な通知を表示します',
-        importance: Importance.high,
-        sound: RawResourceAndroidNotificationSound('notification'),
-      );
+            'important_notifications',
+            '重要な通知',
+            description: '重要な通知を表示します',
+            importance: Importance.high,
+            sound: RawResourceAndroidNotificationSound('notification'),
+          );
 
       const AndroidNotificationChannel friendRequestChannel =
           AndroidNotificationChannel(
-        'friend_request_notifications',
-        '友達申請',
-        description: '友達申請に関する通知を表示します',
-        importance: Importance.high,
-      );
+            'friend_request_notifications',
+            '友達申請',
+            description: '友達申請に関する通知を表示します',
+            importance: Importance.high,
+          );
 
       const AndroidNotificationChannel reactionChannel =
           AndroidNotificationChannel(
-        'reaction_notifications',
-        'リアクション通知',
-        description: 'リアクションに関する通知を表示します',
-        importance: Importance.defaultImportance,
-      );
+            'reaction_notifications',
+            'リアクション通知',
+            description: 'リアクションに関する通知を表示します',
+            importance: Importance.defaultImportance,
+          );
 
       final plugin = _flutterLocalNotificationsPlugin
           .resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin>();
+            AndroidFlutterLocalNotificationsPlugin
+          >();
 
       if (plugin != null) {
         await plugin.createNotificationChannel(highImportanceChannel);
@@ -632,7 +641,8 @@ class PushNotificationService {
         default:
           AppLogger.warning('⚠️ 未知の通知タイプ: $notificationType');
           AppLogger.info(
-              '💡 サポートされている通知タイプ: friend_request, group_invitation, reaction, comment, schedule_digest');
+            '💡 サポートされている通知タイプ: friend_request, group_invitation, reaction, comment, schedule_digest',
+          );
       }
     } catch (e) {
       AppLogger.error('メッセージ処理エラー: $e');

@@ -5,6 +5,7 @@ import 'package:lakiite/application/auth/auth_notifier.dart';
 import 'package:lakiite/application/auth/auth_state.dart';
 import 'package:lakiite/application/list/list_notifier.dart';
 import 'package:lakiite/application/schedule/schedule_notifier.dart';
+import 'package:lakiite/application/schedule/schedule_state.dart';
 import 'package:lakiite/presentation/calendar/calendar_providers.dart';
 import 'package:lakiite/presentation/calendar/create_schedule_page.dart';
 import 'package:lakiite/presentation/calendar/widgets/calendar_page_view.dart';
@@ -45,13 +46,15 @@ class HomePage extends HookConsumerWidget {
               final today = DateTime.now();
               ref.read(selectedDateProvider.notifier).state = today;
               AppLogger.debug(
-                  'タブ切り替え: selectedDateProviderを今日の日付にリセットしました: ${today.year}年${today.month}月${today.day}日');
+                'タブ切り替え: selectedDateProviderを今日の日付にリセットしました: ${today.year}年${today.month}月${today.day}日',
+              );
 
               // PageControllerの位置も1200にリセット
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 try {
-                  final pageController =
-                      ref.read(calendarPageControllerProvider);
+                  final pageController = ref.read(
+                    calendarPageControllerProvider,
+                  );
                   if (pageController.hasClients) {
                     pageController.jumpToPage(1200);
                     AppLogger.debug('タブ切り替え: PageControllerの位置を1200にリセットしました');
@@ -60,7 +63,8 @@ class HomePage extends HookConsumerWidget {
                   }
                 } catch (e) {
                   AppLogger.error(
-                      'タブ切り替え: PageControllerのリセット中にエラーが発生しました: $e');
+                    'タブ切り替え: PageControllerのリセット中にエラーが発生しました: $e',
+                  );
                 }
               });
               AppLogger.debug('タブ切り替え: カレンダーインデックスをリセットしました');
@@ -74,13 +78,15 @@ class HomePage extends HookConsumerWidget {
                 // さらに遅延を追加して、ウィジェットが完全に構築されるのを待つ
                 Future.delayed(const Duration(milliseconds: 100), () {
                   try {
-                    final pageController =
-                        ref.read(calendarPageControllerProvider);
+                    final pageController = ref.read(
+                      calendarPageControllerProvider,
+                    );
                     if (pageController.hasClients) {
                       // jumpToPageではなくanimateToPageを使用して、より確実に移動
                       pageController.jumpToPage(1200);
                       AppLogger.debug(
-                          'タブ切り替え: PageControllerの位置を1200にリセットしました');
+                        'タブ切り替え: PageControllerの位置を1200にリセットしました',
+                      );
 
                       // 追加の検証
                       Future.delayed(const Duration(milliseconds: 50), () {
@@ -88,7 +94,8 @@ class HomePage extends HookConsumerWidget {
                           final currentPage =
                               pageController.page?.round() ?? -1;
                           AppLogger.debug(
-                              'タブ切り替え: 現在のページ = $currentPage (期待値: 1200)');
+                            'タブ切り替え: 現在のページ = $currentPage (期待値: 1200)',
+                          );
                         }
                       });
                     } else {
@@ -97,15 +104,18 @@ class HomePage extends HookConsumerWidget {
                       // クライアントがない場合は、さらに遅延を追加して再試行
                       Future.delayed(const Duration(milliseconds: 300), () {
                         try {
-                          final retryController =
-                              ref.read(calendarPageControllerProvider);
+                          final retryController = ref.read(
+                            calendarPageControllerProvider,
+                          );
                           if (retryController.hasClients) {
                             retryController.jumpToPage(1200);
                             AppLogger.debug(
-                                'タブ切り替え: 再試行 - PageControllerの位置を1200にリセットしました');
+                              'タブ切り替え: 再試行 - PageControllerの位置を1200にリセットしました',
+                            );
                           } else {
                             AppLogger.debug(
-                                'タブ切り替え: 再試行 - PageControllerにクライアントがありません');
+                              'タブ切り替え: 再試行 - PageControllerにクライアントがありません',
+                            );
                           }
                         } catch (e) {
                           AppLogger.error('タブ切り替え: 再試行中にエラーが発生しました: $e');
@@ -114,7 +124,8 @@ class HomePage extends HookConsumerWidget {
                     }
                   } catch (e) {
                     AppLogger.error(
-                        'タブ切り替え: PageControllerのリセット中にエラーが発生しました: $e');
+                      'タブ切り替え: PageControllerのリセット中にエラーが発生しました: $e',
+                    );
                   }
                 });
               });
@@ -153,7 +164,8 @@ class HomePage extends HookConsumerWidget {
               );
               if (!stillAuthenticated) {
                 AppLogger.debug(
-                    'ホーム画面: 認証状態が変化したため遅延後データ取得を中止しました - userId: $currentUserId');
+                  'ホーム画面: 認証状態が変化したため遅延後データ取得を中止しました - userId: $currentUserId',
+                );
                 return;
               }
 
@@ -168,7 +180,8 @@ class HomePage extends HookConsumerWidget {
 
               // データ取得開始をログ出力
               AppLogger.debug(
-                  'ホーム画面: 認証完了後のデータ取得を開始しました - userId: $currentUserId');
+                'ホーム画面: 認証完了後のデータ取得を開始しました - userId: $currentUserId',
+              );
             });
           }
         }
@@ -180,11 +193,7 @@ class HomePage extends HookConsumerWidget {
     return authState.when(
       data: (state) {
         if (state.status != AuthStatus.authenticated || state.user == null) {
-          return const Scaffold(
-            body: Center(
-              child: Text('ログインが必要です'),
-            ),
-          );
+          return const Scaffold(body: Center(child: Text('ログインが必要です')));
         }
 
         return DefaultTabController(
@@ -193,15 +202,10 @@ class HomePage extends HookConsumerWidget {
             appBar: AppBar(
               title: const Text(
                 'ホーム',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
               centerTitle: true,
-              actions: const [
-                NotificationButton(),
-              ],
+              actions: const [NotificationButton()],
             ),
             body: SafeArea(
               child: Column(
@@ -226,9 +230,7 @@ class HomePage extends HookConsumerWidget {
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
                       ),
-                      unselectedLabelStyle: const TextStyle(
-                        fontSize: 16,
-                      ),
+                      unselectedLabelStyle: const TextStyle(fontSize: 16),
                       tabs: const [
                         Tab(text: 'カレンダー'),
                         Tab(text: 'タイムライン'),
@@ -245,7 +247,8 @@ class HomePage extends HookConsumerWidget {
                               scheduleState.when(
                                 data: (state) {
                                   AppLogger.debug(
-                                      'ホーム画面: カレンダータブ - スケジュール状態: ${state.runtimeType}');
+                                    'ホーム画面: カレンダータブ - スケジュール状態: ${state.runtimeType}',
+                                  );
                                   return const Column(
                                     children: [
                                       Expanded(child: CalendarPageView()),
@@ -254,46 +257,63 @@ class HomePage extends HookConsumerWidget {
                                 },
                                 error: (error, _) {
                                   AppLogger.error(
-                                      'ホーム画面: カレンダータブ - エラー: $error');
+                                    'ホーム画面: カレンダータブ - エラー: $error',
+                                  );
                                   return _buildErrorWidget(
-                                      context, ref, state, error);
+                                    context,
+                                    ref,
+                                    state,
+                                    error,
+                                  );
                                 },
                                 loading: () {
                                   AppLogger.debug('ホーム画面: カレンダータブ - 読み込み中');
                                   return const Center(
-                                      child: CircularProgressIndicator());
+                                    child: CircularProgressIndicator(),
+                                  );
                                 },
                               ),
                               // タイムライン表示タブ
                               scheduleState.when(
                                 data: (scheduleState) => scheduleState.maybeMap(
                                   loaded: (loaded) {
-                                    final displayLists = ref
+                                    final displayLists =
+                                        ref
                                             .watch(
-                                                userDisplayListsStreamProvider)
+                                              userDisplayListsStreamProvider,
+                                            )
                                             .valueOrNull ??
                                         const [];
                                     // 本日以降のスケジュールをフィルタリング
-                                    final today =
-                                        DateTime.now().toUtc().toLocal();
+                                    final today = DateTime.now()
+                                        .toUtc()
+                                        .toLocal();
                                     final todayStart = DateTime(
-                                        today.year, today.month, today.day);
+                                      today.year,
+                                      today.month,
+                                      today.day,
+                                    );
 
                                     final allSchedules = loaded.schedules;
-                                    final filteredByDate =
-                                        allSchedules.where((schedule) {
-                                      return schedule.endDateTime
-                                          .isAfter(todayStart);
+                                    final filteredByDate = allSchedules.where((
+                                      schedule,
+                                    ) {
+                                      return schedule.endDateTime.isAfter(
+                                        todayStart,
+                                      );
                                     }).toList();
 
                                     // 自分の予定を非表示にするフィルタリング
                                     final filteredSchedules =
                                         ScheduleDisplayOrder.sortedTimeline(
-                                      hideOwnSchedules.value
-                                          ? filteredByDate.where((s) =>
-                                              s.ownerId != state.user!.id)
-                                          : filteredByDate,
-                                    );
+                                          hideOwnSchedules.value
+                                              ? filteredByDate.where(
+                                                  (s) =>
+                                                      s.ownerId !=
+                                                      state.user!.id,
+                                                )
+                                              : filteredByDate,
+                                        );
 
                                     return Column(
                                       children: [
@@ -310,8 +330,9 @@ class HomePage extends HookConsumerWidget {
                                                 children: [
                                                   const Text(
                                                     '自分の予定を非表示',
-                                                    style:
-                                                        TextStyle(fontSize: 14),
+                                                    style: TextStyle(
+                                                      fontSize: 14,
+                                                    ),
                                                   ),
                                                   Switch(
                                                     value:
@@ -332,23 +353,26 @@ class HomePage extends HookConsumerWidget {
                                                     ),
                                                   );
                                                 },
-                                                icon: const Icon(Icons.add,
-                                                    size: 20),
+                                                icon: const Icon(
+                                                  Icons.add,
+                                                  size: 20,
+                                                ),
                                                 label: const Text(
                                                   '予定を作成',
-                                                  style:
-                                                      TextStyle(fontSize: 14),
+                                                  style: TextStyle(
+                                                    fontSize: 14,
+                                                  ),
                                                 ),
                                                 style: ElevatedButton.styleFrom(
-                                                  backgroundColor:
-                                                      Theme.of(context)
-                                                          .primaryColor,
+                                                  backgroundColor: Theme.of(
+                                                    context,
+                                                  ).primaryColor,
                                                   foregroundColor: Colors.white,
-                                                  padding: const EdgeInsets
-                                                      .symmetric(
-                                                    horizontal: 12,
-                                                    vertical: 8,
-                                                  ),
+                                                  padding:
+                                                      const EdgeInsets.symmetric(
+                                                        horizontal: 12,
+                                                        vertical: 8,
+                                                      ),
                                                   minimumSize: Size.zero,
                                                   tapTargetSize:
                                                       MaterialTapTargetSize
@@ -387,7 +411,8 @@ class HomePage extends HookConsumerWidget {
                                             child: ListView.builder(
                                               padding:
                                                   const EdgeInsets.symmetric(
-                                                      vertical: 8),
+                                                    vertical: 8,
+                                                  ),
                                               itemCount:
                                                   filteredSchedules.length,
                                               itemBuilder: (context, index) {
@@ -399,7 +424,7 @@ class HomePage extends HookConsumerWidget {
                                                   showOwner: true,
                                                   showEditButton:
                                                       schedule.ownerId ==
-                                                          state.user!.id,
+                                                      state.user!.id,
                                                   isTimelineView: true,
                                                   showDivider: false,
                                                   displayLists: displayLists,
@@ -415,9 +440,14 @@ class HomePage extends HookConsumerWidget {
                                   ),
                                 ),
                                 error: (error, _) => _buildErrorWidget(
-                                    context, ref, state, error),
+                                  context,
+                                  ref,
+                                  state,
+                                  error,
+                                ),
                                 loading: () => const Center(
-                                    child: CircularProgressIndicator()),
+                                  child: CircularProgressIndicator(),
+                                ),
                               ),
                             ],
                           ),
@@ -450,11 +480,7 @@ class HomePage extends HookConsumerWidget {
         );
       },
       loading: () {
-        return const Scaffold(
-          body: Center(
-            child: CircularProgressIndicator(),
-          ),
-        );
+        return const Scaffold(body: Center(child: CircularProgressIndicator()));
       },
     );
   }
@@ -502,10 +528,7 @@ class HomePage extends HookConsumerWidget {
 }
 
 class HomeTabBarView extends StatelessWidget {
-  const HomeTabBarView({
-    required this.children,
-    super.key,
-  });
+  const HomeTabBarView({required this.children, super.key});
 
   final List<Widget> children;
 

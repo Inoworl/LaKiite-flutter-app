@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lakiite/presentation/signup/signup.dart';
+
 import '../../mock/providers/test_providers.dart';
 import '../../utils/test_utils.dart';
 
@@ -20,11 +21,9 @@ void main() {
 
       // UI要素の存在確認
       expect(
-          find.descendant(
-            of: find.byType(AppBar),
-            matching: find.text('新規登録'),
-          ),
-          findsOneWidget);
+        find.descendant(of: find.byType(AppBar), matching: find.text('新規登録')),
+        findsOneWidget,
+      );
       expect(find.text('名前(フルネーム)'), findsOneWidget);
       expect(find.text('表示名(ニックネーム)'), findsOneWidget);
       expect(find.text('メールアドレス'), findsOneWidget);
@@ -319,11 +318,12 @@ void main() {
 
       // ボタンが存在することを確認
       expect(
-          find.descendant(
-            of: find.byType(ElevatedButton),
-            matching: find.text('新規登録'),
-          ),
-          findsOneWidget);
+        find.descendant(
+          of: find.byType(ElevatedButton),
+          matching: find.text('新規登録'),
+        ),
+        findsOneWidget,
+      );
 
       // 新規登録処理が実行できることを確認（エラーチェックなし）
       await TestUtils.performSignUp(tester: tester);

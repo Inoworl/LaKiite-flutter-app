@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../infrastructure/firebase/push_notification_service.dart';
 import '../../utils/logger.dart';
 
@@ -46,5 +47,5 @@ class AppLifecycleNotifier extends StateNotifier<AppLifecycleState>
 /// アプリライフサイクル状態を提供するプロバイダー
 final appLifecycleProvider =
     StateNotifierProvider<AppLifecycleNotifier, AppLifecycleState>(
-  (ref) => AppLifecycleNotifier(),
-);
+      (ref) => AppLifecycleNotifier(),
+    );

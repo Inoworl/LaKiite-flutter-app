@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../application/auth/auth_notifier.dart';
+
 import 'package:lakiite/domain/entity/schedule_encryption.dart';
 import 'package:lakiite/infrastructure/encryption/schedule_encryption_service.dart';
+
 import '../login/login_page.dart';
 
 class SchedulePrivateKeyGate extends ConsumerStatefulWidget {
@@ -157,9 +159,8 @@ class _PrivateKeyRestoreScaffoldState
   Future<void> _restore() async {
     final password = _passwordController.text;
     if (password.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('引き継ぎパスワードを入力してください')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('引き継ぎパスワードを入力してください')));
       return;
     }
 
@@ -173,16 +174,13 @@ class _PrivateKeyRestoreScaffoldState
     } on RestoredPrivateKeyMismatchException {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('保存されている引き継ぎキーが現在の暗号化キーと一致しません'),
-          ),
+          const SnackBar(content: Text('保存されている引き継ぎキーが現在の暗号化キーと一致しません')),
         );
       }
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('引き継ぎパスワードが正しくありません')),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('引き継ぎパスワードが正しくありません')));
       }
     } finally {
       if (mounted) {
@@ -198,9 +196,7 @@ class _PrivateKeyRestoreScaffoldState
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
-          const Text(
-            '暗号化された予定を表示するには、元の端末で設定した引き継ぎパスワードが必要です。',
-          ),
+          const Text('暗号化された予定を表示するには、元の端末で設定した引き継ぎパスワードが必要です。'),
           const SizedBox(height: 24),
           TextField(
             controller: _passwordController,

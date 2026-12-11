@@ -8,11 +8,17 @@ abstract class ScheduleInteractionRepository {
 
   /// 指定された[scheduleId]と[commentId]のコメントを更新する
   Future<void> updateComment(
-      String scheduleId, String commentId, String content);
+    String scheduleId,
+    String commentId,
+    String content,
+  );
 
   /// 指定された[scheduleId]のスケジュールにリアクションを追加
   Future<String> addReaction(
-      String scheduleId, String userId, ReactionType type);
+    String scheduleId,
+    String userId,
+    ReactionType type,
+  );
 
   /// 指定された[scheduleId]のスケジュールからリアクションを削除
   Future<void> removeReaction(String scheduleId, String userId);

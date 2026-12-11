@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+
 import '../domain/entity/list.dart';
 import '../domain/interfaces/i_list_repository.dart';
 
@@ -22,10 +23,9 @@ class ListRepository implements IListRepository {
   static List<UserList> sortByName(Iterable<UserList> lists) {
     final sortedLists = [...lists];
     sortedLists.sort((a, b) {
-      final nameComparison = a.listName
-          .trim()
-          .toLowerCase()
-          .compareTo(b.listName.trim().toLowerCase());
+      final nameComparison = a.listName.trim().toLowerCase().compareTo(
+        b.listName.trim().toLowerCase(),
+      );
       if (nameComparison != 0) {
         return nameComparison;
       }
@@ -46,8 +46,8 @@ class ListRepository implements IListRepository {
     final data = doc.data() as Map<String, dynamic>;
     final modifiedData = Map<String, dynamic>.from(data);
     modifiedData['id'] = doc.id;
-    modifiedData['createdAt'] =
-        parseCreatedAt(data['createdAt']).toIso8601String();
+    modifiedData['createdAt'] = parseCreatedAt(data['createdAt'])
+        .toIso8601String();
     return UserList.fromJson(modifiedData);
   }
 

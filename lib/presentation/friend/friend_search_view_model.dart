@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../app/di/providers.dart';
 import '../../domain/entity/notification.dart' as domain;
 import '../../domain/entity/user.dart' as domain_user;
@@ -27,17 +28,22 @@ class SearchUserModel {
 }
 
 final friendSearchViewModelProvider =
-    StateNotifierProvider<FriendSearchViewModel, AsyncValue<SearchUserModel?>>(
-        (ref) {
-  final userRepository = ref.watch(userRepositoryProvider);
-  final notificationRepository = ref.watch(notificationRepositoryProvider);
-  final currentUserId = ref.watch(auth.authNotifierProvider).value?.user?.id;
-  return FriendSearchViewModel(
-    userRepository,
-    notificationRepository,
-    currentUserId ?? '',
-  );
-});
+    StateNotifierProvider<FriendSearchViewModel, AsyncValue<SearchUserModel?>>((
+      ref,
+    ) {
+      final userRepository = ref.watch(userRepositoryProvider);
+      final notificationRepository = ref.watch(notificationRepositoryProvider);
+      final currentUserId = ref
+          .watch(auth.authNotifierProvider)
+          .value
+          ?.user
+          ?.id;
+      return FriendSearchViewModel(
+        userRepository,
+        notificationRepository,
+        currentUserId ?? '',
+      );
+    });
 
 class FriendSearchViewModel
     extends StateNotifier<AsyncValue<SearchUserModel?>> {
@@ -79,18 +85,12 @@ class FriendSearchViewModel
       bool hasPending = false;
       try {
         // 自分が送信した申請を確認
-        final hasSentPending =
-            await _notificationRepository.hasPendingFriendRequest(
-          _currentUserId,
-          user.id,
-        );
+        final hasSentPending = await _notificationRepository
+            .hasPendingFriendRequest(_currentUserId, user.id);
 
         // 相手から受信した申請を確認
-        final hasReceivedPending =
-            await _notificationRepository.hasPendingFriendRequest(
-          user.id,
-          _currentUserId,
-        );
+        final hasReceivedPending = await _notificationRepository
+            .hasPendingFriendRequest(user.id, _currentUserId);
 
         hasPending = hasSentPending || hasReceivedPending;
       } catch (e) {
@@ -139,7 +139,8 @@ class FriendSearchViewModel
       await _notificationRepository.createNotification(notification);
 
       AppLogger.info(
-          '✅ 友達申請通知をFirestoreに保存完了 - Cloud Functionsが自動でプッシュ通知を送信します');
+        '✅ 友達申請通知をFirestoreに保存完了 - Cloud Functionsが自動でプッシュ通知を送信します',
+      );
 
       _message = '友達申請を送信しました';
       state = const AsyncValue.data(null); // 検索結果をクリア

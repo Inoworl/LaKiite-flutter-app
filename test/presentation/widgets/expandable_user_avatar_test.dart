@@ -24,21 +24,21 @@ void main() {
       expect(scaffold.backgroundColor, Colors.black);
       expect(find.byType(PhotoView), findsOneWidget);
       expect(
-          find.byKey(const Key('expanded-user-avatar-image')), findsOneWidget);
+        find.byKey(const Key('expanded-user-avatar-image')),
+        findsOneWidget,
+      );
       expect(find.byTooltip('閉じる'), findsOneWidget);
     });
 
     testWidgets('画像URLがない場合はタップ対象にしない', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: ExpandableUserAvatar(size: 80),
-          ),
-        ),
+        const MaterialApp(home: Scaffold(body: ExpandableUserAvatar(size: 80))),
       );
 
       expect(
-          find.byKey(const Key('expandable-user-avatar-button')), findsNothing);
+        find.byKey(const Key('expandable-user-avatar-button')),
+        findsNothing,
+      );
       expect(find.byType(PhotoView), findsNothing);
     });
   });

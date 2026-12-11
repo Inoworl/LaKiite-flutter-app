@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
 import '../../domain/entity/schedule.dart';
 import '../calendar/schedule_detail_page.dart';
 
@@ -88,9 +89,7 @@ class ScheduleCard extends StatelessWidget {
                       top: schedule.isAllDay
                           ? 0
                           : schedule.startDateTime.hour * 60.0 +
-                              _calculateTimePosition(
-                                schedule.startDateTime,
-                              ),
+                                _calculateTimePosition(schedule.startDateTime),
                       left: 0,
                       right: 0,
                       child: Container(
@@ -102,13 +101,11 @@ class ScheduleCard extends StatelessWidget {
                               ),
                         margin: const EdgeInsets.symmetric(horizontal: 4),
                         decoration: BoxDecoration(
-                          color: Theme.of(
-                            context,
-                          ).primaryColor.withValues(alpha: 0.1),
+                          color: Theme.of(context).primaryColor
+                              .withValues(alpha: 0.1),
                           border: Border.all(
-                            color: Theme.of(
-                              context,
-                            ).primaryColor.withValues(alpha: 0.8),
+                            color: Theme.of(context).primaryColor
+                                .withValues(alpha: 0.8),
                             width: 2,
                           ),
                           borderRadius: BorderRadius.circular(8),

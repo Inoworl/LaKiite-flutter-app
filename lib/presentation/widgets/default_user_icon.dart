@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../theme/app_theme.dart';
 
 /// アプリケーション全体で使用する共通のデフォルトユーザーアイコン
@@ -26,14 +27,16 @@ class DefaultUserIcon extends StatelessWidget {
     try {
       return CircleAvatar(
         radius: validSize / 2,
-        backgroundColor: backgroundColor ??
+        backgroundColor:
+            backgroundColor ??
             (Theme.of(context).brightness == Brightness.light
                 ? AppTheme.userIconBackgroundColor
                 : Colors.grey[600]),
         child: Icon(
           Icons.person,
           size: validIconSize > 0 ? validIconSize : validSize * 0.75,
-          color: iconColor ??
+          color:
+              iconColor ??
               (Theme.of(context).brightness == Brightness.light
                   ? AppTheme.userIconColor
                   : Colors.white),
@@ -48,11 +51,7 @@ class DefaultUserIcon extends StatelessWidget {
           shape: BoxShape.circle,
           color: Colors.grey,
         ),
-        child: Icon(
-          Icons.person,
-          size: validSize * 0.75,
-          color: Colors.white,
-        ),
+        child: Icon(Icons.person, size: validSize * 0.75, color: Colors.white),
       );
     }
   }

@@ -19,12 +19,11 @@ class ScheduleRekeyEncryptionResult {
 
 class ScheduleEncryptionService {
   ScheduleEncryptionService({
-    FirebaseFirestore? firestore,
+    this._firestore,
     ScheduleCipher? cipher,
     SchedulePrivateKeyStore? privateKeyStore,
-  })  : _firestore = firestore,
-        _cipher = cipher ?? ScheduleCipher(),
-        _privateKeyStore = privateKeyStore ?? SchedulePrivateKeyStore();
+  }) : _cipher = cipher ?? ScheduleCipher(),
+       _privateKeyStore = privateKeyStore ?? SchedulePrivateKeyStore();
 
   static const encryptionVersion = 1;
   static const currentKeyVersion = 1;
@@ -187,17 +186,13 @@ class ScheduleEncryptionService {
   }) async {
     final publicKeyDoc = await _publicKeyRef(uid).get();
     if (!publicKeyDoc.exists) {
-      throw const ScheduleEncryptionException(
-        'Private key backup is missing',
-      );
+      throw const ScheduleEncryptionException('Private key backup is missing');
     }
 
     final data = publicKeyDoc.data() as Map<String, dynamic>;
     final backup = _privateKeyBackupFromData(data);
     if (backup == null) {
-      throw const ScheduleEncryptionException(
-        'Private key backup is missing',
-      );
+      throw const ScheduleEncryptionException('Private key backup is missing');
     }
 
     final keyPair = await _cipher.decryptPrivateKeyBackup(
@@ -284,7 +279,8 @@ class ScheduleEncryptionService {
       publicKeys: recipientPlan.publicKeysByUserId.values,
     );
 
-    final migrationPublicKey = schedule.sharedLists.isNotEmpty ||
+    final migrationPublicKey =
+        schedule.sharedLists.isNotEmpty ||
             recipientPlan.missingUserIds.isNotEmpty
         ? await _fetchMigrationPublicKey()
         : null;
@@ -292,8 +288,9 @@ class ScheduleEncryptionService {
         ? null
         : await _cipher.encryptScheduleKey(
             scheduleKey: scheduleKey,
-            recipientPublicKey:
-                _cipher.publicKeyFromBase64(migrationPublicKey.publicKey),
+            recipientPublicKey: _cipher.publicKeyFromBase64(
+              migrationPublicKey.publicKey,
+            ),
             keyVersion: migrationPublicKey.keyVersion,
           );
 
@@ -350,10 +347,7 @@ class ScheduleEncryptionService {
     final payload = ScheduleEncryptedPayload.fromJson(
       Map<String, dynamic>.from(data['encryptedPayload'] as Map),
     );
-    return _cipher.decryptDetails(
-      payload: payload,
-      scheduleKey: scheduleKey,
-    );
+    return _cipher.decryptDetails(payload: payload, scheduleKey: scheduleKey);
   }
 
   Future<ScheduleEncryptedKey?> encryptedScheduleKeyForAdditionalViewer({
@@ -395,10 +389,7 @@ class ScheduleEncryptionService {
       text: content,
       scheduleKey: scheduleKey,
     );
-    return {
-      'encrypted': true,
-      'encryptedContent': payload.toJson(),
-    };
+    return {'encrypted': true, 'encryptedContent': payload.toJson()};
   }
 
   Future<Map<String, dynamic>> toEncryptedCommentContentDataWithScheduleKey({
@@ -409,10 +400,7 @@ class ScheduleEncryptionService {
       text: content,
       scheduleKey: scheduleKey,
     );
-    return {
-      'encrypted': true,
-      'encryptedContent': payload.toJson(),
-    };
+    return {'encrypted': true, 'encryptedContent': payload.toJson()};
   }
 
   Future<String> decryptCommentContentForCurrentUser({
@@ -523,30 +511,34 @@ class ScheduleEncryptionService {
     required SecretKeyData scheduleKey,
     required Iterable<ScheduleUserPublicKey> publicKeys,
   }) async {
-    final entries = await Future.wait(publicKeys.map((publicKey) async {
-      final encryptedKey = await _cipher.encryptScheduleKey(
-        scheduleKey: scheduleKey,
-        recipientPublicKey: _cipher.publicKeyFromBase64(publicKey.publicKey),
-        keyVersion: publicKey.keyVersion,
-      );
-      return MapEntry(publicKey.uid, encryptedKey);
-    }));
+    final entries = await Future.wait(
+      publicKeys.map((publicKey) async {
+        final encryptedKey = await _cipher.encryptScheduleKey(
+          scheduleKey: scheduleKey,
+          recipientPublicKey: _cipher.publicKeyFromBase64(publicKey.publicKey),
+          keyVersion: publicKey.keyVersion,
+        );
+        return MapEntry(publicKey.uid, encryptedKey);
+      }),
+    );
     return Map.fromEntries(entries);
   }
 
   Future<List<ScheduleUserPublicKey>> _fetchAvailablePublicKeys(
     Set<String> viewerIds,
   ) async {
-    final results = await Future.wait(viewerIds.map((uid) async {
-      final doc = await _publicKeyRef(uid).get();
-      if (!doc.exists) return null;
-      final data = doc.data() as Map<String, dynamic>;
-      return ScheduleUserPublicKey(
-        uid: uid,
-        publicKey: data['publicKey'] as String,
-        keyVersion: data['keyVersion'] as int? ?? currentKeyVersion,
-      );
-    }));
+    final results = await Future.wait(
+      viewerIds.map((uid) async {
+        final doc = await _publicKeyRef(uid).get();
+        if (!doc.exists) return null;
+        final data = doc.data() as Map<String, dynamic>;
+        return ScheduleUserPublicKey(
+          uid: uid,
+          publicKey: data['publicKey'] as String,
+          keyVersion: data['keyVersion'] as int? ?? currentKeyVersion,
+        );
+      }),
+    );
     return results.whereType<ScheduleUserPublicKey>().toList();
   }
 

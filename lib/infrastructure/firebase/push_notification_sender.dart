@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:math' as math;
+
 import 'package:http/http.dart' as http;
+
 import '../../utils/logger.dart';
 import '../../infrastructure/user_fcm_token_service.dart';
 import '../../config/app_config.dart';
@@ -16,7 +18,8 @@ class PushNotificationSender {
     Future<List<String>> Function(String userId)? tokenResolver,
     http.Client? httpClient,
   }) {
-    final resolvedTokenResolver = tokenResolver ??
+    final resolvedTokenResolver =
+        tokenResolver ??
         (fcmTokenService ?? UserFcmTokenService()).getUserFcmTokens;
     return PushNotificationSender._(
       cloudFunctionUrl ?? AppConfig.instance.pushNotificationUrl,
@@ -174,7 +177,8 @@ class PushNotificationSender {
 
       if (successCount < tokens.length) {
         AppLogger.warning(
-            '$logContext 一部送信成功: $successCount/${tokens.length}件');
+          '$logContext 一部送信成功: $successCount/${tokens.length}件',
+        );
       } else {
         AppLogger.debug('$logContext 全トークン送信成功: $successCount件');
       }
@@ -188,7 +192,9 @@ class PushNotificationSender {
   }
 
   Future<List<String>> _fetchRecipientTokens(
-      String userId, String logContext) async {
+    String userId,
+    String logContext,
+  ) async {
     AppLogger.info('🔍 $logContext: 宛先ユーザーのFCMトークン一覧を取得中...');
     final tokens = _deduplicateTokens(await _tokenResolver(userId));
     if (tokens.isEmpty) {
@@ -197,7 +203,8 @@ class PushNotificationSender {
     }
 
     AppLogger.info(
-        '✅ $logContext: FCMトークン取得成功: ${tokens.length}件 (${tokens.map(_previewToken).join(', ')})');
+      '✅ $logContext: FCMトークン取得成功: ${tokens.length}件 (${tokens.map(_previewToken).join(', ')})',
+    );
     return tokens;
   }
 
@@ -208,20 +215,20 @@ class PushNotificationSender {
   ) async {
     final response = await _httpClient.post(
       Uri.parse(_cloudFunctionUrl),
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: {'Content-Type': 'application/json'},
       body: jsonEncode(payload),
     );
 
     if (response.statusCode == 200) {
       AppLogger.debug(
-          '$logContext 送信成功: ${_previewToken(token)} ${response.body}');
+        '$logContext 送信成功: ${_previewToken(token)} ${response.body}',
+      );
       return true;
     }
 
     AppLogger.error(
-        '$logContext 送信エラー: ${_previewToken(token)} ${response.statusCode} - ${response.body}');
+      '$logContext 送信エラー: ${_previewToken(token)} ${response.statusCode} - ${response.body}',
+    );
     return false;
   }
 

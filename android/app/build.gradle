@@ -9,7 +9,7 @@ plugins {
 
 import java.io.FileNotFoundException
 
-def kotlin_version = '2.1.0'
+def kotlin_version = '2.2.20'
 
 def localProperties = new Properties()
 def localPropertiesFile = rootProject.file('local.properties')
@@ -63,7 +63,7 @@ if (flutterVersionName == null) {
 
 android {
     namespace "com.inoworl.lakiite"
-    compileSdkVersion 36
+    compileSdk = rootProject.ext.appCompileSdk
     ndkVersion flutter.ndkVersion
 
     compileOptions {
@@ -108,7 +108,7 @@ android {
         // You can update the following values to match your application needs.
         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
         minSdkVersion flutter.minSdkVersion
-        targetSdkVersion 36
+        targetSdk = 37
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
         multiDexEnabled true
@@ -169,6 +169,17 @@ android {
 
 
 dependencies {
+    constraints {
+        implementation('com.google.guava:guava:33.7.2-android') {
+            because 'Firestore and Mobile Ads use Guava (CVE-2026-102554)'
+        }
+        implementation('com.squareup.okhttp3:okhttp:4.12.0') {
+            because 'uCrop uses OkHttp for remote images (CVE-2021-0341)'
+        }
+        implementation('commons-io:commons-io:2.16.1') {
+            because 'flutter_image_compress uses Commons IO (CVE-2024-47554, CVE-2021-29425)'
+        }
+    }
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
     testImplementation 'junit:junit:4.13.2'

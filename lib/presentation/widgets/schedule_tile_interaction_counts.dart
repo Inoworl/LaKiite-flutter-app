@@ -23,10 +23,7 @@ class ScheduleTileInteractionCounts {
     return ScheduleTileInteractionCounts(
       reactionCounts: liveReactionCounts,
       reactionCount: hasLiveInteractions
-          ? liveReactionCounts.values.fold<int>(
-              0,
-              (sum, count) => sum + count,
-            )
+          ? liveReactionCounts.values.fold<int>(0, (sum, count) => sum + count)
           : schedule.reactionCount,
       commentCount: hasLiveInteractions
           ? interactionState.commentCount
