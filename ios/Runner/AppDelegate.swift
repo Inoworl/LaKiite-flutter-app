@@ -6,10 +6,11 @@ import UserNotifications
 import airbridge_flutter_sdk
 
 @main
-@objc class AppDelegate: FlutterAppDelegate {
+@objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   private let rawDeepLinkChannelName = "lakiite/deep_link"
   private var rawDeepLinkChannel: FlutterMethodChannel?
   private var pendingInitialDeepLink: String?
+  private var dartDeepLinkListenerReady = false
 
   override func application(
     _ application: UIApplication,
@@ -61,8 +62,6 @@ import airbridge_flutter_sdk
     }
 
     configureAirbridge()
-    GeneratedPluginRegistrant.register(with: self)
-    configureRawDeepLinkChannel()
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
@@ -90,15 +89,12 @@ import airbridge_flutter_sdk
     return trimmed
   }
 
-  private func configureRawDeepLinkChannel() {
-    guard let controller = window?.rootViewController as? FlutterViewController else {
-      print("Raw deep link channel setup skipped: FlutterViewController is unavailable.")
-      return
-    }
-
+  func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
+    GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    dartDeepLinkListenerReady = false
     let channel = FlutterMethodChannel(
       name: rawDeepLinkChannelName,
-      binaryMessenger: controller.binaryMessenger
+      binaryMessenger: engineBridge.applicationRegistrar.messenger()
     )
     rawDeepLinkChannel = channel
     channel.setMethodCallHandler { [weak self] call, result in
@@ -109,6 +105,7 @@ import airbridge_flutter_sdk
 
       switch call.method {
       case "getInitialDeepLink":
+        self.dartDeepLinkListenerReady = true
         result(self.pendingInitialDeepLink)
         self.pendingInitialDeepLink = nil
       default:
@@ -117,39 +114,13 @@ import airbridge_flutter_sdk
     }
   }
 
-  private func dispatchRawDeepLink(_ url: URL) {
+  func dispatchRawDeepLink(_ url: URL) {
     let deepLink = url.absoluteString
-    guard let channel = rawDeepLinkChannel else {
+    guard dartDeepLinkListenerReady, let channel = rawDeepLinkChannel else {
       pendingInitialDeepLink = deepLink
       return
     }
     channel.invokeMethod("onDeepLink", arguments: deepLink)
-  }
-
-  override func application(
-    _ app: UIApplication,
-    open url: URL,
-    options: [UIApplication.OpenURLOptionsKey : Any] = [:]
-  ) -> Bool {
-    AirbridgeFlutter.trackDeeplink(url: url)
-    dispatchRawDeepLink(url)
-    return super.application(app, open: url, options: options)
-  }
-
-  override func application(
-    _ application: UIApplication,
-    continue userActivity: NSUserActivity,
-    restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void
-  ) -> Bool {
-    AirbridgeFlutter.trackDeeplink(userActivity: userActivity)
-    if let url = userActivity.webpageURL {
-      dispatchRawDeepLink(url)
-    }
-    return super.application(
-      application,
-      continue: userActivity,
-      restorationHandler: restorationHandler
-    )
   }
 
   // リモート通知の登録成功時
@@ -176,49 +147,6 @@ import airbridge_flutter_sdk
     super.application(application, didReceiveRemoteNotification: userInfo)
   }
 
-  // リモート通知を受信した場合（バックグラウンド処理対応）
-  override func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
-    print("📨 リモート通知を受信（バックグラウンド対応）: \(userInfo)")
-    print("📨 アプリ状態: \(application.applicationState.rawValue)")
-
-    // Firebaseに通知を処理させる
-    if let messageID = userInfo["gcm.message_id"] {
-      print("📨 Firebase Message ID: \(messageID)")
-    }
-
-    // 通知の内容を詳細にログ出力
-    if let aps = userInfo["aps"] as? [String: Any] {
-      print("📨 APS情報: \(aps)")
-      if let alert = aps["alert"] {
-        print("📨 アラート内容: \(alert)")
-      }
-      if let badge = aps["badge"] {
-        print("📨 バッジ数: \(badge)")
-      }
-      if let sound = aps["sound"] {
-        print("📨 サウンド: \(sound)")
-      }
-    }
-
-    super.application(application, didReceiveRemoteNotification: userInfo, fetchCompletionHandler: completionHandler)
-    completionHandler(.newData)
-  }
-
-  // フォアグラウンドで通知を受信した場合
-  override func userNotificationCenter(_ center: UNUserNotificationCenter,
-                                       willPresent notification: UNNotification,
-                                       withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
-    let userInfo = notification.request.content.userInfo
-    print("📱 フォアグラウンドで通知受信: \(userInfo)")
-
-    // フォアグラウンドでも通知を表示
-    if #available(iOS 14.0, *) {
-      completionHandler([[.banner, .sound, .badge]])
-    } else {
-      completionHandler([[.alert, .sound, .badge]])
-    }
-  }
-
   // 通知をタップした場合
   override func userNotificationCenter(_ center: UNUserNotificationCenter,
                                        didReceive response: UNNotificationResponse,
@@ -230,16 +158,7 @@ import airbridge_flutter_sdk
     UIApplication.shared.applicationIconBadgeNumber = 0
     print("🧹 通知タップ時にバッジカウントをクリアしました")
 
-    completionHandler()
-  }
-
-  // アプリがフォアグラウンドになった時
-  override func applicationDidBecomeActive(_ application: UIApplication) {
-    super.applicationDidBecomeActive(application)
-
-    // フォアグラウンド復帰時にバッジをクリア
-    UIApplication.shared.applicationIconBadgeNumber = 0
-    print("🔄 フォアグラウンド復帰時にバッジカウントをクリアしました")
+    super.userNotificationCenter(center, didReceive: response, withCompletionHandler: completionHandler)
   }
 }
 
