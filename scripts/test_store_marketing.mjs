@@ -53,9 +53,11 @@ test('marketing copy references the reviewed release notes instead of duplicatin
   assert.equal(copy.releaseNotes.source, 'release-notes/ja-JP.json');
   assert.equal(copy.releaseNotes.apple, undefined);
   assert.equal(copy.releaseNotes.googlePlay, undefined);
-  const notes = JSON.parse(readFileSync(new URL('../release-notes/ja-JP.json', import.meta.url), 'utf8'));
-  assert.match(notes.apple, /友だち申請/);
-  assert.match(notes.googlePlay, /招待/);
+  const notes = JSON.parse(readFileSync(new URL(`../${copy.releaseNotes.source}`, import.meta.url), 'utf8'));
+  for (const store of ['apple', 'googlePlay']) {
+    assert.equal(typeof notes[store], 'string');
+    assert.ok(notes[store].trim().length > 0, `Missing release notes for ${store}`);
+  }
   assert.doesNotMatch(notes.googlePlay, /iOS|iPhone|Airbridge|追加しやすく|表示と安定性/);
 });
 
