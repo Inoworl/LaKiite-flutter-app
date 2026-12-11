@@ -1,24 +1,12 @@
 import '../entity/schedule_reaction.dart';
 
-enum GrowthAuthMethod {
-  emailPassword,
-}
+enum GrowthAuthMethod { emailPassword }
 
-enum FriendInviteSurface {
-  qr,
-  share,
-}
+enum FriendInviteSurface { qr, share }
 
-enum FriendInviteLinkTransport {
-  airbridge,
-  universalLink,
-  customScheme,
-}
+enum FriendInviteLinkTransport { airbridge, universalLink, customScheme }
 
-enum ReactionChangeKind {
-  added,
-  changed,
-}
+enum ReactionChangeKind { added, changed }
 
 abstract interface class IGrowthAnalytics {
   void trackSignUpCompleted({required GrowthAuthMethod authMethod});
@@ -27,9 +15,7 @@ abstract interface class IGrowthAnalytics {
 
   void trackFriendInviteShareSheetOpened();
 
-  void trackFriendInviteOpened({
-    required FriendInviteLinkTransport transport,
-  });
+  void trackFriendInviteOpened({required FriendInviteLinkTransport transport});
 
   void trackFriendRequestAccepted();
 

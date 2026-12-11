@@ -5,6 +5,7 @@ import 'package:lakiite/main.dart';
 import 'package:lakiite/config/app_config.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
+
 import '../test/mock/providers/test_providers.dart';
 
 void main() {
@@ -71,7 +72,9 @@ void main() {
 
     /// 認証状態とスプラッシュ画面の動作をデバッグするヘルパー関数
     Future<void> debugAuthStateAndSplash(
-        WidgetTester tester, String testName) async {
+      WidgetTester tester,
+      String testName,
+    ) async {
       print('🔍 [$testName] 認証状態とスプラッシュ画面のデバッグ開始');
 
       // 通知許可ポップアップを処理
@@ -97,8 +100,10 @@ void main() {
         print('   BottomNavigationBar: ${bottomNavFinder.evaluate().length}個');
 
         // テキストウィジェットの内容を確認
-        final textWidgets =
-            tester.widgetList<Text>(find.byType(Text)).take(5).toList();
+        final textWidgets = tester
+            .widgetList<Text>(find.byType(Text))
+            .take(5)
+            .toList();
         if (textWidgets.isNotEmpty) {
           print('   表示されているテキスト:');
           for (int j = 0; j < textWidgets.length; j++) {
@@ -180,10 +185,7 @@ void main() {
       // ただし、エラーが発生してもテストは続行
       try {
         expect(
-          find.descendant(
-            of: find.byType(AppBar),
-            matching: find.text('ホーム'),
-          ),
+          find.descendant(of: find.byType(AppBar), matching: find.text('ホーム')),
           findsOneWidget,
         );
         print('✅ 認証済み状態: ホーム画面が正常に表示されました');

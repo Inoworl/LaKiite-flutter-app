@@ -48,7 +48,9 @@ class MockNotificationRepository implements INotificationRepository {
 
   @override
   Future<bool> hasPendingFriendRequest(
-      String fromUserId, String toUserId) async {
+    String fromUserId,
+    String toUserId,
+  ) async {
     return false;
   }
 
@@ -115,11 +117,11 @@ class MockNotificationRepository implements INotificationRepository {
 
   @override
   Stream<int> watchUnreadCountByType(
-      String userId, NotificationType type) async* {
+    String userId,
+    NotificationType type,
+  ) async* {
     yield _notifications
-        .where(
-          (n) => n.receiveUserId == userId && n.type == type && !n.isRead,
-        )
+        .where((n) => n.receiveUserId == userId && n.type == type && !n.isRead)
         .length;
   }
 }

@@ -20,6 +20,10 @@ analyzer:
     - "**/*.freezed.dart"
     # Scripts（開発用ツール）
     - scripts/
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
 
 linter:
   # The lint rules applied to this project can be customized in the

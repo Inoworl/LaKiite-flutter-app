@@ -9,11 +9,7 @@ class TestWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Test Widget'),
-        ),
-      ),
+      home: Scaffold(body: Center(child: Text('Test Widget'))),
     );
   }
 }
@@ -21,11 +17,7 @@ class TestWidget extends StatelessWidget {
 void main() {
   testWidgets('基本的なウィジェットテスト', (WidgetTester tester) async {
     // 基本的なウィジェットが正常にレンダリングされることを確認
-    await tester.pumpWidget(
-      const ProviderScope(
-        child: TestWidget(),
-      ),
-    );
+    await tester.pumpWidget(const ProviderScope(child: TestWidget()));
 
     // テキストが表示されることを確認
     expect(find.text('Test Widget'), findsOneWidget);

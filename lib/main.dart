@@ -8,6 +8,7 @@ import 'package:image_picker_android/image_picker_android.dart';
 import 'package:image_picker_platform_interface/image_picker_platform_interface.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:intl/date_symbol_data_local.dart';
+
 import 'app/di/providers.dart';
 import 'application/force_update/force_update_providers.dart';
 import 'config/app_config.dart';
@@ -77,25 +78,29 @@ Future<void> startApp([
   if (!skipFirebaseInit) {
     try {
       AppLogger.info(
-          'Firebase初期化を開始: env=${AppConfig.instance.environmentName}, projectId=${AppConfig.instance.firebaseOptions.projectId}, iosBundleId=${AppConfig.instance.firebaseOptions.iosBundleId}');
+        'Firebase初期化を開始: env=${AppConfig.instance.environmentName}, projectId=${AppConfig.instance.firebaseOptions.projectId}, iosBundleId=${AppConfig.instance.firebaseOptions.iosBundleId}',
+      );
 
       if (Firebase.apps.isEmpty) {
         await Firebase.initializeApp(
-            options: AppConfig.instance.firebaseOptions);
+          options: AppConfig.instance.firebaseOptions,
+        );
         AppLogger.info('Firebase初期化完了: [DEFAULT] を作成しました');
       } else {
         AppLogger.warning(
-            'Firebaseは既に初期化済みのため再初期化をスキップします: apps=${Firebase.apps.map((app) => app.name).join(', ')}');
+          'Firebaseは既に初期化済みのため再初期化をスキップします: apps=${Firebase.apps.map((app) => app.name).join(', ')}',
+        );
       }
 
       final defaultApp = Firebase.app();
       AppLogger.info(
-          'Firebase使用中アプリ: name=${defaultApp.name}, projectId=${defaultApp.options.projectId}, appId=${defaultApp.options.appId}, senderId=${defaultApp.options.messagingSenderId}, iosBundleId=${defaultApp.options.iosBundleId}');
+        'Firebase使用中アプリ: name=${defaultApp.name}, projectId=${defaultApp.options.projectId}, appId=${defaultApp.options.appId}, senderId=${defaultApp.options.messagingSenderId}, iosBundleId=${defaultApp.options.iosBundleId}',
+      );
 
       await connectFirebaseEmulatorsIfNeeded();
 
-      const skipPushNotificationSetup = bool.fromEnvironment('TEST_MODE',
-              defaultValue: false) ||
+      const skipPushNotificationSetup =
+          bool.fromEnvironment('TEST_MODE', defaultValue: false) ||
           bool.fromEnvironment('USE_FIREBASE_EMULATOR', defaultValue: false);
 
       if (!skipPushNotificationSetup) {
@@ -194,10 +199,8 @@ class MyApp extends ConsumerWidget {
       ),
     );
 
-    const skipAirbridgeRuntime = bool.fromEnvironment(
-          'TEST_MODE',
-          defaultValue: false,
-        ) ||
+    const skipAirbridgeRuntime =
+        bool.fromEnvironment('TEST_MODE', defaultValue: false) ||
         bool.fromEnvironment('FLUTTER_TEST', defaultValue: false) ||
         bool.fromEnvironment('USE_FIREBASE_EMULATOR', defaultValue: false);
     if (!skipAirbridgeRuntime) {
@@ -205,10 +208,8 @@ class MyApp extends ConsumerWidget {
     }
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      const skipPushNotificationRuntime = bool.fromEnvironment(
-            'TEST_MODE',
-            defaultValue: false,
-          ) ||
+      const skipPushNotificationRuntime =
+          bool.fromEnvironment('TEST_MODE', defaultValue: false) ||
           bool.fromEnvironment('FLUTTER_TEST', defaultValue: false) ||
           bool.fromEnvironment('USE_FIREBASE_EMULATOR', defaultValue: false);
       if (!skipPushNotificationRuntime &&
@@ -225,9 +226,8 @@ class MyApp extends ConsumerWidget {
       theme: AppTheme.theme,
       locale: const Locale('ja', 'JP'),
       routerConfig: router,
-      builder: (context, child) => ForceUpdateGate(
-        child: child ?? const SizedBox.shrink(),
-      ),
+      builder: (context, child) =>
+          ForceUpdateGate(child: child ?? const SizedBox.shrink()),
       // 環境名をデバッグモードで表示
       debugShowCheckedModeBanner: AppConfig.instance.isDevelopment,
     );

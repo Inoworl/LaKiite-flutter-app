@@ -1,5 +1,6 @@
 import 'package:lakiite/domain/interfaces/i_list_repository.dart';
 import 'package:lakiite/domain/entity/list.dart';
+
 import '../base_mock.dart';
 
 class MockListRepository extends BaseMock implements IListRepository {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../application/notification/notification_notifier.dart';
 import '../../domain/entity/notification.dart' as domain;
 import '../../utils/logger.dart';
@@ -45,7 +46,8 @@ class NotificationBadge extends ConsumerWidget {
 
     // 非同期値の状態をログ
     AppLogger.debug(
-        'NotificationBadge - AsyncValue state: $unreadCountAsyncValue');
+      'NotificationBadge - AsyncValue state: $unreadCountAsyncValue',
+    );
 
     return Stack(
       clipBehavior: Clip.none,
@@ -108,17 +110,11 @@ class NotificationBadge extends ConsumerWidget {
 ///
 /// [child] バッジを表示する対象のウィジェット
 class FriendRequestBadge extends ConsumerWidget {
-  const FriendRequestBadge({
-    super.key,
-    required this.child,
-  });
+  const FriendRequestBadge({super.key, required this.child});
   final Widget child;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return NotificationBadge(
-      type: NotificationType.friend,
-      child: child,
-    );
+    return NotificationBadge(type: NotificationType.friend, child: child);
   }
 }

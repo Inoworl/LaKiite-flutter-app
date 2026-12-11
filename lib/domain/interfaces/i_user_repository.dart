@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+
 import '../entity/user.dart';
 import '../value/user_id.dart';
 

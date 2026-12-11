@@ -31,8 +31,9 @@ void main() {
 
       await useCase.execute('friend-request-id');
 
-      final notification =
-          await notificationRepository.getNotification('friend-request-id');
+      final notification = await notificationRepository.getNotification(
+        'friend-request-id',
+      );
 
       expect(notification?.status, NotificationStatus.accepted);
       expect(notification?.isRead, isTrue);

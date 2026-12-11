@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
+
 import 'dart:io';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+
 import '../../utils/logger.dart';
 
 /// デバッグ用：プッシュ通知トークン表示ページ
@@ -44,7 +47,8 @@ class _DebugNotificationPageState extends State<DebugNotificationPage> {
       } else if (Platform.isAndroid) {
         final model = Platform.environment['ANDROID_MODEL'] ?? '';
         final product = Platform.environment['ANDROID_PRODUCT'] ?? '';
-        _isSimulator = model.toLowerCase().contains('sdk') ||
+        _isSimulator =
+            model.toLowerCase().contains('sdk') ||
             product.toLowerCase().contains('sdk');
       }
     } catch (e) {
@@ -162,13 +166,15 @@ class _DebugNotificationPageState extends State<DebugNotificationPage> {
     buffer.writeln('🔔 通知権限情報:');
     if (_notificationPermissionStatus != null) {
       buffer.writeln(
-          '権限ステータス: ${_getPermissionStatusText(_notificationPermissionStatus!)}');
+        '権限ステータス: ${_getPermissionStatusText(_notificationPermissionStatus!)}',
+      );
 
       if (Platform.isAndroid) {
         buffer.writeln('');
         buffer.writeln('📋 Androidトラブルシューティング:');
         switch (_notificationPermissionStatus!) {
           case AuthorizationStatus.denied:
+          case AuthorizationStatus.deniedPermanently:
             buffer.writeln('❌ 通知権限が拒否されています');
             buffer.writeln('💡 設定 > アプリ > LaKiite > 通知 で許可してください');
             break;
@@ -221,6 +227,8 @@ class _DebugNotificationPageState extends State<DebugNotificationPage> {
         return '✅ 許可済み';
       case AuthorizationStatus.denied:
         return '❌ 拒否';
+      case AuthorizationStatus.deniedPermanently:
+        return '❌ 拒否（端末設定で変更可能）';
       case AuthorizationStatus.notDetermined:
         return '❓ 未決定';
       case AuthorizationStatus.provisional:
@@ -257,11 +265,12 @@ class _DebugNotificationPageState extends State<DebugNotificationPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-                '権限リクエスト完了: ${_getPermissionStatusText(settings.authorizationStatus)}'),
+              '権限リクエスト完了: ${_getPermissionStatusText(settings.authorizationStatus)}',
+            ),
             backgroundColor:
                 settings.authorizationStatus == AuthorizationStatus.authorized
-                    ? Colors.green
-                    : Colors.orange,
+                ? Colors.green
+                : Colors.orange,
           ),
         );
       }
@@ -285,9 +294,8 @@ class _DebugNotificationPageState extends State<DebugNotificationPage> {
   Future<void> _copyToClipboard(String text) async {
     await Clipboard.setData(ClipboardData(text: text));
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('トークンをクリップボードにコピーしました')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('トークンをクリップボードにコピーしました')));
     }
   }
 
@@ -452,9 +460,7 @@ class _DebugNotificationPageState extends State<DebugNotificationPage> {
                         border: Border.all(color: Colors.grey.shade300),
                       ),
                       child: _isLoading
-                          ? const Center(
-                              child: CircularProgressIndicator(),
-                            )
+                          ? const Center(child: CircularProgressIndicator())
                           : SelectableText(
                               _fcmToken ?? 'トークンを取得できませんでした',
                               style: TextStyle(
@@ -506,17 +512,17 @@ class _DebugNotificationPageState extends State<DebugNotificationPage> {
                       decoration: BoxDecoration(
                         color: _firestoreTokens.isNotEmpty
                             ? (_fcmToken != null &&
-                                    _firestoreTokens.contains(_fcmToken)
-                                ? Colors.green.shade50
-                                : Colors.orange.shade50)
+                                      _firestoreTokens.contains(_fcmToken)
+                                  ? Colors.green.shade50
+                                  : Colors.orange.shade50)
                             : Colors.red.shade50,
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
                           color: _firestoreTokens.isNotEmpty
                               ? (_fcmToken != null &&
-                                      _firestoreTokens.contains(_fcmToken)
-                                  ? Colors.green.shade300
-                                  : Colors.orange.shade300)
+                                        _firestoreTokens.contains(_fcmToken)
+                                    ? Colors.green.shade300
+                                    : Colors.orange.shade300)
                               : Colors.red.shade300,
                         ),
                       ),
@@ -546,8 +552,9 @@ class _DebugNotificationPageState extends State<DebugNotificationPage> {
               Column(
                 children: [
                   ElevatedButton.icon(
-                    onPressed:
-                        _isLoading ? null : _requestNotificationPermission,
+                    onPressed: _isLoading
+                        ? null
+                        : _requestNotificationPermission,
                     icon: const Icon(Icons.notifications_active),
                     label: const Text('通知権限をリクエスト'),
                     style: ElevatedButton.styleFrom(
@@ -615,8 +622,11 @@ class _DebugNotificationPageState extends State<DebugNotificationPage> {
                       ),
                       child: const Row(
                         children: [
-                          Icon(Icons.warning_amber,
-                              color: Colors.amber, size: 16),
+                          Icon(
+                            Icons.warning_amber,
+                            color: Colors.amber,
+                            size: 16,
+                          ),
                           SizedBox(width: 8),
                           Expanded(
                             child: Text(

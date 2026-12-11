@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../app/di/providers.dart';
 import '../../domain/entity/user.dart';
 import '../../domain/interfaces/i_user_repository.dart';
@@ -12,9 +13,9 @@ import '../../domain/interfaces/i_user_repository.dart';
 /// - [HomeViewModel]: 初期化されたビューモデルインスタンス
 final homeViewModelProvider =
     StateNotifierProvider<HomeViewModel, AsyncValue<HomeState>>((ref) {
-  final userRepository = ref.watch(userRepositoryProvider);
-  return HomeViewModel(userRepository);
-});
+      final userRepository = ref.watch(userRepositoryProvider);
+      return HomeViewModel(userRepository);
+    });
 
 /// ホーム画面の状態を表現するクラス
 ///
@@ -27,10 +28,7 @@ class HomeState {
   /// パラメータ:
   /// - [user] 現在のユーザー情報(オプション)
   /// - [friends] フレンドリスト(デフォルトは空リスト)
-  HomeState({
-    this.user,
-    this.friends = const [],
-  });
+  HomeState({this.user, this.friends = const []});
 
   /// 現在のユーザー情報
   final UserModel? user;
@@ -46,14 +44,8 @@ class HomeState {
   ///
   /// 戻り値:
   /// - [HomeState]: 更新された新しい状態インスタンス
-  HomeState copyWith({
-    UserModel? user,
-    List<UserModel>? friends,
-  }) {
-    return HomeState(
-      user: user ?? this.user,
-      friends: friends ?? this.friends,
-    );
+  HomeState copyWith({UserModel? user, List<UserModel>? friends}) {
+    return HomeState(user: user ?? this.user, friends: friends ?? this.friends);
   }
 }
 
@@ -92,16 +84,15 @@ class HomeViewModel extends StateNotifier<AsyncValue<HomeState>> {
       }
 
       // フレンド情報を並列で取得
-      final friendsFutures =
-          user.friends.map((friendId) => _userRepository.getUser(friendId));
-      final friends =
-          (await Future.wait(friendsFutures)).whereType<UserModel>().toList();
+      final friendsFutures = user.friends.map(
+        (friendId) => _userRepository.getUser(friendId),
+      );
+      final friends = (await Future.wait(friendsFutures))
+          .whereType<UserModel>()
+          .toList();
 
       // 取得したデータで状態を更新
-      state = AsyncValue.data(HomeState(
-        user: user,
-        friends: friends,
-      ));
+      state = AsyncValue.data(HomeState(user: user, friends: friends));
     } catch (e, stack) {
       // エラーが発生した場合はエラー状態を設定
       state = AsyncValue.error(e, stack);

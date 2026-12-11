@@ -51,9 +51,8 @@ class _FriendSearchPageState extends ConsumerState<FriendSearchPage> {
   }) async {
     final trimmedSearchId = searchId.trim();
     if (trimmedSearchId.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('検索IDを入力してください')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('検索IDを入力してください')));
       return;
     }
 
@@ -64,35 +63,31 @@ class _FriendSearchPageState extends ConsumerState<FriendSearchPage> {
     if (!mounted || viewModel.message == null) {
       return;
     }
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(viewModel.message!)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(viewModel.message!)));
   }
 
   Future<void> _showSearchIdQr() async {
     Uri inviteUrl;
     final analytics = ref.read(growthAnalyticsProvider);
     try {
-      inviteUrl =
-          await ref.read(friendInviteLinkServiceProvider).createInviteLink();
-      analytics.trackFriendInviteLinkCreated(
-        surface: FriendInviteSurface.qr,
-      );
+      inviteUrl = await ref
+          .read(friendInviteLinkServiceProvider)
+          .createInviteLink();
+      analytics.trackFriendInviteLinkCreated(surface: FriendInviteSurface.qr);
     } on FriendInviteLinkException catch (error) {
       if (!mounted) {
         return;
       }
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(error.message)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error.message)));
       return;
     } catch (_) {
       if (!mounted) {
         return;
       }
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('招待リンクの生成に失敗しました')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('招待リンクの生成に失敗しました')));
       return;
     }
 
@@ -165,9 +160,7 @@ class _FriendSearchPageState extends ConsumerState<FriendSearchPage> {
     );
   }
 
-  Future<void> _shareFriendInvite({
-    required String inviterName,
-  }) async {
+  Future<void> _shareFriendInvite({required String inviterName}) async {
     if (_isSharingInvite) {
       return;
     }
@@ -177,8 +170,9 @@ class _FriendSearchPageState extends ConsumerState<FriendSearchPage> {
     });
     final analytics = ref.read(growthAnalyticsProvider);
     try {
-      final inviteUrl =
-          await ref.read(friendInviteLinkServiceProvider).createInviteLink();
+      final inviteUrl = await ref
+          .read(friendInviteLinkServiceProvider)
+          .createInviteLink();
       analytics.trackFriendInviteLinkCreated(
         surface: FriendInviteSurface.share,
       );
@@ -207,16 +201,14 @@ class _FriendSearchPageState extends ConsumerState<FriendSearchPage> {
       if (!mounted) {
         return;
       }
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(error.message)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error.message)));
     } catch (_) {
       if (!mounted) {
         return;
       }
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('招待リンクの生成に失敗しました')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('招待リンクの生成に失敗しました')));
     } finally {
       if (mounted) {
         setState(() {
@@ -229,9 +221,7 @@ class _FriendSearchPageState extends ConsumerState<FriendSearchPage> {
   Widget _buildDisabledRequestButton(String label) {
     return ElevatedButton(
       onPressed: null,
-      style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.grey,
-      ),
+      style: ElevatedButton.styleFrom(backgroundColor: Colors.grey),
       child: Text(label),
     );
   }
@@ -269,11 +259,7 @@ class _FriendSearchPageState extends ConsumerState<FriendSearchPage> {
         return;
       }
 
-      _searchById(
-        initialSearchId,
-        viewModel,
-        updateInput: false,
-      );
+      _searchById(initialSearchId, viewModel, updateInput: false);
     });
   }
 
@@ -306,9 +292,7 @@ class _FriendSearchPageState extends ConsumerState<FriendSearchPage> {
         title: const Text('フレンド検索'),
         actions: [
           IconButton(
-            icon: const FriendRequestBadge(
-              child: Icon(Icons.notifications),
-            ),
+            icon: const FriendRequestBadge(child: Icon(Icons.notifications)),
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute(
@@ -370,8 +354,8 @@ class _FriendSearchPageState extends ConsumerState<FriendSearchPage> {
                 onPressed: currentSearchId == null || _isSharingInvite
                     ? null
                     : () => _shareFriendInvite(
-                          inviterName: currentDisplayName ?? '',
-                        ),
+                        inviterName: currentDisplayName ?? '',
+                      ),
                 icon: _isSharingInvite
                     ? const SizedBox.square(
                         dimension: 20,
@@ -384,10 +368,8 @@ class _FriendSearchPageState extends ConsumerState<FriendSearchPage> {
             const Gap(8),
             Text(
               'アプリをまだ使っていない人にも、すでに使っている人にも、フレンド追加の招待を送れます。',
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Colors.grey[700],
-                    height: 1.45,
-                  ),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: Colors.grey[700], height: 1.45),
             ),
             const Gap(20),
             if (state.isLoading)
@@ -431,8 +413,8 @@ class _FriendSearchPageState extends ConsumerState<FriendSearchPage> {
                                   radius: 40,
                                   backgroundImage:
                                       state.value!.iconUrl.isNotEmpty
-                                          ? NetworkImage(state.value!.iconUrl)
-                                          : null,
+                                      ? NetworkImage(state.value!.iconUrl)
+                                      : null,
                                   child: state.value!.iconUrl.isEmpty
                                       ? const Icon(Icons.person, size: 40)
                                       : null,
@@ -481,10 +463,12 @@ class _FriendSearchPageState extends ConsumerState<FriendSearchPage> {
                                         onPressed: () async {
                                           final scaffoldMessenger =
                                               ScaffoldMessenger.of(context);
-                                          final navigator =
-                                              Navigator.of(context);
+                                          final navigator = Navigator.of(
+                                            context,
+                                          );
                                           await viewModel.sendFriendRequest(
-                                              state.value!.id);
+                                            state.value!.id,
+                                          );
                                           if (mounted) {
                                             setState(() {
                                               isDialogShowing = false;
@@ -494,10 +478,12 @@ class _FriendSearchPageState extends ConsumerState<FriendSearchPage> {
                                             if (viewModel.message != null) {
                                               scaffoldMessenger.showSnackBar(
                                                 SnackBar(
-                                                  content:
-                                                      Text(viewModel.message!),
+                                                  content: Text(
+                                                    viewModel.message!,
+                                                  ),
                                                   duration: const Duration(
-                                                      seconds: 2),
+                                                    seconds: 2,
+                                                  ),
                                                 ),
                                               );
                                             }

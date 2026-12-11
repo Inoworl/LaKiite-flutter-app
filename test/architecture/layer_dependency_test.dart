@@ -63,8 +63,10 @@ void main() {
         'lib/infrastructure/group_repository.dart',
       ];
 
-      final existingPaths = removedFeaturePaths.where((path) =>
-          FileSystemEntity.typeSync(path) != FileSystemEntityType.notFound);
+      final existingPaths = removedFeaturePaths.where(
+        (path) =>
+            FileSystemEntity.typeSync(path) != FileSystemEntityType.notFound,
+      );
 
       expect(existingPaths, isEmpty);
     });

@@ -8,25 +8,25 @@ import 'package:lakiite/domain/entity/user.dart';
 ///
 /// This provider stays in the user presentation feature so generic user reads
 /// are not mixed into broad app-level presentation exports.
-final userStreamProvider =
-    StreamProvider.autoDispose.family<UserModel?, String>((ref, userId) {
-  final authState = ref.watch(authNotifierProvider);
+final userStreamProvider = StreamProvider.autoDispose
+    .family<UserModel?, String>((ref, userId) {
+      final authState = ref.watch(authNotifierProvider);
 
-  return authState.when(
-    data: (state) {
-      if (state.status != AuthStatus.authenticated || state.user == null) {
-        return Stream.value(null);
-      }
+      return authState.when(
+        data: (state) {
+          if (state.status != AuthStatus.authenticated || state.user == null) {
+            return Stream.value(null);
+          }
 
-      return ref.watch(userManagerProvider).watchIntegratedUser(userId);
-    },
-    loading: () => Stream.value(null),
-    error: (_, __) => Stream.value(null),
-  );
-});
+          return ref.watch(userManagerProvider).watchIntegratedUser(userId);
+        },
+        loading: () => Stream.value(null),
+        error: (_, __) => Stream.value(null),
+      );
+    });
 
 /// Public user profile read model for member rows and lightweight user chips.
-final publicUserProvider =
-    FutureProvider.autoDispose.family<PublicUserModel?, String>((ref, userId) {
-  return ref.watch(userRepositoryProvider).getFriendPublicProfile(userId);
-});
+final publicUserProvider = FutureProvider.autoDispose
+    .family<PublicUserModel?, String>((ref, userId) {
+      return ref.watch(userRepositoryProvider).getFriendPublicProfile(userId);
+    });

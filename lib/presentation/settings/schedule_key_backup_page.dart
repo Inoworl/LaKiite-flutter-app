@@ -52,16 +52,14 @@ class _ScheduleKeyBackupPageState extends ConsumerState<ScheduleKeyBackupPage> {
 
     setState(() => _isSubmitting = true);
     try {
-      await ref.read(scheduleEncryptionServiceProvider).createPrivateKeyBackup(
-            uid: userId,
-            password: password,
-          );
+      await ref
+          .read(scheduleEncryptionServiceProvider)
+          .createPrivateKeyBackup(uid: userId, password: password);
       ref.invalidate(schedulePrivateKeyBackupExistsProvider(userId));
       if (mounted) {
         Navigator.of(context).pop();
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('端末引き継ぎ設定を保存しました')),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('端末引き継ぎ設定を保存しました')));
       }
     } on LocalPrivateKeyMismatchException {
       if (mounted) {
@@ -79,9 +77,8 @@ class _ScheduleKeyBackupPageState extends ConsumerState<ScheduleKeyBackupPage> {
   }
 
   void _showSnackBar(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -99,10 +96,10 @@ class _ScheduleKeyBackupPageState extends ConsumerState<ScheduleKeyBackupPage> {
     final statusLabel = isLoading
         ? '確認中'
         : hasError
-            ? '確認できません'
-            : hasBackup
-                ? '設定済み'
-                : '未設定';
+        ? '確認できません'
+        : hasBackup
+        ? '設定済み'
+        : '未設定';
     final description = hasBackup
         ? 'このアカウントには端末引き継ぎ設定が保存されています。新しいパスワードで保存すると、別端末で復元するときに使うパスワードも新しいものに変わります。'
         : '別の端末でも暗号化された予定を表示できるように、秘密キーを引き継ぎパスワードで暗号化して保存します。';
@@ -110,9 +107,7 @@ class _ScheduleKeyBackupPageState extends ConsumerState<ScheduleKeyBackupPage> {
     final buttonLabel = hasBackup ? '引き継ぎパスワードを更新' : '保存';
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('端末引き継ぎ設定'),
-      ),
+      appBar: AppBar(title: const Text('端末引き継ぎ設定')),
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
@@ -152,8 +147,9 @@ class _ScheduleKeyBackupPageState extends ConsumerState<ScheduleKeyBackupPage> {
               labelText: '確認用パスワード',
               border: const OutlineInputBorder(),
               suffixIcon: IconButton(
-                tooltip:
-                    _obscureConfirmPassword ? '確認用パスワードを表示' : '確認用パスワードを非表示',
+                tooltip: _obscureConfirmPassword
+                    ? '確認用パスワードを表示'
+                    : '確認用パスワードを非表示',
                 icon: Icon(
                   _obscureConfirmPassword
                       ? Icons.visibility

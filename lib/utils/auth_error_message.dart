@@ -71,10 +71,7 @@ String signUpErrorMessage(Object? error) {
 }
 
 String _stripExceptionPrefix(String message) {
-  return message.replaceFirst(
-    RegExp(r'^(Exception|ArgumentError):\s*'),
-    '',
-  );
+  return message.replaceFirst(RegExp(r'^(Exception|ArgumentError):\s*'), '');
 }
 
 bool _looksLikeRawFirebaseMessage(String message) {

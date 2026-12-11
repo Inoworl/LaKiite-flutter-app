@@ -26,9 +26,7 @@ class RecordingGrowthAnalytics implements IGrowthAnalytics {
   }
 
   @override
-  void trackFriendInviteOpened({
-    required FriendInviteLinkTransport transport,
-  }) {
+  void trackFriendInviteOpened({required FriendInviteLinkTransport transport}) {
     inviteOpenTransports.add(transport);
   }
 

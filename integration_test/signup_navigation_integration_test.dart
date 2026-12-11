@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:lakiite/main.dart';
 import 'package:lakiite/config/app_config.dart';
+
 import '../mock/providers/test_providers.dart';
 import '../utils/test_utils.dart';
 
@@ -29,7 +30,10 @@ void main() {
     testWidgets('新規登録後の自動画面遷移（修正版）', (tester) async {
       // アプリ起動（Firebase初期化をスキップ）
       await startApp(
-          Environment.development, TestProviders.forSignupForm, true);
+        Environment.development,
+        TestProviders.forSignupForm,
+        true,
+      );
       await tester.pumpAndSettle();
 
       // スプラッシュ画面の待機
@@ -42,11 +46,9 @@ void main() {
       expect(find.text('メールアドレス'), findsOneWidget);
       expect(find.text('パスワード'), findsOneWidget);
       expect(
-          find.descendant(
-            of: find.byType(AppBar),
-            matching: find.text('ログイン'),
-          ),
-          findsOneWidget);
+        find.descendant(of: find.byType(AppBar), matching: find.text('ログイン')),
+        findsOneWidget,
+      );
 
       print('✅ ログイン画面表示確認');
 
@@ -60,11 +62,9 @@ void main() {
 
       // 新規登録画面が表示されているかを確認
       expect(
-          find.descendant(
-            of: find.byType(AppBar),
-            matching: find.text('新規登録'),
-          ),
-          findsOneWidget);
+        find.descendant(of: find.byType(AppBar), matching: find.text('新規登録')),
+        findsOneWidget,
+      );
       expect(find.text('名前(フルネーム)'), findsOneWidget);
       expect(find.text('表示名(ニックネーム)'), findsOneWidget);
 
@@ -91,23 +91,27 @@ void main() {
       // GoRouterのリダイレクト処理により自動的にホーム画面に遷移するはず
 
       // スプラッシュ画面のままで止まらないことを確認
-      expect(find.text('ホーム'), findsOneWidget,
-          reason: 'スプラッシュ画面から自動的にホーム画面に遷移するべきです');
+      expect(
+        find.text('ホーム'),
+        findsOneWidget,
+        reason: 'スプラッシュ画面から自動的にホーム画面に遷移するべきです',
+      );
 
       // ホーム画面の要素を確認
       expect(
-          find.descendant(
-            of: find.byType(AppBar),
-            matching: find.text('ホーム'),
-          ),
-          findsOneWidget,
-          reason: 'ホーム画面のAppBarが表示されているべきです');
+        find.descendant(of: find.byType(AppBar), matching: find.text('ホーム')),
+        findsOneWidget,
+        reason: 'ホーム画面のAppBarが表示されているべきです',
+      );
 
       print('✅ ホーム画面への自動遷移成功');
 
       // さらなる検証：ボトムナビゲーションが表示されていることを確認
-      expect(find.byType(BottomNavigationBar), findsOneWidget,
-          reason: 'ボトムナビゲーションが表示されているべきです');
+      expect(
+        find.byType(BottomNavigationBar),
+        findsOneWidget,
+        reason: 'ボトムナビゲーションが表示されているべきです',
+      );
 
       print('✅ 全ての検証完了 - 新規登録時の画面遷移バグが修正されました');
     });
@@ -117,7 +121,10 @@ void main() {
       TestProviders.mockAuthRepository.setShouldFailSignUp(true);
 
       await startApp(
-          Environment.development, TestProviders.forSignupForm, true);
+        Environment.development,
+        TestProviders.forSignupForm,
+        true,
+      );
       await tester.pumpAndSettle();
 
       await Future.delayed(const Duration(seconds: 2));
@@ -136,19 +143,20 @@ void main() {
       // エラーメッセージが表示され、新規登録画面に留まることを確認
       expect(find.textContaining('サインアップに失敗しました'), findsAny);
       expect(
-          find.descendant(
-            of: find.byType(AppBar),
-            matching: find.text('新規登録'),
-          ),
-          findsOneWidget,
-          reason: '失敗時は新規登録画面に留まるべきです');
+        find.descendant(of: find.byType(AppBar), matching: find.text('新規登録')),
+        findsOneWidget,
+        reason: '失敗時は新規登録画面に留まるべきです',
+      );
 
       print('✅ 新規登録失敗時の適切なエラーハンドリング確認');
     });
 
     testWidgets('表示名なしでの新規登録', (tester) async {
       await startApp(
-          Environment.development, TestProviders.forSignupForm, true);
+        Environment.development,
+        TestProviders.forSignupForm,
+        true,
+      );
       await tester.pumpAndSettle();
 
       await Future.delayed(const Duration(seconds: 2));
@@ -177,7 +185,10 @@ void main() {
 
     testWidgets('認証状態の一貫性確認', (tester) async {
       await startApp(
-          Environment.development, TestProviders.forSignupForm, true);
+        Environment.development,
+        TestProviders.forSignupForm,
+        true,
+      );
       await tester.pumpAndSettle();
 
       await Future.delayed(const Duration(seconds: 2));
@@ -200,15 +211,21 @@ void main() {
 
       // アプリを再起動して認証状態が維持されているか確認
       await startApp(
-          Environment.development, TestProviders.authenticated, true);
+        Environment.development,
+        TestProviders.authenticated,
+        true,
+      );
       await tester.pumpAndSettle();
 
       await Future.delayed(const Duration(seconds: 2));
       await tester.pumpAndSettle();
 
       // 直接ホーム画面に遷移することを確認
-      expect(find.text('ホーム'), findsOneWidget,
-          reason: '認証状態が維持され、再起動時に直接ホーム画面に遷移するべきです');
+      expect(
+        find.text('ホーム'),
+        findsOneWidget,
+        reason: '認証状態が維持され、再起動時に直接ホーム画面に遷移するべきです',
+      );
 
       print('✅ 認証状態の永続化確認');
     });

@@ -18,8 +18,9 @@ void main() {
         .createUserWithEmailAndPassword(email: email, password: password);
     final uid = credential.user!.uid;
 
-    final docRef =
-        FirebaseFirestore.instance.collection('patrol_smoke').doc(uid);
+    final docRef = FirebaseFirestore.instance
+        .collection('patrol_smoke')
+        .doc(uid);
     await docRef.set({
       'email': email,
       'createdAt': FieldValue.serverTimestamp(),

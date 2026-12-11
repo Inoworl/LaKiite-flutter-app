@@ -1,5 +1,7 @@
 import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
+
 import '../domain/entity/notification.dart';
 import '../domain/interfaces/i_notification_repository.dart';
 import 'mapper/notification_mapper.dart';
@@ -23,7 +25,8 @@ class NotificationRepository implements INotificationRepository {
       AppLogger.debug('Notification data to save: $data');
       await docRef.set(data);
       AppLogger.debug(
-          'Notification created successfully with ID: ${docRef.id}');
+        'Notification created successfully with ID: ${docRef.id}',
+      );
     } catch (e, stack) {
       AppLogger.error('Error creating notification: $e');
       AppLogger.error('Stack trace: $stack');
@@ -103,7 +106,8 @@ class NotificationRepository implements INotificationRepository {
     NotificationType type,
   ) {
     AppLogger.debug(
-        'Watching received notifications for user: $userId, type: ${type.name}');
+      'Watching received notifications for user: $userId, type: ${type.name}',
+    );
     return _firestore
         .collection('notifications')
         .where('receiveUserId', isEqualTo: userId)
@@ -143,7 +147,8 @@ class NotificationRepository implements INotificationRepository {
     NotificationType type,
   ) {
     AppLogger.debug(
-        'Watching sent notifications for user: $userId, type: ${type.name}');
+      'Watching sent notifications for user: $userId, type: ${type.name}',
+    );
     return _firestore
         .collection('notifications')
         .where('sendUserId', isEqualTo: userId)
@@ -172,9 +177,12 @@ class NotificationRepository implements INotificationRepository {
   /// 保留中のフレンド申請が存在する場合はtrueを返す
   @override
   Future<bool> hasPendingFriendRequest(
-      String fromUserId, String toUserId) async {
+    String fromUserId,
+    String toUserId,
+  ) async {
     AppLogger.debug(
-        'Checking pending friend request from $fromUserId to $toUserId');
+      'Checking pending friend request from $fromUserId to $toUserId',
+    );
     try {
       final snapshot = await _firestore
           .collection('notifications')
@@ -205,7 +213,8 @@ class NotificationRepository implements INotificationRepository {
     String groupId,
   ) async {
     AppLogger.debug(
-        'Checking pending group invitation from $fromUserId to $toUserId for group $groupId');
+      'Checking pending group invitation from $fromUserId to $toUserId for group $groupId',
+    );
     try {
       final snapshot = await _firestore
           .collection('notifications')
@@ -231,10 +240,12 @@ class NotificationRepository implements INotificationRepository {
   Future<bool> acceptNotification(String notificationId) async {
     AppLogger.debug('Accepting notification: $notificationId');
     try {
-      final document =
-          _firestore.collection('notifications').doc(notificationId);
-      final didAccept =
-          await _firestore.runTransaction<bool>((transaction) async {
+      final document = _firestore
+          .collection('notifications')
+          .doc(notificationId);
+      final didAccept = await _firestore.runTransaction<bool>((
+        transaction,
+      ) async {
         final snapshot = await transaction.get(document);
         if (!snapshot.exists) {
           throw Exception('Notification document not found');
@@ -308,7 +319,8 @@ class NotificationRepository implements INotificationRepository {
   @override
   Future<void> markAsRead(String notificationId) async {
     AppLogger.debug(
-        'Repository - Marking notification as read: $notificationId');
+      'Repository - Marking notification as read: $notificationId',
+    );
     try {
       // 通知ドキュメントが存在するか確認
       final docSnapshot = await _firestore
@@ -318,7 +330,8 @@ class NotificationRepository implements INotificationRepository {
 
       if (!docSnapshot.exists) {
         AppLogger.error(
-            'Repository - Notification not found for marking as read: $notificationId');
+          'Repository - Notification not found for marking as read: $notificationId',
+        );
         throw Exception('Notification document not found');
       }
 
@@ -329,7 +342,8 @@ class NotificationRepository implements INotificationRepository {
       // すでに既読なら何もしない
       if (currentData?['isRead'] == true) {
         AppLogger.debug(
-            'Repository - Notification is already marked as read: $notificationId');
+          'Repository - Notification is already marked as read: $notificationId',
+        );
         return;
       }
 
@@ -340,7 +354,8 @@ class NotificationRepository implements INotificationRepository {
       });
 
       AppLogger.debug(
-          'Repository - Notification marked as read successfully: $notificationId');
+        'Repository - Notification marked as read successfully: $notificationId',
+      );
     } catch (e, stack) {
       AppLogger.error('Repository - Error marking notification as read: $e');
       AppLogger.error('Repository - Stack trace: $stack');
@@ -371,7 +386,8 @@ class NotificationRepository implements INotificationRepository {
   @override
   Stream<int> watchUnreadCountByType(String userId, NotificationType type) {
     AppLogger.debug(
-        'Watching unread count for user: $userId, type: ${type.name}');
+      'Watching unread count for user: $userId, type: ${type.name}',
+    );
     return _firestore
         .collection('notifications')
         .where('receiveUserId', isEqualTo: userId)
@@ -387,9 +403,12 @@ class NotificationRepository implements INotificationRepository {
   /// [friendIds] 確認対象のフレンドIDリスト
   /// 保留中の招待を持つユーザーIDのリストを返す
   Future<List<String>> getPendingGroupInvitations(
-      String groupId, List<String> friendIds) async {
+    String groupId,
+    List<String> friendIds,
+  ) async {
     AppLogger.debug(
-        'Getting pending group invitations for group: $groupId and friends: $friendIds');
+      'Getting pending group invitations for group: $groupId and friends: $friendIds',
+    );
     if (friendIds.isEmpty) {
       return [];
     }
@@ -417,9 +436,12 @@ class NotificationRepository implements INotificationRepository {
   /// [friendIds] 監視対象のフレンドIDリスト
   /// 保留中の招待を持つユーザーIDのリストのストリームを返す
   Stream<List<String>> watchPendingGroupInvitations(
-      String groupId, List<String> friendIds) {
+    String groupId,
+    List<String> friendIds,
+  ) {
     AppLogger.debug(
-        'Watching pending group invitations for group: $groupId and friends: $friendIds');
+      'Watching pending group invitations for group: $groupId and friends: $friendIds',
+    );
     if (friendIds.isEmpty) {
       return Stream.value([]);
     }
@@ -431,8 +453,10 @@ class NotificationRepository implements INotificationRepository {
         .where('status', isEqualTo: NotificationStatus.pending.name)
         .where('receiveUserId', whereIn: friendIds)
         .snapshots()
-        .map((snapshot) => snapshot.docs
-            .map((doc) => (doc.data())['receiveUserId'] as String)
-            .toList());
+        .map(
+          (snapshot) => snapshot.docs
+              .map((doc) => (doc.data())['receiveUserId'] as String)
+              .toList(),
+        );
   }
 }

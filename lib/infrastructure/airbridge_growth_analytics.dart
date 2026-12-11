@@ -14,7 +14,7 @@ typedef AirbridgeTrackingStarter = void Function();
 
 class AirbridgeGrowthAnalytics implements IGrowthAnalytics {
   AirbridgeGrowthAnalytics({AirbridgeEventSender? sender})
-      : _sender = sender ?? _sendToAirbridge;
+    : _sender = sender ?? _sendToAirbridge;
 
   static const _schemaVersion = 1;
 
@@ -45,9 +45,7 @@ class AirbridgeGrowthAnalytics implements IGrowthAnalytics {
   }
 
   @override
-  void trackFriendInviteOpened({
-    required FriendInviteLinkTransport transport,
-  }) {
+  void trackFriendInviteOpened({required FriendInviteLinkTransport transport}) {
     _track(
       category: 'friend_invite_opened',
       attributes: {'link_transport': transport.analyticsValue},
@@ -159,10 +157,7 @@ class NoopGrowthAnalytics implements IGrowthAnalytics {
 
 /// テスト用のビルド引数と実行時環境変数のいずれかで外部計測を停止する。
 IGrowthAnalytics createGrowthAnalytics({
-  bool testMode = const bool.fromEnvironment(
-    'TEST_MODE',
-    defaultValue: false,
-  ),
+  bool testMode = const bool.fromEnvironment('TEST_MODE', defaultValue: false),
   bool? flutterTest,
   bool flutterTestDartDefine = const bool.fromEnvironment('FLUTTER_TEST'),
   bool useFirebaseEmulator = const bool.fromEnvironment(
@@ -184,10 +179,7 @@ IGrowthAnalytics createGrowthAnalytics({
 
 /// SDK設定で停止しているAirbridge追跡を、通常環境だけ開始する。
 void startAirbridgeTrackingIfAllowed({
-  bool testMode = const bool.fromEnvironment(
-    'TEST_MODE',
-    defaultValue: false,
-  ),
+  bool testMode = const bool.fromEnvironment('TEST_MODE', defaultValue: false),
   bool? flutterTest,
   bool flutterTestDartDefine = const bool.fromEnvironment('FLUTTER_TEST'),
   bool useFirebaseEmulator = const bool.fromEnvironment(
@@ -242,35 +234,35 @@ String _sharedListCountBucket(int count) {
 
 extension on GrowthAuthMethod {
   String get analyticsValue => switch (this) {
-        GrowthAuthMethod.emailPassword => 'email_password',
-      };
+    GrowthAuthMethod.emailPassword => 'email_password',
+  };
 }
 
 extension on FriendInviteSurface {
   String get analyticsValue => switch (this) {
-        FriendInviteSurface.qr => 'qr',
-        FriendInviteSurface.share => 'share',
-      };
+    FriendInviteSurface.qr => 'qr',
+    FriendInviteSurface.share => 'share',
+  };
 }
 
 extension on FriendInviteLinkTransport {
   String get analyticsValue => switch (this) {
-        FriendInviteLinkTransport.airbridge => 'airbridge',
-        FriendInviteLinkTransport.universalLink => 'universal_link',
-        FriendInviteLinkTransport.customScheme => 'custom_scheme',
-      };
+    FriendInviteLinkTransport.airbridge => 'airbridge',
+    FriendInviteLinkTransport.universalLink => 'universal_link',
+    FriendInviteLinkTransport.customScheme => 'custom_scheme',
+  };
 }
 
 extension on ReactionChangeKind {
   String get analyticsValue => switch (this) {
-        ReactionChangeKind.added => 'added',
-        ReactionChangeKind.changed => 'changed',
-      };
+    ReactionChangeKind.added => 'added',
+    ReactionChangeKind.changed => 'changed',
+  };
 }
 
 extension on ReactionType {
   String get analyticsValue => switch (this) {
-        ReactionType.going => 'going',
-        ReactionType.thinking => 'thinking',
-      };
+    ReactionType.going => 'going',
+    ReactionType.thinking => 'thinking',
+  };
 }

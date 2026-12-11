@@ -3,9 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lakiite/presentation/settings/edit_email_page.dart';
 
 void main() {
-  testWidgets('メールアドレス変更画面はフォーム下部に保存ボタンを表示する', (
-    tester,
-  ) async {
+  testWidgets('メールアドレス変更画面はフォーム下部に保存ボタンを表示する', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: EditEmailPage()));
 
     expect(

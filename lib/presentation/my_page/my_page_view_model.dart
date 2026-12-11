@@ -45,25 +45,26 @@ final timelineSchedulesProvider = StreamProvider<List<Schedule>>((ref) {
   );
 });
 
-final cachedUserProvider =
-    StateProvider.family<UserModel?, String>((ref, userId) => null);
+final cachedUserProvider = StateProvider.family<UserModel?, String>(
+  (ref, userId) => null,
+);
 
 final myPageViewModelProvider =
     StateNotifierProvider<MyPageViewModel, AsyncValue<UserModel?>>((ref) {
-  final userRepository = ref.watch(userRepositoryProvider);
-  final scheduleRepository = ref.watch(scheduleRepositoryProvider);
-  final storageService = ref.watch(storageServiceProvider);
-  final imageProcessorService = ref.watch(imageProcessorServiceProvider);
-  final imageCropperService = ref.watch(imageCropperServiceProvider);
-  return MyPageViewModel(
-    userRepository,
-    scheduleRepository,
-    storageService,
-    imageProcessorService,
-    imageCropperService,
-    ref,
-  );
-});
+      final userRepository = ref.watch(userRepositoryProvider);
+      final scheduleRepository = ref.watch(scheduleRepositoryProvider);
+      final storageService = ref.watch(storageServiceProvider);
+      final imageProcessorService = ref.watch(imageProcessorServiceProvider);
+      final imageCropperService = ref.watch(imageCropperServiceProvider);
+      return MyPageViewModel(
+        userRepository,
+        scheduleRepository,
+        storageService,
+        imageProcessorService,
+        imageCropperService,
+        ref,
+      );
+    });
 
 class MyPageViewModel extends StateNotifier<AsyncValue<UserModel?>> {
   MyPageViewModel(
@@ -124,7 +125,8 @@ class MyPageViewModel extends StateNotifier<AsyncValue<UserModel?>> {
         );
         AppLogger.debug('圧縮後の画像パス: ${compressedImageFile.path}');
         AppLogger.debug(
-            '圧縮後のファイルサイズ: ${await compressedImageFile.length()} bytes');
+          '圧縮後のファイルサイズ: ${await compressedImageFile.length()} bytes',
+        );
 
         // 圧縮した画像をStateに保存
         _ref.read(selectedImageProvider.notifier).state = compressedImageFile;

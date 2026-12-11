@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lakiite/domain/entity/list.dart';
 import 'package:lakiite/presentation/calendar/schedule_form_page.dart';
 import 'package:lakiite/presentation/list/list_providers.dart';
+
 import '../../mock/providers/test_providers.dart';
 import '../../mock/base_mock.dart';
 import '../../utils/test_utils.dart';
@@ -278,8 +279,10 @@ void main() {
         await tester.pump(const Duration(milliseconds: 300));
 
         expect(find.text('アイコン付きリスト'), findsOneWidget);
-        expect(find.byKey(const Key('schedule_form_list_icon_icon-list')),
-            findsOneWidget);
+        expect(
+          find.byKey(const Key('schedule_form_list_icon_icon-list')),
+          findsOneWidget,
+        );
       });
 
       testWidgets('スケジュール作成フォームが正しく表示される', (tester) async {

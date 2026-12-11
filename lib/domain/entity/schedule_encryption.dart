@@ -18,10 +18,10 @@ class SchedulePlainDetails {
   final String? location;
 
   Map<String, dynamic> toJson() => {
-        'title': title,
-        'description': description,
-        'location': location,
-      };
+    'title': title,
+    'description': description,
+    'location': location,
+  };
 }
 
 class ScheduleEncryptedPayload {
@@ -47,11 +47,11 @@ class ScheduleEncryptedPayload {
   final String algorithm;
 
   Map<String, dynamic> toJson() => {
-        'cipherText': cipherText,
-        'nonce': nonce,
-        'mac': mac,
-        'algorithm': algorithm,
-      };
+    'cipherText': cipherText,
+    'nonce': nonce,
+    'mac': mac,
+    'algorithm': algorithm,
+  };
 }
 
 class ScheduleEncryptedKey {
@@ -83,13 +83,13 @@ class ScheduleEncryptedKey {
   final int keyVersion;
 
   Map<String, dynamic> toJson() => {
-        'encryptedScheduleKey': encryptedScheduleKey,
-        'nonce': nonce,
-        'mac': mac,
-        'ephemeralPublicKey': ephemeralPublicKey,
-        'algorithm': algorithm,
-        'keyVersion': keyVersion,
-      };
+    'encryptedScheduleKey': encryptedScheduleKey,
+    'nonce': nonce,
+    'mac': mac,
+    'ephemeralPublicKey': ephemeralPublicKey,
+    'algorithm': algorithm,
+    'keyVersion': keyVersion,
+  };
 }
 
 class SchedulePrivateKeyBackup {
@@ -130,16 +130,16 @@ class SchedulePrivateKeyBackup {
   final int version;
 
   Map<String, dynamic> toJson() => {
-        'cipherText': cipherText,
-        'nonce': nonce,
-        'mac': mac,
-        'algorithm': algorithm,
-        'kdf': kdf,
-        'kdfIterations': kdfIterations,
-        'salt': salt,
-        'keyVersion': keyVersion,
-        'version': version,
-      };
+    'cipherText': cipherText,
+    'nonce': nonce,
+    'mac': mac,
+    'algorithm': algorithm,
+    'kdf': kdf,
+    'kdfIterations': kdfIterations,
+    'salt': salt,
+    'keyVersion': keyVersion,
+    'version': version,
+  };
 }
 
 class ScheduleUserPublicKey {
@@ -196,10 +196,10 @@ class SchedulePendingEncryptedRecipient {
   final List<String> sharedListIds;
 
   Map<String, dynamic> toJson() => {
-        'reason': reason,
-        'migrationKeyId': migrationKeyId,
-        'sharedListIds': sharedListIds,
-      };
+    'reason': reason,
+    'migrationKeyId': migrationKeyId,
+    'sharedListIds': sharedListIds,
+  };
 }
 
 class ScheduleRecipientEncryptionPlan {
@@ -232,26 +232,25 @@ class ScheduleEncryptionException implements Exception {
 
 class MissingLocalPrivateKeyException extends ScheduleEncryptionException {
   const MissingLocalPrivateKeyException(String uid)
-      : super('Local private key is missing for user $uid');
+    : super('Local private key is missing for user $uid');
 }
 
 class LocalPrivateKeyMismatchException extends ScheduleEncryptionException {
   const LocalPrivateKeyMismatchException(String uid)
-      : super(
-            'Local private key does not match the current public key for $uid');
+    : super('Local private key does not match the current public key for $uid');
 }
 
 class RestoredPrivateKeyMismatchException extends ScheduleEncryptionException {
   const RestoredPrivateKeyMismatchException(String uid)
-      : super(
-          'Restored private key does not match the current public key for $uid',
-        );
+    : super(
+        'Restored private key does not match the current public key for $uid',
+      );
 }
 
 class MissingRecipientPublicKeyException extends ScheduleEncryptionException {
   MissingRecipientPublicKeyException(List<String> userIds)
-      : missingUserIds = userIds,
-        super('Recipient public keys are missing: ${userIds.join(', ')}');
+    : missingUserIds = userIds,
+      super('Recipient public keys are missing: ${userIds.join(', ')}');
 
   final List<String> missingUserIds;
 }

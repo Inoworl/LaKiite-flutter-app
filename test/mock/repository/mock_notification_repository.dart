@@ -1,5 +1,6 @@
 import 'package:lakiite/domain/interfaces/i_notification_repository.dart';
 import 'package:lakiite/domain/entity/notification.dart';
+
 import '../base_mock.dart';
 
 class MockNotificationRepository extends BaseMock
@@ -136,14 +137,18 @@ class MockNotificationRepository extends BaseMock
 
   @override
   Future<bool> hasPendingFriendRequest(
-      String fromUserId, String toUserId) async {
+    String fromUserId,
+    String toUserId,
+  ) async {
     await Future.delayed(const Duration(milliseconds: 100));
 
-    return _notifications.any((n) =>
-        n.type == NotificationType.friend &&
-        n.sendUserId == fromUserId &&
-        n.receiveUserId == toUserId &&
-        n.status == NotificationStatus.pending);
+    return _notifications.any(
+      (n) =>
+          n.type == NotificationType.friend &&
+          n.sendUserId == fromUserId &&
+          n.receiveUserId == toUserId &&
+          n.status == NotificationStatus.pending,
+    );
   }
 
   @override
@@ -154,12 +159,14 @@ class MockNotificationRepository extends BaseMock
   ) async {
     await Future.delayed(const Duration(milliseconds: 100));
 
-    return _notifications.any((n) =>
-        n.type == NotificationType.groupInvitation &&
-        n.sendUserId == fromUserId &&
-        n.receiveUserId == toUserId &&
-        n.groupId == groupId &&
-        n.status == NotificationStatus.pending);
+    return _notifications.any(
+      (n) =>
+          n.type == NotificationType.groupInvitation &&
+          n.sendUserId == fromUserId &&
+          n.receiveUserId == toUserId &&
+          n.groupId == groupId &&
+          n.status == NotificationStatus.pending,
+    );
   }
 
   @override
@@ -285,7 +292,8 @@ class MockNotificationRepository extends BaseMock
     return Stream.periodic(const Duration(milliseconds: 100), (_) {
       return _notifications
           .where(
-              (n) => n.receiveUserId == userId && !n.isRead && n.type == type)
+            (n) => n.receiveUserId == userId && !n.isRead && n.type == type,
+          )
           .length;
     }).take(1);
   }

@@ -57,16 +57,18 @@ void main() {
         'friend-c',
       ];
 
-      await container.read(scheduleNotifierProvider.notifier).createSchedule(
-        title: 'title',
-        description: 'description',
-        startDateTime: DateTime(2026, 9, 6, 10),
-        endDateTime: DateTime(2026, 9, 6, 11),
-        isAllDay: true,
-        ownerId: 'owner-id',
-        sharedLists: const ['list-a', 'list-b'],
-        visibleTo: const [],
-      );
+      await container
+          .read(scheduleNotifierProvider.notifier)
+          .createSchedule(
+            title: 'title',
+            description: 'description',
+            startDateTime: DateTime(2026, 9, 6, 10),
+            endDateTime: DateTime(2026, 9, 6, 11),
+            isAllDay: true,
+            ownerId: 'owner-id',
+            sharedLists: const ['list-a', 'list-b'],
+            visibleTo: const [],
+          );
 
       final call = analytics.scheduleCreatedCalls.single;
       expect(call.recipientCount, 3);
@@ -77,15 +79,17 @@ void main() {
     test('Manager保存失敗時は記録しない', () async {
       scheduleManager.shouldFail = true;
 
-      await container.read(scheduleNotifierProvider.notifier).createSchedule(
-        title: 'title',
-        description: 'description',
-        startDateTime: DateTime(2026, 9, 6, 10),
-        endDateTime: DateTime(2026, 9, 6, 11),
-        ownerId: 'owner-id',
-        sharedLists: const [],
-        visibleTo: const [],
-      );
+      await container
+          .read(scheduleNotifierProvider.notifier)
+          .createSchedule(
+            title: 'title',
+            description: 'description',
+            startDateTime: DateTime(2026, 9, 6, 10),
+            endDateTime: DateTime(2026, 9, 6, 11),
+            ownerId: 'owner-id',
+            sharedLists: const [],
+            visibleTo: const [],
+          );
 
       expect(analytics.scheduleCreatedCalls, isEmpty);
       expect(container.read(scheduleNotifierProvider).hasError, isTrue);

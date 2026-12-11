@@ -112,8 +112,10 @@ void main() {
     expect(reactionId, receiver.id);
 
     final comments = await interactionRepository.getComments(schedule.id);
-    expect(comments.map((comment) => comment.content),
-        contains('Integration comment'));
+    expect(
+      comments.map((comment) => comment.content),
+      contains('Integration comment'),
+    );
 
     final reactions = await interactionRepository.getReactions(schedule.id);
     expect(reactions.map((reaction) => reaction.userId), contains(receiver.id));

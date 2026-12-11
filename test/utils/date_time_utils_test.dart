@@ -243,8 +243,9 @@ void main() {
 
       test('昨日の日付はfalseを返す', () {
         // Arrange
-        final yesterday =
-            DateTimeUtils.getNow().subtract(const Duration(days: 1));
+        final yesterday = DateTimeUtils.getNow().subtract(
+          const Duration(days: 1),
+        );
 
         // Act
         final result = DateTimeUtils.isToday(yesterday);
@@ -266,8 +267,9 @@ void main() {
 
       test('1年前の同じ日付はfalseを返す', () {
         // Arrange
-        final oneYearAgo =
-            DateTimeUtils.getNow().subtract(const Duration(days: 365));
+        final oneYearAgo = DateTimeUtils.getNow().subtract(
+          const Duration(days: 365),
+        );
 
         // Act
         final result = DateTimeUtils.isToday(oneYearAgo);

@@ -7,8 +7,8 @@ class SchedulePrivateKeyStore {
   SchedulePrivateKeyStore({
     FlutterSecureStorage? secureStorage,
     ScheduleCipher? cipher,
-  })  : _secureStorage = secureStorage ?? const FlutterSecureStorage(),
-        _cipher = cipher ?? ScheduleCipher();
+  }) : _secureStorage = secureStorage ?? const FlutterSecureStorage(),
+       _cipher = cipher ?? ScheduleCipher();
 
   final FlutterSecureStorage _secureStorage;
   final ScheduleCipher _cipher;
@@ -35,17 +35,13 @@ class SchedulePrivateKeyStore {
     );
   }
 
-  Future<void> delete({
-    required String uid,
-    required int keyVersion,
-  }) {
-    return _secureStorage.delete(key: _key(uid: uid, keyVersion: keyVersion));
+  Future<void> delete({required String uid, required int keyVersion}) {
+    return _secureStorage.delete(
+      key: _key(uid: uid, keyVersion: keyVersion),
+    );
   }
 
-  String _key({
-    required String uid,
-    required int keyVersion,
-  }) {
+  String _key({required String uid, required int keyVersion}) {
     return 'lakiite.encryption.privateKey.$uid.$keyVersion';
   }
 }

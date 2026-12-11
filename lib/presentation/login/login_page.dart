@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
 import '../signup/signup.dart';
 import '../../application/auth/auth_notifier.dart';
 import '../../utils/auth_error_message.dart';
@@ -37,10 +38,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     });
 
     try {
-      await ref.read(authNotifierProvider.notifier).signIn(
-            _emailController.text,
-            _passwordController.text,
-          );
+      await ref
+          .read(authNotifierProvider.notifier)
+          .signIn(_emailController.text, _passwordController.text);
       final authState = ref.read(authNotifierProvider);
       AppLogger.debugOnly('LoginPage._handleLogin後 state=$authState');
       if (mounted && authState.hasError) {
@@ -62,9 +62,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   }
 
   void _showLoginError(Object? error) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(signInErrorMessage(error))),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(signInErrorMessage(error))));
   }
 
   void _navigateToSignup() {

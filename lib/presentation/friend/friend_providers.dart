@@ -10,26 +10,27 @@ import 'package:lakiite/domain/entity/user.dart';
 /// a broad presentation provider file for their primary read model.
 final userFriendsStreamProvider =
     StreamProvider.autoDispose<List<PublicUserModel>>((ref) {
-  final authState = ref.watch(authNotifierProvider);
+      final authState = ref.watch(authNotifierProvider);
 
-  return authState.when(
-    data: (state) {
-      if (state.status != AuthStatus.authenticated || state.user == null) {
-        return Stream.value([]);
-      }
+      return authState.when(
+        data: (state) {
+          if (state.status != AuthStatus.authenticated || state.user == null) {
+            return Stream.value([]);
+          }
 
-      return ref
-          .watch(userManagerProvider)
-          .watchAuthenticatedUserFriends(state.user!.id);
-    },
-    loading: () => Stream.value([]),
-    error: (_, __) => Stream.value([]),
-  );
-});
+          return ref
+              .watch(userManagerProvider)
+              .watchAuthenticatedUserFriends(state.user!.id);
+        },
+        loading: () => Stream.value([]),
+        error: (_, __) => Stream.value([]),
+      );
+    });
 
 /// One-shot friend list read model for refresh-style friend workflows.
-final userFriendsProvider =
-    FutureProvider.autoDispose<List<PublicUserModel>>((ref) async {
+final userFriendsProvider = FutureProvider.autoDispose<List<PublicUserModel>>((
+  ref,
+) async {
   final authState = await ref.watch(authNotifierProvider.future);
 
   if (authState.status == AuthStatus.authenticated && authState.user != null) {

@@ -40,10 +40,12 @@ void main() {
 
     final sorted = ScheduleDisplayOrder.sortedWithinDay(schedules);
 
-    expect(
-      sorted.map((schedule) => schedule.id),
-      ['all-day-old', 'all-day-new', 'timed-early', 'timed-late'],
-    );
+    expect(sorted.map((schedule) => schedule.id), [
+      'all-day-old',
+      'all-day-new',
+      'timed-early',
+      'timed-late',
+    ]);
   });
 
   test('タイムラインは日付順を維持し同日内だけ日別表示順に並べる', () {
@@ -75,10 +77,11 @@ void main() {
 
     final sorted = ScheduleDisplayOrder.sortedTimeline(schedules);
 
-    expect(
-      sorted.map((schedule) => schedule.id),
-      ['today-all-day', 'today-timed', 'tomorrow-all-day'],
-    );
+    expect(sorted.map((schedule) => schedule.id), [
+      'today-all-day',
+      'today-timed',
+      'tomorrow-all-day',
+    ]);
   });
 }
 

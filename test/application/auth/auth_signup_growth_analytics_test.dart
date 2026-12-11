@@ -39,28 +39,21 @@ void main() {
     });
 
     test('プロフィール保存成功後に sign_up_completed を1回記録する', () async {
-      await container.read(authNotifierProvider.notifier).signUp(
-            'new-user@example.com',
-            'password123',
-            'new-user',
-          );
+      await container
+          .read(authNotifierProvider.notifier)
+          .signUp('new-user@example.com', 'password123', 'new-user');
 
       expect(userRepository.updatedUser, isNotNull);
-      expect(
-        analytics.signUpAuthMethods,
-        [GrowthAuthMethod.emailPassword],
-      );
+      expect(analytics.signUpAuthMethods, [GrowthAuthMethod.emailPassword]);
     });
 
     test('プロフィール保存に失敗した場合は記録しない', () async {
       userRepository.shouldFailUpdate = true;
 
       await expectLater(
-        container.read(authNotifierProvider.notifier).signUp(
-              'new-user@example.com',
-              'password123',
-              'new-user',
-            ),
+        container
+            .read(authNotifierProvider.notifier)
+            .signUp('new-user@example.com', 'password123', 'new-user'),
         throwsStateError,
       );
 

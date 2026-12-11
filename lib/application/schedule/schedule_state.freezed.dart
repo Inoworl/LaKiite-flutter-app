@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'schedule_state.dart';
@@ -9,65 +9,45 @@ part of 'schedule_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$ScheduleState {
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() loading,
-    required TResult Function(List<Schedule> schedules) loaded,
-    required TResult Function(String message) error,
-    required TResult Function(List<Schedule> schedules) loadingWithData,
-    required TResult Function(List<Schedule> schedules, String message)
-        errorWithData,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? loading,
-    TResult? Function(List<Schedule> schedules)? loaded,
-    TResult? Function(String message)? error,
-    TResult? Function(List<Schedule> schedules)? loadingWithData,
-    TResult? Function(List<Schedule> schedules, String message)? errorWithData,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? loading,
-    TResult Function(List<Schedule> schedules)? loaded,
-    TResult Function(String message)? error,
-    TResult Function(List<Schedule> schedules)? loadingWithData,
-    TResult Function(List<Schedule> schedules, String message)? errorWithData,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Error value) error,
-    required TResult Function(_LoadingWithData value) loadingWithData,
-    required TResult Function(_ErrorWithData value) errorWithData,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Error value)? error,
-    TResult? Function(_LoadingWithData value)? loadingWithData,
-    TResult? Function(_ErrorWithData value)? errorWithData,
-  }) =>
-      throw _privateConstructorUsedError;
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is ScheduleState);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  String toString() {
+    return 'ScheduleState()';
+  }
+}
+
+/// @nodoc
+class $ScheduleStateCopyWith<$Res> {
+  $ScheduleStateCopyWith(ScheduleState _, $Res Function(ScheduleState) __);
+}
+
+/// Adds pattern-matching-related methods to [ScheduleState].
+extension ScheduleStatePatterns on ScheduleState {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
@@ -77,947 +57,561 @@ mixin _$ScheduleState {
     TResult Function(_LoadingWithData value)? loadingWithData,
     TResult Function(_ErrorWithData value)? errorWithData,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _Initial() when initial != null:
+        return initial(_that);
+      case _Loading() when loading != null:
+        return loading(_that);
+      case _Loaded() when loaded != null:
+        return loaded(_that);
+      case _Error() when error != null:
+        return error(_that);
+      case _LoadingWithData() when loadingWithData != null:
+        return loadingWithData(_that);
+      case _ErrorWithData() when errorWithData != null:
+        return errorWithData(_that);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Loaded value) loaded,
+    required TResult Function(_Error value) error,
+    required TResult Function(_LoadingWithData value) loadingWithData,
+    required TResult Function(_ErrorWithData value) errorWithData,
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _Initial():
+        return initial(_that);
+      case _Loading():
+        return loading(_that);
+      case _Loaded():
+        return loaded(_that);
+      case _Error():
+        return error(_that);
+      case _LoadingWithData():
+        return loadingWithData(_that);
+      case _ErrorWithData():
+        return errorWithData(_that);
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Loaded value)? loaded,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_LoadingWithData value)? loadingWithData,
+    TResult? Function(_ErrorWithData value)? errorWithData,
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _Initial() when initial != null:
+        return initial(_that);
+      case _Loading() when loading != null:
+        return loading(_that);
+      case _Loaded() when loaded != null:
+        return loaded(_that);
+      case _Error() when error != null:
+        return error(_that);
+      case _LoadingWithData() when loadingWithData != null:
+        return loadingWithData(_that);
+      case _ErrorWithData() when errorWithData != null:
+        return errorWithData(_that);
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<Schedule> schedules)? loaded,
+    TResult Function(String message)? error,
+    TResult Function(List<Schedule> schedules)? loadingWithData,
+    TResult Function(List<Schedule> schedules, String message)? errorWithData,
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _Initial() when initial != null:
+        return initial();
+      case _Loading() when loading != null:
+        return loading();
+      case _Loaded() when loaded != null:
+        return loaded(_that.schedules);
+      case _Error() when error != null:
+        return error(_that.message);
+      case _LoadingWithData() when loadingWithData != null:
+        return loadingWithData(_that.schedules);
+      case _ErrorWithData() when errorWithData != null:
+        return errorWithData(_that.schedules, _that.message);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<Schedule> schedules) loaded,
+    required TResult Function(String message) error,
+    required TResult Function(List<Schedule> schedules) loadingWithData,
+    required TResult Function(List<Schedule> schedules, String message)
+    errorWithData,
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _Initial():
+        return initial();
+      case _Loading():
+        return loading();
+      case _Loaded():
+        return loaded(_that.schedules);
+      case _Error():
+        return error(_that.message);
+      case _LoadingWithData():
+        return loadingWithData(_that.schedules);
+      case _ErrorWithData():
+        return errorWithData(_that.schedules, _that.message);
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<Schedule> schedules)? loaded,
+    TResult? Function(String message)? error,
+    TResult? Function(List<Schedule> schedules)? loadingWithData,
+    TResult? Function(List<Schedule> schedules, String message)? errorWithData,
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _Initial() when initial != null:
+        return initial();
+      case _Loading() when loading != null:
+        return loading();
+      case _Loaded() when loaded != null:
+        return loaded(_that.schedules);
+      case _Error() when error != null:
+        return error(_that.message);
+      case _LoadingWithData() when loadingWithData != null:
+        return loadingWithData(_that.schedules);
+      case _ErrorWithData() when errorWithData != null:
+        return errorWithData(_that.schedules, _that.message);
+      case _:
+        return null;
+    }
+  }
 }
 
 /// @nodoc
-abstract class $ScheduleStateCopyWith<$Res> {
-  factory $ScheduleStateCopyWith(
-          ScheduleState value, $Res Function(ScheduleState) then) =
-      _$ScheduleStateCopyWithImpl<$Res, ScheduleState>;
-}
 
-/// @nodoc
-class _$ScheduleStateCopyWithImpl<$Res, $Val extends ScheduleState>
-    implements $ScheduleStateCopyWith<$Res> {
-  _$ScheduleStateCopyWithImpl(this._value, this._then);
+class _Initial implements ScheduleState {
+  const _Initial();
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-}
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _Initial);
+  }
 
-/// @nodoc
-abstract class _$$InitialImplCopyWith<$Res> {
-  factory _$$InitialImplCopyWith(
-          _$InitialImpl value, $Res Function(_$InitialImpl) then) =
-      __$$InitialImplCopyWithImpl<$Res>;
-}
-
-/// @nodoc
-class __$$InitialImplCopyWithImpl<$Res>
-    extends _$ScheduleStateCopyWithImpl<$Res, _$InitialImpl>
-    implements _$$InitialImplCopyWith<$Res> {
-  __$$InitialImplCopyWithImpl(
-      _$InitialImpl _value, $Res Function(_$InitialImpl) _then)
-      : super(_value, _then);
-}
-
-/// @nodoc
-
-class _$InitialImpl implements _Initial {
-  const _$InitialImpl();
+  @override
+  int get hashCode => runtimeType.hashCode;
 
   @override
   String toString() {
     return 'ScheduleState.initial()';
   }
+}
+
+/// @nodoc
+
+class _Loading implements ScheduleState {
+  const _Loading();
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$InitialImpl);
+        (other.runtimeType == runtimeType && other is _Loading);
   }
 
   @override
   int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() loading,
-    required TResult Function(List<Schedule> schedules) loaded,
-    required TResult Function(String message) error,
-    required TResult Function(List<Schedule> schedules) loadingWithData,
-    required TResult Function(List<Schedule> schedules, String message)
-        errorWithData,
-  }) {
-    return initial();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? loading,
-    TResult? Function(List<Schedule> schedules)? loaded,
-    TResult? Function(String message)? error,
-    TResult? Function(List<Schedule> schedules)? loadingWithData,
-    TResult? Function(List<Schedule> schedules, String message)? errorWithData,
-  }) {
-    return initial?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? loading,
-    TResult Function(List<Schedule> schedules)? loaded,
-    TResult Function(String message)? error,
-    TResult Function(List<Schedule> schedules)? loadingWithData,
-    TResult Function(List<Schedule> schedules, String message)? errorWithData,
-    required TResult orElse(),
-  }) {
-    if (initial != null) {
-      return initial();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Error value) error,
-    required TResult Function(_LoadingWithData value) loadingWithData,
-    required TResult Function(_ErrorWithData value) errorWithData,
-  }) {
-    return initial(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Error value)? error,
-    TResult? Function(_LoadingWithData value)? loadingWithData,
-    TResult? Function(_ErrorWithData value)? errorWithData,
-  }) {
-    return initial?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_Error value)? error,
-    TResult Function(_LoadingWithData value)? loadingWithData,
-    TResult Function(_ErrorWithData value)? errorWithData,
-    required TResult orElse(),
-  }) {
-    if (initial != null) {
-      return initial(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _Initial implements ScheduleState {
-  const factory _Initial() = _$InitialImpl;
-}
-
-/// @nodoc
-abstract class _$$LoadingImplCopyWith<$Res> {
-  factory _$$LoadingImplCopyWith(
-          _$LoadingImpl value, $Res Function(_$LoadingImpl) then) =
-      __$$LoadingImplCopyWithImpl<$Res>;
-}
-
-/// @nodoc
-class __$$LoadingImplCopyWithImpl<$Res>
-    extends _$ScheduleStateCopyWithImpl<$Res, _$LoadingImpl>
-    implements _$$LoadingImplCopyWith<$Res> {
-  __$$LoadingImplCopyWithImpl(
-      _$LoadingImpl _value, $Res Function(_$LoadingImpl) _then)
-      : super(_value, _then);
-}
-
-/// @nodoc
-
-class _$LoadingImpl implements _Loading {
-  const _$LoadingImpl();
 
   @override
   String toString() {
     return 'ScheduleState.loading()';
   }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$LoadingImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() loading,
-    required TResult Function(List<Schedule> schedules) loaded,
-    required TResult Function(String message) error,
-    required TResult Function(List<Schedule> schedules) loadingWithData,
-    required TResult Function(List<Schedule> schedules, String message)
-        errorWithData,
-  }) {
-    return loading();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? loading,
-    TResult? Function(List<Schedule> schedules)? loaded,
-    TResult? Function(String message)? error,
-    TResult? Function(List<Schedule> schedules)? loadingWithData,
-    TResult? Function(List<Schedule> schedules, String message)? errorWithData,
-  }) {
-    return loading?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? loading,
-    TResult Function(List<Schedule> schedules)? loaded,
-    TResult Function(String message)? error,
-    TResult Function(List<Schedule> schedules)? loadingWithData,
-    TResult Function(List<Schedule> schedules, String message)? errorWithData,
-    required TResult orElse(),
-  }) {
-    if (loading != null) {
-      return loading();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Error value) error,
-    required TResult Function(_LoadingWithData value) loadingWithData,
-    required TResult Function(_ErrorWithData value) errorWithData,
-  }) {
-    return loading(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Error value)? error,
-    TResult? Function(_LoadingWithData value)? loadingWithData,
-    TResult? Function(_ErrorWithData value)? errorWithData,
-  }) {
-    return loading?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_Error value)? error,
-    TResult Function(_LoadingWithData value)? loadingWithData,
-    TResult Function(_ErrorWithData value)? errorWithData,
-    required TResult orElse(),
-  }) {
-    if (loading != null) {
-      return loading(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _Loading implements ScheduleState {
-  const factory _Loading() = _$LoadingImpl;
-}
-
-/// @nodoc
-abstract class _$$LoadedImplCopyWith<$Res> {
-  factory _$$LoadedImplCopyWith(
-          _$LoadedImpl value, $Res Function(_$LoadedImpl) then) =
-      __$$LoadedImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({List<Schedule> schedules});
-}
-
-/// @nodoc
-class __$$LoadedImplCopyWithImpl<$Res>
-    extends _$ScheduleStateCopyWithImpl<$Res, _$LoadedImpl>
-    implements _$$LoadedImplCopyWith<$Res> {
-  __$$LoadedImplCopyWithImpl(
-      _$LoadedImpl _value, $Res Function(_$LoadedImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? schedules = null,
-  }) {
-    return _then(_$LoadedImpl(
-      null == schedules
-          ? _value._schedules
-          : schedules // ignore: cast_nullable_to_non_nullable
-              as List<Schedule>,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$LoadedImpl implements _Loaded {
-  const _$LoadedImpl(final List<Schedule> schedules) : _schedules = schedules;
+class _Loaded implements ScheduleState {
+  const _Loaded(List<Schedule> schedules) : _schedules = schedules;
 
   final List<Schedule> _schedules;
-  @override
   List<Schedule> get schedules {
     if (_schedules is EqualUnmodifiableListView) return _schedules;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_schedules);
+  }
+
+  /// Create a copy of ScheduleState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  _$LoadedCopyWith<_Loaded> get copyWith =>
+      __$LoadedCopyWithImpl<_Loaded>(this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _Loaded &&
+            const DeepCollectionEquality().equals(other.schedules, _schedules));
+  }
+
+  @override
+  int get hashCode {
+    return Object.hash(
+      runtimeType,
+      const DeepCollectionEquality().hash(_schedules),
+    );
   }
 
   @override
   String toString() {
     return 'ScheduleState.loaded(schedules: $schedules)';
   }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$LoadedImpl &&
-            const DeepCollectionEquality()
-                .equals(other._schedules, _schedules));
-  }
-
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_schedules));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$LoadedImplCopyWith<_$LoadedImpl> get copyWith =>
-      __$$LoadedImplCopyWithImpl<_$LoadedImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() loading,
-    required TResult Function(List<Schedule> schedules) loaded,
-    required TResult Function(String message) error,
-    required TResult Function(List<Schedule> schedules) loadingWithData,
-    required TResult Function(List<Schedule> schedules, String message)
-        errorWithData,
-  }) {
-    return loaded(schedules);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? loading,
-    TResult? Function(List<Schedule> schedules)? loaded,
-    TResult? Function(String message)? error,
-    TResult? Function(List<Schedule> schedules)? loadingWithData,
-    TResult? Function(List<Schedule> schedules, String message)? errorWithData,
-  }) {
-    return loaded?.call(schedules);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? loading,
-    TResult Function(List<Schedule> schedules)? loaded,
-    TResult Function(String message)? error,
-    TResult Function(List<Schedule> schedules)? loadingWithData,
-    TResult Function(List<Schedule> schedules, String message)? errorWithData,
-    required TResult orElse(),
-  }) {
-    if (loaded != null) {
-      return loaded(schedules);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Error value) error,
-    required TResult Function(_LoadingWithData value) loadingWithData,
-    required TResult Function(_ErrorWithData value) errorWithData,
-  }) {
-    return loaded(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Error value)? error,
-    TResult? Function(_LoadingWithData value)? loadingWithData,
-    TResult? Function(_ErrorWithData value)? errorWithData,
-  }) {
-    return loaded?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_Error value)? error,
-    TResult Function(_LoadingWithData value)? loadingWithData,
-    TResult Function(_ErrorWithData value)? errorWithData,
-    required TResult orElse(),
-  }) {
-    if (loaded != null) {
-      return loaded(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _Loaded implements ScheduleState {
-  const factory _Loaded(final List<Schedule> schedules) = _$LoadedImpl;
-
-  List<Schedule> get schedules;
-  @JsonKey(ignore: true)
-  _$$LoadedImplCopyWith<_$LoadedImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$ErrorImplCopyWith<$Res> {
-  factory _$$ErrorImplCopyWith(
-          _$ErrorImpl value, $Res Function(_$ErrorImpl) then) =
-      __$$ErrorImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String message});
-}
-
-/// @nodoc
-class __$$ErrorImplCopyWithImpl<$Res>
-    extends _$ScheduleStateCopyWithImpl<$Res, _$ErrorImpl>
-    implements _$$ErrorImplCopyWith<$Res> {
-  __$$ErrorImplCopyWithImpl(
-      _$ErrorImpl _value, $Res Function(_$ErrorImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? message = null,
-  }) {
-    return _then(_$ErrorImpl(
-      null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
-}
-
-/// @nodoc
-
-class _$ErrorImpl implements _Error {
-  const _$ErrorImpl(this.message);
-
-  @override
-  final String message;
-
-  @override
-  String toString() {
-    return 'ScheduleState.error(message: $message)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$ErrorImpl &&
-            (identical(other.message, message) || other.message == message));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, message);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$ErrorImplCopyWith<_$ErrorImpl> get copyWith =>
-      __$$ErrorImplCopyWithImpl<_$ErrorImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() loading,
-    required TResult Function(List<Schedule> schedules) loaded,
-    required TResult Function(String message) error,
-    required TResult Function(List<Schedule> schedules) loadingWithData,
-    required TResult Function(List<Schedule> schedules, String message)
-        errorWithData,
-  }) {
-    return error(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? loading,
-    TResult? Function(List<Schedule> schedules)? loaded,
-    TResult? Function(String message)? error,
-    TResult? Function(List<Schedule> schedules)? loadingWithData,
-    TResult? Function(List<Schedule> schedules, String message)? errorWithData,
-  }) {
-    return error?.call(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? loading,
-    TResult Function(List<Schedule> schedules)? loaded,
-    TResult Function(String message)? error,
-    TResult Function(List<Schedule> schedules)? loadingWithData,
-    TResult Function(List<Schedule> schedules, String message)? errorWithData,
-    required TResult orElse(),
-  }) {
-    if (error != null) {
-      return error(message);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Error value) error,
-    required TResult Function(_LoadingWithData value) loadingWithData,
-    required TResult Function(_ErrorWithData value) errorWithData,
-  }) {
-    return error(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Error value)? error,
-    TResult? Function(_LoadingWithData value)? loadingWithData,
-    TResult? Function(_ErrorWithData value)? errorWithData,
-  }) {
-    return error?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_Error value)? error,
-    TResult Function(_LoadingWithData value)? loadingWithData,
-    TResult Function(_ErrorWithData value)? errorWithData,
-    required TResult orElse(),
-  }) {
-    if (error != null) {
-      return error(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _Error implements ScheduleState {
-  const factory _Error(final String message) = _$ErrorImpl;
-
-  String get message;
-  @JsonKey(ignore: true)
-  _$$ErrorImplCopyWith<_$ErrorImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class _$$LoadingWithDataImplCopyWith<$Res> {
-  factory _$$LoadingWithDataImplCopyWith(_$LoadingWithDataImpl value,
-          $Res Function(_$LoadingWithDataImpl) then) =
-      __$$LoadingWithDataImplCopyWithImpl<$Res>;
+abstract mixin class _$LoadedCopyWith<$Res>
+    implements $ScheduleStateCopyWith<$Res> {
+  factory _$LoadedCopyWith(_Loaded value, $Res Function(_Loaded) _then) =
+      __$LoadedCopyWithImpl;
   @useResult
   $Res call({List<Schedule> schedules});
 }
 
 /// @nodoc
-class __$$LoadingWithDataImplCopyWithImpl<$Res>
-    extends _$ScheduleStateCopyWithImpl<$Res, _$LoadingWithDataImpl>
-    implements _$$LoadingWithDataImplCopyWith<$Res> {
-  __$$LoadingWithDataImplCopyWithImpl(
-      _$LoadingWithDataImpl _value, $Res Function(_$LoadingWithDataImpl) _then)
-      : super(_value, _then);
+class __$LoadedCopyWithImpl<$Res> implements _$LoadedCopyWith<$Res> {
+  __$LoadedCopyWithImpl(this._self, this._then);
 
+  final _Loaded _self;
+  final $Res Function(_Loaded) _then;
+
+  /// Create a copy of ScheduleState
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? schedules = null,
-  }) {
-    return _then(_$LoadingWithDataImpl(
-      null == schedules
-          ? _value._schedules
-          : schedules // ignore: cast_nullable_to_non_nullable
-              as List<Schedule>,
-    ));
+  $Res call({Object? schedules = null}) {
+    return _then(
+      _Loaded(
+        null == schedules
+            ? _self._schedules
+            : schedules // ignore: cast_nullable_to_non_nullable
+                  as List<Schedule>,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
-class _$LoadingWithDataImpl implements _LoadingWithData {
-  const _$LoadingWithDataImpl(final List<Schedule> schedules)
-      : _schedules = schedules;
+class _Error implements ScheduleState {
+  const _Error(this.message);
+
+  final String message;
+
+  /// Create a copy of ScheduleState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  _$ErrorCopyWith<_Error> get copyWith =>
+      __$ErrorCopyWithImpl<_Error>(this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _Error &&
+            (identical(other.message, message) || other.message == message));
+  }
+
+  @override
+  int get hashCode {
+    return Object.hash(runtimeType, message);
+  }
+
+  @override
+  String toString() {
+    return 'ScheduleState.error(message: $message)';
+  }
+}
+
+/// @nodoc
+abstract mixin class _$ErrorCopyWith<$Res>
+    implements $ScheduleStateCopyWith<$Res> {
+  factory _$ErrorCopyWith(_Error value, $Res Function(_Error) _then) =
+      __$ErrorCopyWithImpl;
+  @useResult
+  $Res call({String message});
+}
+
+/// @nodoc
+class __$ErrorCopyWithImpl<$Res> implements _$ErrorCopyWith<$Res> {
+  __$ErrorCopyWithImpl(this._self, this._then);
+
+  final _Error _self;
+  final $Res Function(_Error) _then;
+
+  /// Create a copy of ScheduleState
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({Object? message = null}) {
+    return _then(
+      _Error(
+        null == message
+            ? _self.message
+            : message // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+class _LoadingWithData implements ScheduleState {
+  const _LoadingWithData(List<Schedule> schedules) : _schedules = schedules;
 
   final List<Schedule> _schedules;
-  @override
   List<Schedule> get schedules {
     if (_schedules is EqualUnmodifiableListView) return _schedules;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_schedules);
+  }
+
+  /// Create a copy of ScheduleState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  _$LoadingWithDataCopyWith<_LoadingWithData> get copyWith =>
+      __$LoadingWithDataCopyWithImpl<_LoadingWithData>(this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _LoadingWithData &&
+            const DeepCollectionEquality().equals(other.schedules, _schedules));
+  }
+
+  @override
+  int get hashCode {
+    return Object.hash(
+      runtimeType,
+      const DeepCollectionEquality().hash(_schedules),
+    );
   }
 
   @override
   String toString() {
     return 'ScheduleState.loadingWithData(schedules: $schedules)';
   }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$LoadingWithDataImpl &&
-            const DeepCollectionEquality()
-                .equals(other._schedules, _schedules));
-  }
-
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_schedules));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$LoadingWithDataImplCopyWith<_$LoadingWithDataImpl> get copyWith =>
-      __$$LoadingWithDataImplCopyWithImpl<_$LoadingWithDataImpl>(
-          this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() loading,
-    required TResult Function(List<Schedule> schedules) loaded,
-    required TResult Function(String message) error,
-    required TResult Function(List<Schedule> schedules) loadingWithData,
-    required TResult Function(List<Schedule> schedules, String message)
-        errorWithData,
-  }) {
-    return loadingWithData(schedules);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? loading,
-    TResult? Function(List<Schedule> schedules)? loaded,
-    TResult? Function(String message)? error,
-    TResult? Function(List<Schedule> schedules)? loadingWithData,
-    TResult? Function(List<Schedule> schedules, String message)? errorWithData,
-  }) {
-    return loadingWithData?.call(schedules);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? loading,
-    TResult Function(List<Schedule> schedules)? loaded,
-    TResult Function(String message)? error,
-    TResult Function(List<Schedule> schedules)? loadingWithData,
-    TResult Function(List<Schedule> schedules, String message)? errorWithData,
-    required TResult orElse(),
-  }) {
-    if (loadingWithData != null) {
-      return loadingWithData(schedules);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Error value) error,
-    required TResult Function(_LoadingWithData value) loadingWithData,
-    required TResult Function(_ErrorWithData value) errorWithData,
-  }) {
-    return loadingWithData(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Error value)? error,
-    TResult? Function(_LoadingWithData value)? loadingWithData,
-    TResult? Function(_ErrorWithData value)? errorWithData,
-  }) {
-    return loadingWithData?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_Error value)? error,
-    TResult Function(_LoadingWithData value)? loadingWithData,
-    TResult Function(_ErrorWithData value)? errorWithData,
-    required TResult orElse(),
-  }) {
-    if (loadingWithData != null) {
-      return loadingWithData(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _LoadingWithData implements ScheduleState {
-  const factory _LoadingWithData(final List<Schedule> schedules) =
-      _$LoadingWithDataImpl;
-
-  List<Schedule> get schedules;
-  @JsonKey(ignore: true)
-  _$$LoadingWithDataImplCopyWith<_$LoadingWithDataImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$ErrorWithDataImplCopyWith<$Res> {
-  factory _$$ErrorWithDataImplCopyWith(
-          _$ErrorWithDataImpl value, $Res Function(_$ErrorWithDataImpl) then) =
-      __$$ErrorWithDataImplCopyWithImpl<$Res>;
+abstract mixin class _$LoadingWithDataCopyWith<$Res>
+    implements $ScheduleStateCopyWith<$Res> {
+  factory _$LoadingWithDataCopyWith(
+    _LoadingWithData value,
+    $Res Function(_LoadingWithData) _then,
+  ) = __$LoadingWithDataCopyWithImpl;
   @useResult
-  $Res call({List<Schedule> schedules, String message});
+  $Res call({List<Schedule> schedules});
 }
 
 /// @nodoc
-class __$$ErrorWithDataImplCopyWithImpl<$Res>
-    extends _$ScheduleStateCopyWithImpl<$Res, _$ErrorWithDataImpl>
-    implements _$$ErrorWithDataImplCopyWith<$Res> {
-  __$$ErrorWithDataImplCopyWithImpl(
-      _$ErrorWithDataImpl _value, $Res Function(_$ErrorWithDataImpl) _then)
-      : super(_value, _then);
+class __$LoadingWithDataCopyWithImpl<$Res>
+    implements _$LoadingWithDataCopyWith<$Res> {
+  __$LoadingWithDataCopyWithImpl(this._self, this._then);
 
+  final _LoadingWithData _self;
+  final $Res Function(_LoadingWithData) _then;
+
+  /// Create a copy of ScheduleState
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? schedules = null,
-    Object? message = null,
-  }) {
-    return _then(_$ErrorWithDataImpl(
-      null == schedules
-          ? _value._schedules
-          : schedules // ignore: cast_nullable_to_non_nullable
-              as List<Schedule>,
-      null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+  $Res call({Object? schedules = null}) {
+    return _then(
+      _LoadingWithData(
+        null == schedules
+            ? _self._schedules
+            : schedules // ignore: cast_nullable_to_non_nullable
+                  as List<Schedule>,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
-class _$ErrorWithDataImpl implements _ErrorWithData {
-  const _$ErrorWithDataImpl(final List<Schedule> schedules, this.message)
-      : _schedules = schedules;
+class _ErrorWithData implements ScheduleState {
+  const _ErrorWithData(List<Schedule> schedules, this.message)
+    : _schedules = schedules;
 
   final List<Schedule> _schedules;
-  @override
   List<Schedule> get schedules {
     if (_schedules is EqualUnmodifiableListView) return _schedules;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_schedules);
   }
 
-  @override
   final String message;
 
-  @override
-  String toString() {
-    return 'ScheduleState.errorWithData(schedules: $schedules, message: $message)';
-  }
+  /// Create a copy of ScheduleState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  _$ErrorWithDataCopyWith<_ErrorWithData> get copyWith =>
+      __$ErrorWithDataCopyWithImpl<_ErrorWithData>(this, _$identity);
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$ErrorWithDataImpl &&
-            const DeepCollectionEquality()
-                .equals(other._schedules, _schedules) &&
+            other is _ErrorWithData &&
+            const DeepCollectionEquality().equals(
+              other.schedules,
+              _schedules,
+            ) &&
             (identical(other.message, message) || other.message == message));
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(_schedules), message);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$ErrorWithDataImplCopyWith<_$ErrorWithDataImpl> get copyWith =>
-      __$$ErrorWithDataImplCopyWithImpl<_$ErrorWithDataImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() loading,
-    required TResult Function(List<Schedule> schedules) loaded,
-    required TResult Function(String message) error,
-    required TResult Function(List<Schedule> schedules) loadingWithData,
-    required TResult Function(List<Schedule> schedules, String message)
-        errorWithData,
-  }) {
-    return errorWithData(schedules, message);
+  int get hashCode {
+    return Object.hash(
+      runtimeType,
+      const DeepCollectionEquality().hash(_schedules),
+      message,
+    );
   }
 
   @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? loading,
-    TResult? Function(List<Schedule> schedules)? loaded,
-    TResult? Function(String message)? error,
-    TResult? Function(List<Schedule> schedules)? loadingWithData,
-    TResult? Function(List<Schedule> schedules, String message)? errorWithData,
-  }) {
-    return errorWithData?.call(schedules, message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? loading,
-    TResult Function(List<Schedule> schedules)? loaded,
-    TResult Function(String message)? error,
-    TResult Function(List<Schedule> schedules)? loadingWithData,
-    TResult Function(List<Schedule> schedules, String message)? errorWithData,
-    required TResult orElse(),
-  }) {
-    if (errorWithData != null) {
-      return errorWithData(schedules, message);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Error value) error,
-    required TResult Function(_LoadingWithData value) loadingWithData,
-    required TResult Function(_ErrorWithData value) errorWithData,
-  }) {
-    return errorWithData(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Error value)? error,
-    TResult? Function(_LoadingWithData value)? loadingWithData,
-    TResult? Function(_ErrorWithData value)? errorWithData,
-  }) {
-    return errorWithData?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_Error value)? error,
-    TResult Function(_LoadingWithData value)? loadingWithData,
-    TResult Function(_ErrorWithData value)? errorWithData,
-    required TResult orElse(),
-  }) {
-    if (errorWithData != null) {
-      return errorWithData(this);
-    }
-    return orElse();
+  String toString() {
+    return 'ScheduleState.errorWithData(schedules: $schedules, message: $message)';
   }
 }
 
-abstract class _ErrorWithData implements ScheduleState {
-  const factory _ErrorWithData(
-          final List<Schedule> schedules, final String message) =
-      _$ErrorWithDataImpl;
+/// @nodoc
+abstract mixin class _$ErrorWithDataCopyWith<$Res>
+    implements $ScheduleStateCopyWith<$Res> {
+  factory _$ErrorWithDataCopyWith(
+    _ErrorWithData value,
+    $Res Function(_ErrorWithData) _then,
+  ) = __$ErrorWithDataCopyWithImpl;
+  @useResult
+  $Res call({List<Schedule> schedules, String message});
+}
 
-  List<Schedule> get schedules;
-  String get message;
-  @JsonKey(ignore: true)
-  _$$ErrorWithDataImplCopyWith<_$ErrorWithDataImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+/// @nodoc
+class __$ErrorWithDataCopyWithImpl<$Res>
+    implements _$ErrorWithDataCopyWith<$Res> {
+  __$ErrorWithDataCopyWithImpl(this._self, this._then);
+
+  final _ErrorWithData _self;
+  final $Res Function(_ErrorWithData) _then;
+
+  /// Create a copy of ScheduleState
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({Object? schedules = null, Object? message = null}) {
+    return _then(
+      _ErrorWithData(
+        null == schedules
+            ? _self._schedules
+            : schedules // ignore: cast_nullable_to_non_nullable
+                  as List<Schedule>,
+        null == message
+            ? _self.message
+            : message // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
 }

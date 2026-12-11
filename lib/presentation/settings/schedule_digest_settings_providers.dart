@@ -6,11 +6,12 @@ import '../../infrastructure/schedule_digest_settings_repository.dart';
 
 final scheduleDigestSettingsRepositoryProvider =
     Provider<IScheduleDigestSettingsRepository>((ref) {
-  return ScheduleDigestSettingsRepository();
-});
+      return ScheduleDigestSettingsRepository();
+    });
 
-final scheduleDigestSettingsProvider =
-    StreamProvider<ScheduleDigestSettings>((ref) {
+final scheduleDigestSettingsProvider = StreamProvider<ScheduleDigestSettings>((
+  ref,
+) {
   return ref
       .watch(scheduleDigestSettingsRepositoryProvider)
       .watchCurrentUserSettings();

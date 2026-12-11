@@ -42,10 +42,7 @@ void main() {
 
     testWidgets('Navigator準備前のDeep Link遷移を保留して後で実行する', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          navigatorKey: navigatorKey,
-          home: const Text('home'),
-        ),
+        MaterialApp(navigatorKey: navigatorKey, home: const Text('home')),
       );
 
       await service.handleReceivedDeepLink(
@@ -64,10 +61,7 @@ void main() {
 
     testWidgets('未ログイン中に受信したDeep Link遷移を永続化して認証後に実行する', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          navigatorKey: navigatorKey,
-          home: const Text('home'),
-        ),
+        MaterialApp(navigatorKey: navigatorKey, home: const Text('home')),
       );
 
       await service.handleReceivedDeepLink(
@@ -100,10 +94,7 @@ void main() {
 
     testWidgets('対応外Deep Linkでは遷移しない', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          navigatorKey: navigatorKey,
-          home: const Text('home'),
-        ),
+        MaterialApp(navigatorKey: navigatorKey, home: const Text('home')),
       );
       await service.markNavigationReady();
 
@@ -180,8 +171,9 @@ void main() {
       expect(analytics.inviteOpenTransports, isEmpty);
     });
 
-    testWidgets('GoRouter用の遷移が設定されている場合はNavigator直pushではなく委譲する',
-        (tester) async {
+    testWidgets('GoRouter用の遷移が設定されている場合はNavigator直pushではなく委譲する', (
+      tester,
+    ) async {
       final navigatedSearchIds = <String>[];
       service = DeepLinkNavigationService(
         navigatorKey: navigatorKey,
@@ -206,18 +198,13 @@ void main() {
 
     testWidgets('同じ検索IDのDeep Linkを表示中に重複受信しても二重遷移しない', (tester) async {
       final openedSearchIds = <String>[];
-      service.configureFriendSearchPageBuilder(
-        (_, searchId) {
-          openedSearchIds.add(searchId);
-          return Text('friend search: $searchId');
-        },
-      );
+      service.configureFriendSearchPageBuilder((_, searchId) {
+        openedSearchIds.add(searchId);
+        return Text('friend search: $searchId');
+      });
 
       await tester.pumpWidget(
-        MaterialApp(
-          navigatorKey: navigatorKey,
-          home: const Text('home'),
-        ),
+        MaterialApp(navigatorKey: navigatorKey, home: const Text('home')),
       );
       await service.markNavigationReady();
 
@@ -231,10 +218,9 @@ void main() {
 
       expect(openedSearchIds, ['Pj5I7M58']);
       expect(find.text('friend search: Pj5I7M58'), findsOneWidget);
-      expect(
-        analytics.inviteOpenTransports,
-        [FriendInviteLinkTransport.airbridge],
-      );
+      expect(analytics.inviteOpenTransports, [
+        FriendInviteLinkTransport.airbridge,
+      ]);
     });
 
     test('同じ招待でも10秒を超えた後は再度記録する', () async {
@@ -257,26 +243,20 @@ void main() {
       now = now.add(const Duration(seconds: 10));
       await service.handleReceivedDeepLink(deepLink);
 
-      expect(
-        analytics.inviteOpenTransports,
-        [FriendInviteLinkTransport.customScheme],
-      );
+      expect(analytics.inviteOpenTransports, [
+        FriendInviteLinkTransport.customScheme,
+      ]);
     });
 
     testWidgets('別の検索IDのDeep Linkは友達検索画面を表示中でも遷移する', (tester) async {
       final openedSearchIds = <String>[];
-      service.configureFriendSearchPageBuilder(
-        (_, searchId) {
-          openedSearchIds.add(searchId);
-          return Text('friend search: $searchId');
-        },
-      );
+      service.configureFriendSearchPageBuilder((_, searchId) {
+        openedSearchIds.add(searchId);
+        return Text('friend search: $searchId');
+      });
 
       await tester.pumpWidget(
-        MaterialApp(
-          navigatorKey: navigatorKey,
-          home: const Text('home'),
-        ),
+        MaterialApp(navigatorKey: navigatorKey, home: const Text('home')),
       );
       await service.markNavigationReady();
 
@@ -294,18 +274,13 @@ void main() {
 
     testWidgets('同じ検索IDのDeep Linkでも友達検索画面を閉じた後は再度遷移できる', (tester) async {
       final openedSearchIds = <String>[];
-      service.configureFriendSearchPageBuilder(
-        (_, searchId) {
-          openedSearchIds.add(searchId);
-          return Text('friend search: $searchId');
-        },
-      );
+      service.configureFriendSearchPageBuilder((_, searchId) {
+        openedSearchIds.add(searchId);
+        return Text('friend search: $searchId');
+      });
 
       await tester.pumpWidget(
-        MaterialApp(
-          navigatorKey: navigatorKey,
-          home: const Text('home'),
-        ),
+        MaterialApp(navigatorKey: navigatorKey, home: const Text('home')),
       );
       await service.markNavigationReady();
 

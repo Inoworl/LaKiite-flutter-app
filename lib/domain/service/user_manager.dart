@@ -39,7 +39,8 @@ class UserManager implements IUserManager {
 
   @override
   Future<List<PublicUserModel>> getAuthenticatedUserFriends(
-      String userId) async {
+    String userId,
+  ) async {
     final user = await _userRepository.getUser(userId);
     if (user == null || user.friends.isEmpty) {
       return [];
@@ -64,8 +65,9 @@ class UserManager implements IUserManager {
   List<PublicUserModel> _sortByDisplayName(List<PublicUserModel> profiles) {
     final sortedProfiles = [...profiles];
     sortedProfiles.sort((a, b) {
-      final nameComparison =
-          a.displayName.toLowerCase().compareTo(b.displayName.toLowerCase());
+      final nameComparison = a.displayName.toLowerCase().compareTo(
+        b.displayName.toLowerCase(),
+      );
       if (nameComparison != 0) {
         return nameComparison;
       }

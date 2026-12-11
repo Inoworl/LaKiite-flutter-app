@@ -10,11 +10,13 @@ void main() {
     // このテストはFirestoreエミュレーターまたは統合テスト環境で実行する必要があります
     // 現在の環境では実行できないため、スキップします
 
-    test('ScheduleRepositoryが正しくリファクタリングされていることを確認', () {
-      // ScheduleRepositoryのコンストラクタが引数を取らないことを確認
-      expect(() => ScheduleRepository(), returnsNormally);
-    },
-        skip:
-            'Firestore integration tests require emulator or real Firebase project');
+    test(
+      'ScheduleRepositoryが正しくリファクタリングされていることを確認',
+      () {
+        // ScheduleRepositoryのコンストラクタが引数を取らないことを確認
+        expect(() => ScheduleRepository(), returnsNormally);
+      },
+      skip: 'Firestore integration tests require emulator or real Firebase project',
+    );
   });
 }

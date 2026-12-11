@@ -29,8 +29,9 @@ void main() {
       expect(style.borderColor, Colors.grey.withValues(alpha: 0.8));
     });
 
-    testWidgets('uses display list color for a listed friend schedule',
-        (tester) async {
+    testWidgets('uses display list color for a listed friend schedule', (
+      tester,
+    ) async {
       late ScheduleOwnershipStyle style;
 
       await tester.pumpWidget(
@@ -57,8 +58,9 @@ void main() {
       );
     });
 
-    testWidgets('uses primary color for an unlisted friend schedule',
-        (tester) async {
+    testWidgets('uses primary color for an unlisted friend schedule', (
+      tester,
+    ) async {
       const primaryColor = Colors.deepOrange;
       late ScheduleOwnershipStyle style;
 

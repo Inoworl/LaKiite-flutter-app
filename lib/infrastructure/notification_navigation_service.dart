@@ -7,9 +7,8 @@ typedef NotificationListPageBuilder = WidgetBuilder;
 class NotificationNavigationService {
   NotificationNavigationService({
     GlobalKey<NavigatorState>? navigatorKey,
-    NotificationListPageBuilder? notificationListBuilder,
-  })  : navigatorKey = navigatorKey ?? GlobalKey<NavigatorState>(),
-        _notificationListBuilder = notificationListBuilder;
+    this._notificationListBuilder,
+  }) : navigatorKey = navigatorKey ?? GlobalKey<NavigatorState>();
 
   static final NotificationNavigationService instance =
       NotificationNavigationService();

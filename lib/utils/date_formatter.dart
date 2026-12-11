@@ -1,5 +1,6 @@
 import 'package:intl/intl.dart';
 import 'package:flutter/foundation.dart';
+
 import 'logger.dart';
 
 /// 日付を相対的な時間（何分前、何時間前など）の形式で表示するためのユーティリティクラス

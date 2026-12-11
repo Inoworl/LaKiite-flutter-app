@@ -6,19 +6,19 @@ import 'package:lakiite/domain/entity/display_list.dart';
 
 final userDisplayListsStreamProvider =
     StreamProvider.autoDispose<List<DisplayList>>((ref) {
-  final authState = ref.watch(authNotifierProvider);
+      final authState = ref.watch(authNotifierProvider);
 
-  return authState.when(
-    data: (state) {
-      if (state.status != AuthStatus.authenticated || state.user == null) {
-        return Stream.value([]);
-      }
+      return authState.when(
+        data: (state) {
+          if (state.status != AuthStatus.authenticated || state.user == null) {
+            return Stream.value([]);
+          }
 
-      return ref
-          .watch(displayListRepositoryProvider)
-          .watchDisplayLists(state.user!.id);
-    },
-    loading: () => Stream.value([]),
-    error: (_, __) => Stream.value([]),
-  );
-});
+          return ref
+              .watch(displayListRepositoryProvider)
+              .watchDisplayLists(state.user!.id);
+        },
+        loading: () => Stream.value([]),
+        error: (_, __) => Stream.value([]),
+      );
+    });

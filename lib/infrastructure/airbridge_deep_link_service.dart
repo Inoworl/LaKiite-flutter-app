@@ -10,16 +10,16 @@ class AirbridgeDeepLinkService {
   AirbridgeDeepLinkService({
     DeepLinkNavigationService? navigationService,
     MethodChannel? nativeDeepLinkChannel,
-    bool enableAirbridgeRuntime = true,
-  })  : _navigationService =
-            navigationService ?? DeepLinkNavigationService.instance,
-        _nativeDeepLinkChannel =
-            nativeDeepLinkChannel ?? _defaultNativeDeepLinkChannel,
-        _enableAirbridgeRuntime = enableAirbridgeRuntime;
+    this._enableAirbridgeRuntime = true,
+  }) : _navigationService =
+           navigationService ?? DeepLinkNavigationService.instance,
+       _nativeDeepLinkChannel =
+           nativeDeepLinkChannel ?? _defaultNativeDeepLinkChannel;
 
   static final AirbridgeDeepLinkService instance = AirbridgeDeepLinkService();
-  static const MethodChannel _defaultNativeDeepLinkChannel =
-      MethodChannel('lakiite/deep_link');
+  static const MethodChannel _defaultNativeDeepLinkChannel = MethodChannel(
+    'lakiite/deep_link',
+  );
 
   final DeepLinkNavigationService _navigationService;
   final MethodChannel _nativeDeepLinkChannel;

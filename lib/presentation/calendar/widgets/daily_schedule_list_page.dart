@@ -50,8 +50,9 @@ class DailyScheduleListPage extends StatelessWidget {
               schedule: schedule,
               currentUserId: currentUserId,
               displayLists: displayLists,
-              trailingText:
-                  schedule.isAllDay ? null : _formatTimeRange(schedule),
+              trailingText: schedule.isAllDay
+                  ? null
+                  : _formatTimeRange(schedule),
             ),
           ),
         ],

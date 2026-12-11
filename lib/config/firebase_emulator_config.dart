@@ -39,8 +39,8 @@ class FirebaseEmulatorConfig {
     final host = hostOverride.isNotEmpty
         ? hostOverride
         : isAndroid
-            ? '10.0.2.2'
-            : 'localhost';
+        ? '10.0.2.2'
+        : 'localhost';
 
     return FirebaseEmulatorConfig(enabled: enabled, host: host);
   }

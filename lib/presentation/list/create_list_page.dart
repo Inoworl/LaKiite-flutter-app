@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../application/auth/auth_notifier.dart';
 import '../../application/auth/auth_state.dart';
 import '../../application/list/list_notifier.dart';
@@ -46,7 +47,9 @@ class _CreateListPageState extends ConsumerState<CreateListPage> {
           authState?.user != null) {
         final description = _descriptionController.text.trim();
 
-        await ref.read(listNotifierProvider.notifier).createList(
+        await ref
+            .read(listNotifierProvider.notifier)
+            .createList(
               listName: _listNameController.text,
               memberIds: [], // 作成者は追加しない（友達リストのため）
               ownerId: authState!.user!.id,
@@ -75,10 +78,7 @@ class _CreateListPageState extends ConsumerState<CreateListPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('リストを作成'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('リストを作成'), centerTitle: true),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : SingleChildScrollView(

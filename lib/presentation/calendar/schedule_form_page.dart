@@ -79,9 +79,7 @@ class _CustomTimePickerDialogState extends State<CustomTimePickerDialog> {
                     items: [0, 15, 30, 45].map((minute) {
                       return DropdownMenuItem(
                         value: minute,
-                        child: Text(
-                          '${minute.toString().padLeft(2, '0')}分',
-                        ),
+                        child: Text('${minute.toString().padLeft(2, '0')}分'),
                       );
                     }).toList(),
                     onChanged: (value) {
@@ -252,9 +250,8 @@ class ScheduleFormPage extends HookConsumerWidget {
 
       if (!validationResult.hasRequiredFields) {
         AppLogger.warning('ScheduleFormPage: Required fields are empty');
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('タイトルを入力してください')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('タイトルを入力してください')));
         return;
       }
 
@@ -287,9 +284,8 @@ class ScheduleFormPage extends HookConsumerWidget {
 
       if (currentUser == null) {
         AppLogger.error('ScheduleFormPage: User is not authenticated');
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('ユーザー認証が必要です')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('ユーザー認証が必要です')));
         return;
       }
 
@@ -352,16 +348,15 @@ class ScheduleFormPage extends HookConsumerWidget {
       } catch (e) {
         AppLogger.error('ScheduleFormPage: Error saving schedule: $e');
         if (context.mounted) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text('スケジュールの保存に失敗しました: $e')));
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text('スケジュールの保存に失敗しました: $e')));
         }
       }
     }
 
     final appBarForegroundColor =
         Theme.of(context).appBarTheme.foregroundColor ??
-            Theme.of(context).colorScheme.onSurface;
+        Theme.of(context).colorScheme.onSurface;
 
     return Scaffold(
       appBar: AppBar(
@@ -372,8 +367,9 @@ class ScheduleFormPage extends HookConsumerWidget {
             onPressed: formValidationResult.value.canSave ? handleSave : null,
             style: TextButton.styleFrom(
               foregroundColor: appBarForegroundColor,
-              disabledForegroundColor:
-                  appBarForegroundColor.withValues(alpha: 0.45),
+              disabledForegroundColor: appBarForegroundColor.withValues(
+                alpha: 0.45,
+              ),
             ),
             icon: const Icon(Icons.save),
             label: const Text('保存'),
@@ -464,10 +460,7 @@ class ScheduleFormPage extends HookConsumerWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  '開始',
-                  style: TextStyle(fontWeight: FontWeight.w600),
-                ),
+                const Text('開始', style: TextStyle(fontWeight: FontWeight.w600)),
                 const SizedBox(height: 8),
                 Row(
                   children: [
@@ -567,10 +560,7 @@ class ScheduleFormPage extends HookConsumerWidget {
                   ],
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  '終了',
-                  style: TextStyle(fontWeight: FontWeight.w600),
-                ),
+                const Text('終了', style: TextStyle(fontWeight: FontWeight.w600)),
                 const SizedBox(height: 8),
                 Row(
                   children: [
@@ -587,8 +577,8 @@ class ScheduleFormPage extends HookConsumerWidget {
                                 initialDate: selectedEndDate.value,
                                 firstDate: selectedStartDate.value,
                                 lastDate: DateTime.now().toUtc().toLocal().add(
-                                      const Duration(days: 365 * 2),
-                                    ),
+                                  const Duration(days: 365 * 2),
+                                ),
                               );
                               if (picked != null) {
                                 selectedEndDate.value = picked;
@@ -771,9 +761,7 @@ class ScheduleFormPage extends HookConsumerWidget {
                                     Expanded(
                                       child: Text(
                                         list.listName,
-                                        style: const TextStyle(
-                                          fontSize: 16,
-                                        ),
+                                        style: const TextStyle(fontSize: 16),
                                       ),
                                     ),
                                     GestureDetector(
@@ -781,9 +769,7 @@ class ScheduleFormPage extends HookConsumerWidget {
                                         Navigator.of(context).push(
                                           MaterialPageRoute(
                                             builder: (context) =>
-                                                ListDetailPage(
-                                              list: list,
-                                            ),
+                                                ListDetailPage(list: list),
                                           ),
                                         );
                                       },
@@ -793,8 +779,9 @@ class ScheduleFormPage extends HookConsumerWidget {
                                           color: Colors.blue.withValues(
                                             alpha: 0.1,
                                           ),
-                                          borderRadius:
-                                              BorderRadius.circular(4),
+                                          borderRadius: BorderRadius.circular(
+                                            4,
+                                          ),
                                         ),
                                         child: Row(
                                           mainAxisSize: MainAxisSize.min,
@@ -802,9 +789,8 @@ class ScheduleFormPage extends HookConsumerWidget {
                                             Text(
                                               '詳細',
                                               style: TextStyle(
-                                                color: Theme.of(
-                                                  context,
-                                                ).primaryColor,
+                                                color: Theme.of(context)
+                                                    .primaryColor,
                                                 fontSize: 14,
                                               ),
                                             ),
@@ -812,9 +798,8 @@ class ScheduleFormPage extends HookConsumerWidget {
                                             Icon(
                                               Icons.info_outline,
                                               size: 16,
-                                              color: Theme.of(
-                                                context,
-                                              ).primaryColor,
+                                              color: Theme.of(context)
+                                                  .primaryColor,
                                             ),
                                           ],
                                         ),

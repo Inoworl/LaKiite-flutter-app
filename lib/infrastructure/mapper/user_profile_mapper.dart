@@ -53,9 +53,7 @@ class UserProfileMapper {
     );
   }
 
-  static Map<String, dynamic> _publicProfileToFirestore(
-    PublicProfile profile,
-  ) {
+  static Map<String, dynamic> _publicProfileToFirestore(PublicProfile profile) {
     return {
       'displayName': profile.displayName,
       'searchId': profile.searchId,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../../domain/entity/user.dart';
 import '../my_page_view_model.dart';
 
@@ -29,10 +30,12 @@ class _ProfileEditDialogState extends ConsumerState<ProfileEditDialog> {
   @override
   void initState() {
     super.initState();
-    _displayNameController =
-        TextEditingController(text: widget.user.displayName);
-    _shortBioController =
-        TextEditingController(text: widget.user.publicProfile.shortBio ?? '');
+    _displayNameController = TextEditingController(
+      text: widget.user.displayName,
+    );
+    _shortBioController = TextEditingController(
+      text: widget.user.publicProfile.shortBio ?? '',
+    );
   }
 
   @override
@@ -63,14 +66,17 @@ class _ProfileEditDialogState extends ConsumerState<ProfileEditDialog> {
                       backgroundImage: selectedImage != null
                           ? FileImage(selectedImage)
                           : (widget.user.iconUrl != null
-                              ? NetworkImage(widget.user.iconUrl!)
-                                  as ImageProvider<Object>
-                              : null),
+                                ? NetworkImage(widget.user.iconUrl!)
+                                      as ImageProvider<Object>
+                                : null),
                       child:
                           widget.user.iconUrl == null && selectedImage == null
-                              ? const Icon(Icons.person,
-                                  size: 40, color: Colors.grey)
-                              : null,
+                          ? const Icon(
+                              Icons.person,
+                              size: 40,
+                              color: Colors.grey,
+                            )
+                          : null,
                     ),
                     Container(
                       width: 80,

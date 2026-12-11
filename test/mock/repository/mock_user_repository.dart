@@ -1,7 +1,9 @@
 import 'dart:typed_data';
+
 import 'package:lakiite/domain/interfaces/i_user_repository.dart';
 import 'package:lakiite/domain/entity/user.dart';
 import 'package:lakiite/domain/value/user_id.dart';
+
 import '../base_mock.dart';
 
 class MockUserRepository extends BaseMock implements IUserRepository {

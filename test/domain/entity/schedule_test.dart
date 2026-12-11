@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lakiite/domain/entity/schedule.dart';
+
 import '../../mock/base_mock.dart';
 
 void main() {
@@ -58,16 +59,15 @@ void main() {
         const commentCount = 3;
 
         // Act
-        final schedule = BaseMock.createTestSchedule(
-          title: 'オプション付きスケジュール',
-        ).copyWith(
-          location: location,
-          ownerPhotoUrl: ownerPhotoUrl,
-          sharedLists: sharedLists,
-          visibleTo: visibleTo,
-          reactionCount: reactionCount,
-          commentCount: commentCount,
-        );
+        final schedule = BaseMock.createTestSchedule(title: 'オプション付きスケジュール')
+            .copyWith(
+              location: location,
+              ownerPhotoUrl: ownerPhotoUrl,
+              sharedLists: sharedLists,
+              visibleTo: visibleTo,
+              reactionCount: reactionCount,
+              commentCount: commentCount,
+            );
 
         // Assert
         expect(schedule.location, location);
@@ -157,8 +157,9 @@ void main() {
         );
 
         // Assert
-        final duration =
-            schedule.endDateTime.difference(schedule.startDateTime);
+        final duration = schedule.endDateTime.difference(
+          schedule.startDateTime,
+        );
         expect(duration.inMinutes, 90); // 1時間30分 = 90分
       });
 
@@ -176,8 +177,9 @@ void main() {
         // Assert
         expect(schedule.startDateTime.day, 15);
         expect(schedule.endDateTime.day, 16);
-        final duration =
-            schedule.endDateTime.difference(schedule.startDateTime);
+        final duration = schedule.endDateTime.difference(
+          schedule.startDateTime,
+        );
         expect(duration.inHours, 2);
       });
     });
@@ -222,17 +224,25 @@ void main() {
         expect(deserializedSchedule.title, originalSchedule.title);
         expect(deserializedSchedule.description, originalSchedule.description);
         expect(
-            deserializedSchedule.startDateTime, originalSchedule.startDateTime);
+          deserializedSchedule.startDateTime,
+          originalSchedule.startDateTime,
+        );
         expect(deserializedSchedule.endDateTime, originalSchedule.endDateTime);
         expect(deserializedSchedule.ownerId, originalSchedule.ownerId);
-        expect(deserializedSchedule.ownerDisplayName,
-            originalSchedule.ownerDisplayName);
+        expect(
+          deserializedSchedule.ownerDisplayName,
+          originalSchedule.ownerDisplayName,
+        );
         expect(deserializedSchedule.sharedLists, originalSchedule.sharedLists);
         expect(deserializedSchedule.visibleTo, originalSchedule.visibleTo);
         expect(
-            deserializedSchedule.reactionCount, originalSchedule.reactionCount);
+          deserializedSchedule.reactionCount,
+          originalSchedule.reactionCount,
+        );
         expect(
-            deserializedSchedule.commentCount, originalSchedule.commentCount);
+          deserializedSchedule.commentCount,
+          originalSchedule.commentCount,
+        );
       });
 
       test('複雑なスケジュールデータもシリアライゼーションできる', () {
@@ -279,8 +289,10 @@ void main() {
 
         // Assert
         expect(updatedSchedule.title, newTitle);
-        expect(updatedSchedule.description,
-            originalSchedule.description); // 他は変更されない
+        expect(
+          updatedSchedule.description,
+          originalSchedule.description,
+        ); // 他は変更されない
         expect(updatedSchedule.id, originalSchedule.id);
         expect(updatedSchedule.ownerId, originalSchedule.ownerId);
       });
@@ -362,8 +374,9 @@ void main() {
         // Assert
         expect(schedule.startDateTime, startTime);
         expect(schedule.endDateTime, endTime);
-        final duration =
-            schedule.endDateTime.difference(schedule.startDateTime);
+        final duration = schedule.endDateTime.difference(
+          schedule.startDateTime,
+        );
         expect(duration.inMinutes, 1);
       });
 
@@ -381,8 +394,9 @@ void main() {
         // Assert
         expect(schedule.startDateTime, startTime);
         expect(schedule.endDateTime, endTime);
-        final duration =
-            schedule.endDateTime.difference(schedule.startDateTime);
+        final duration = schedule.endDateTime.difference(
+          schedule.startDateTime,
+        );
         expect(duration.inDays, 7);
       });
 

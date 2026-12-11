@@ -2,8 +2,11 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:lakiite/domain/entity/schedule_reaction.dart';
 import 'package:lakiite/domain/entity/schedule_comment.dart';
 import 'package:lakiite/domain/interfaces/i_schedule_interaction_repository.dart';
+
 import '../utils/logger.dart';
+
 import 'package:firebase_auth/firebase_auth.dart';
+
 import 'encryption/schedule_encryption_service.dart';
 
 /// スケジュールの相互作用（リアクション・コメント）に関するデータアクセスを管理
@@ -18,9 +21,9 @@ class ScheduleInteractionRepository implements IScheduleInteractionRepository {
   ScheduleInteractionRepository({
     FirebaseFirestore? firestore,
     ScheduleEncryptionService? encryptionService,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _encryptionService = encryptionService ??
-            ScheduleEncryptionService(firestore: firestore);
+  }) : _firestore = firestore ?? FirebaseFirestore.instance,
+       _encryptionService =
+           encryptionService ?? ScheduleEncryptionService(firestore: firestore);
 
   /// Firestoreのインスタンス
   final FirebaseFirestore _firestore;
@@ -44,7 +47,8 @@ class ScheduleInteractionRepository implements IScheduleInteractionRepository {
         AppLogger.debug('Reaction Data from Firestore: $data');
         final Object? typeValue = data['type'];
         AppLogger.debug(
-            'Reaction type from Firestore: $typeValue (${typeValue.runtimeType})');
+          'Reaction type from Firestore: $typeValue (${typeValue.runtimeType})',
+        );
         final reaction = ScheduleReaction.fromJson(data);
         AppLogger.debug('Converted Reaction: $reaction');
         return reaction;
@@ -68,7 +72,8 @@ class ScheduleInteractionRepository implements IScheduleInteractionRepository {
     ReactionType type,
   ) async {
     AppLogger.debug(
-        'addReaction: Adding reaction for schedule: $scheduleId, user: $userId, type: $type');
+      'addReaction: Adding reaction for schedule: $scheduleId, user: $userId, type: $type',
+    );
     final reactionDoc = _firestore
         .collection('schedules')
         .doc(scheduleId)
@@ -91,11 +96,13 @@ class ScheduleInteractionRepository implements IScheduleInteractionRepository {
 
     await reactionDoc.set(reactionData);
     AppLogger.debug(
-        'addReaction: Successfully added reaction with createdAt: $now');
+      'addReaction: Successfully added reaction with createdAt: $now',
+    );
 
     // カウンターはCloud Functionsで自動的に更新される
     AppLogger.debug(
-        'Reaction added - counter will be updated by Cloud Functions');
+      'Reaction added - counter will be updated by Cloud Functions',
+    );
 
     return userId;
   }
@@ -106,7 +113,8 @@ class ScheduleInteractionRepository implements IScheduleInteractionRepository {
   @override
   Future<void> removeReaction(String scheduleId, String userId) async {
     AppLogger.debug(
-        'Removing reaction - scheduleId: $scheduleId, userId: $userId');
+      'Removing reaction - scheduleId: $scheduleId, userId: $userId',
+    );
     await _firestore
         .collection('schedules')
         .doc(scheduleId)
@@ -117,7 +125,8 @@ class ScheduleInteractionRepository implements IScheduleInteractionRepository {
 
     // カウンターはCloud Functionsで自動的に更新される
     AppLogger.debug(
-        'Reaction removed - counter will be updated by Cloud Functions');
+      'Reaction removed - counter will be updated by Cloud Functions',
+    );
   }
 
   /// 指定された[scheduleId]のリアクションをリアルタイムで監視
@@ -127,7 +136,8 @@ class ScheduleInteractionRepository implements IScheduleInteractionRepository {
   @override
   Stream<List<ScheduleReaction>> watchReactions(String scheduleId) {
     AppLogger.debug(
-        'watchReactions: Starting to watch reactions for schedule: $scheduleId');
+      'watchReactions: Starting to watch reactions for schedule: $scheduleId',
+    );
 
     // スナップショットごとの変更をカウントするカウンター
     int snapshotCounter = 0;
@@ -139,61 +149,68 @@ class ScheduleInteractionRepository implements IScheduleInteractionRepository {
         .orderBy('createdAt', descending: true)
         .snapshots()
         .map((snapshot) {
-      snapshotCounter++;
-      AppLogger.debug(
-          'watchReactions: Snapshot #$snapshotCounter received with ${snapshot.docs.length} documents');
-      AppLogger.debug(
-          'watchReactions: Document changes: ${snapshot.docChanges.length}');
-
-      // 変更の詳細をログ出力
-      for (final change in snapshot.docChanges) {
-        final changeType = change.type.toString();
-        final docId = change.doc.id;
-        final docData = change.doc.data();
-        AppLogger.debug('Document change - type: $changeType, doc ID: $docId');
-        AppLogger.debug('Document data: $docData');
-      }
-
-      final reactions = snapshot.docs.map((doc) {
-        try {
-          final originalData = doc.data();
-          AppLogger.debug('Original Firestore data: $originalData');
-
-          final data = {...originalData, 'id': doc.id};
-          AppLogger.debug('Reaction Data with ID added: $data');
-
-          // 型情報を詳細に確認
-          final Object? typeValue = data['type'];
-          final typeType = typeValue.runtimeType;
+          snapshotCounter++;
           AppLogger.debug(
-              'Reaction type value: "$typeValue" (type: $typeType)');
-
-          // createdAtの情報確認
-          final Object? createdAtValue = data['createdAt'];
-          final createdAtType = createdAtValue.runtimeType;
-          AppLogger.debug('createdAt value type: $createdAtType');
-
-          final reaction = ScheduleReaction.fromJson(data);
+            'watchReactions: Snapshot #$snapshotCounter received with ${snapshot.docs.length} documents',
+          );
           AppLogger.debug(
-              'Successfully converted to ScheduleReaction: $reaction');
-          return reaction;
-        } catch (e, stackTrace) {
-          AppLogger.error('Error converting reaction: $e');
-          AppLogger.error('Stack trace: $stackTrace');
-          rethrow;
-        }
-      }).toList();
+            'watchReactions: Document changes: ${snapshot.docChanges.length}',
+          );
 
-      AppLogger.debug(
-          'watchReactions: Converted ${reactions.length} reactions');
+          // 変更の詳細をログ出力
+          for (final change in snapshot.docChanges) {
+            final changeType = change.type.toString();
+            final docId = change.doc.id;
+            final docData = change.doc.data();
+            AppLogger.debug(
+              'Document change - type: $changeType, doc ID: $docId',
+            );
+            AppLogger.debug('Document data: $docData');
+          }
 
-      // 結果確認
-      if (reactions.isNotEmpty) {
-        AppLogger.debug('First reaction in list: ${reactions.first}');
-      }
+          final reactions = snapshot.docs.map((doc) {
+            try {
+              final originalData = doc.data();
+              AppLogger.debug('Original Firestore data: $originalData');
 
-      return reactions;
-    });
+              final data = {...originalData, 'id': doc.id};
+              AppLogger.debug('Reaction Data with ID added: $data');
+
+              // 型情報を詳細に確認
+              final Object? typeValue = data['type'];
+              final typeType = typeValue.runtimeType;
+              AppLogger.debug(
+                'Reaction type value: "$typeValue" (type: $typeType)',
+              );
+
+              // createdAtの情報確認
+              final Object? createdAtValue = data['createdAt'];
+              final createdAtType = createdAtValue.runtimeType;
+              AppLogger.debug('createdAt value type: $createdAtType');
+
+              final reaction = ScheduleReaction.fromJson(data);
+              AppLogger.debug(
+                'Successfully converted to ScheduleReaction: $reaction',
+              );
+              return reaction;
+            } catch (e, stackTrace) {
+              AppLogger.error('Error converting reaction: $e');
+              AppLogger.error('Stack trace: $stackTrace');
+              rethrow;
+            }
+          }).toList();
+
+          AppLogger.debug(
+            'watchReactions: Converted ${reactions.length} reactions',
+          );
+
+          // 結果確認
+          if (reactions.isNotEmpty) {
+            AppLogger.debug('First reaction in list: ${reactions.first}');
+          }
+
+          return reactions;
+        });
   }
 
   /// 指定された[scheduleId]に関連する全コメントを取得
@@ -212,13 +229,15 @@ class ScheduleInteractionRepository implements IScheduleInteractionRepository {
 
     AppLogger.debug('スケジュールID: $scheduleId, 取得コメント数: ${snapshot.docs.length}');
 
-    return Future.wait(snapshot.docs.map(
-      (doc) => _commentFromDoc(
-        scheduleDoc: scheduleDoc,
-        currentUserId: currentUserId,
-        doc: doc,
+    return Future.wait(
+      snapshot.docs.map(
+        (doc) => _commentFromDoc(
+          scheduleDoc: scheduleDoc,
+          currentUserId: currentUserId,
+          doc: doc,
+        ),
       ),
-    ));
+    );
   }
 
   /// 指定された[scheduleId]のスケジュールに新しいコメントを追加
@@ -233,19 +252,20 @@ class ScheduleInteractionRepository implements IScheduleInteractionRepository {
   ) async {
     try {
       AppLogger.debug(
-          'Adding comment - scheduleId: $scheduleId, userId: $userId');
+        'Adding comment - scheduleId: $scheduleId, userId: $userId',
+      );
       final userDoc = await _firestore.collection('users').doc(userId).get();
       final userData = userDoc.data();
       AppLogger.debug('User data fetched: $userData');
 
       final now = Timestamp.now();
       final scheduleDoc = await _scheduleDoc(scheduleId).get();
-      final contentData =
-          await _encryptionService.toEncryptedCommentContentData(
-        scheduleDoc: scheduleDoc,
-        currentUserId: userId,
-        content: content,
-      );
+      final contentData = await _encryptionService
+          .toEncryptedCommentContentData(
+            scheduleDoc: scheduleDoc,
+            currentUserId: userId,
+            content: content,
+          );
       final commentData = {
         'userId': userId,
         ...contentData,
@@ -283,7 +303,8 @@ class ScheduleInteractionRepository implements IScheduleInteractionRepository {
   @override
   Future<void> deleteComment(String scheduleId, String commentId) async {
     AppLogger.debug(
-        'Deleting comment - scheduleId: $scheduleId, commentId: $commentId');
+      'Deleting comment - scheduleId: $scheduleId, commentId: $commentId',
+    );
     await _firestore
         .collection('schedules')
         .doc(scheduleId)
@@ -294,7 +315,8 @@ class ScheduleInteractionRepository implements IScheduleInteractionRepository {
 
     // カウンターはCloud Functionsで自動的に更新される
     AppLogger.debug(
-        'Comment removed - counter will be updated by Cloud Functions');
+      'Comment removed - counter will be updated by Cloud Functions',
+    );
   }
 
   /// 指定された[scheduleId]と[commentId]に対応するコメントを更新
@@ -335,11 +357,14 @@ class ScheduleInteractionRepository implements IScheduleInteractionRepository {
       final Object? isEditedValue = existingData?['isEdited'];
 
       AppLogger.debug(
-          '既存コメントのcreatedAt: $createdAtValue (${createdAtValue?.runtimeType})');
+        '既存コメントのcreatedAt: $createdAtValue (${createdAtValue?.runtimeType})',
+      );
       AppLogger.debug(
-          '既存コメントのupdatedAt: $updatedAtValue (${updatedAtValue?.runtimeType})');
+        '既存コメントのupdatedAt: $updatedAtValue (${updatedAtValue?.runtimeType})',
+      );
       AppLogger.debug(
-          '既存コメントのisEdited: $isEditedValue (${isEditedValue?.runtimeType})');
+        '既存コメントのisEdited: $isEditedValue (${isEditedValue?.runtimeType})',
+      );
 
       // 現在のユーザーIDを取得して権限チェック
       final currentUserId = await _getCurrentUserId();
@@ -359,23 +384,20 @@ class ScheduleInteractionRepository implements IScheduleInteractionRepository {
 
       final scheduleDoc = await _scheduleDoc(scheduleId).get();
       final now = Timestamp.now();
-      final contentData =
-          await _encryptionService.toEncryptedCommentContentData(
-        scheduleDoc: scheduleDoc,
-        currentUserId: currentUserId,
-        content: content,
-      );
-      final updateData = {
-        ...contentData,
-        'isEdited': true,
-        'updatedAt': now,
-      };
+      final contentData = await _encryptionService
+          .toEncryptedCommentContentData(
+            scheduleDoc: scheduleDoc,
+            currentUserId: currentUserId,
+            content: content,
+          );
+      final updateData = {...contentData, 'isEdited': true, 'updatedAt': now};
       if (contentData['encrypted'] == true) {
         updateData['content'] = FieldValue.delete();
       }
 
       AppLogger.debug(
-          '更新データの型: updatedAt=${updateData['updatedAt']?.runtimeType}, isEdited=${updateData['isEdited']?.runtimeType}');
+        '更新データの型: updatedAt=${updateData['updatedAt']?.runtimeType}, isEdited=${updateData['isEdited']?.runtimeType}',
+      );
 
       try {
         await _firestore
@@ -410,13 +432,16 @@ class ScheduleInteractionRepository implements IScheduleInteractionRepository {
               final currentData = refetchDoc.data();
               AppLogger.error('現在のドキュメントデータ: $currentData');
               AppLogger.error(
-                  '現在のドキュメントフィールド: ${currentData?.keys.join(", ")}');
+                '現在のドキュメントフィールド: ${currentData?.keys.join(", ")}',
+              );
 
               // content/text フィールドの確認
               AppLogger.error(
-                  'contentフィールドの有無: ${currentData?.containsKey("content")}');
+                'contentフィールドの有無: ${currentData?.containsKey("content")}',
+              );
               AppLogger.error(
-                  'textフィールドの有無: ${currentData?.containsKey("text")}');
+                'textフィールドの有無: ${currentData?.containsKey("text")}',
+              );
             }
           } catch (e) {
             AppLogger.error('ドキュメント再取得エラー: $e');
@@ -448,20 +473,23 @@ class ScheduleInteractionRepository implements IScheduleInteractionRepository {
         .orderBy('createdAt', descending: true)
         .snapshots()
         .asyncMap((snapshot) async {
-      final scheduleDoc = await _scheduleDoc(scheduleId).get();
-      final currentUserId = await _getCurrentUserId();
-      AppLogger.debug(
-          'Received comment snapshot with ${snapshot.docs.length} documents');
-      final comments = await Future.wait(snapshot.docs.map(
-        (doc) => _commentFromDoc(
-          scheduleDoc: scheduleDoc,
-          currentUserId: currentUserId,
-          doc: doc,
-        ),
-      ));
-      AppLogger.debug('Converted ${comments.length} comments');
-      return comments;
-    });
+          final scheduleDoc = await _scheduleDoc(scheduleId).get();
+          final currentUserId = await _getCurrentUserId();
+          AppLogger.debug(
+            'Received comment snapshot with ${snapshot.docs.length} documents',
+          );
+          final comments = await Future.wait(
+            snapshot.docs.map(
+              (doc) => _commentFromDoc(
+                scheduleDoc: scheduleDoc,
+                currentUserId: currentUserId,
+                doc: doc,
+              ),
+            ),
+          );
+          AppLogger.debug('Converted ${comments.length} comments');
+          return comments;
+        });
   }
 
   @override
@@ -520,12 +548,12 @@ class ScheduleInteractionRepository implements IScheduleInteractionRepository {
     try {
       final data = {...doc.data(), 'id': doc.id};
       if (data['encrypted'] == true && currentUserId != null) {
-        data['content'] =
-            await _encryptionService.decryptCommentContentForCurrentUser(
-          scheduleDoc: scheduleDoc,
-          currentUserId: currentUserId,
-          commentData: data,
-        );
+        data['content'] = await _encryptionService
+            .decryptCommentContentForCurrentUser(
+              scheduleDoc: scheduleDoc,
+              currentUserId: currentUserId,
+              commentData: data,
+            );
       } else if (data['encrypted'] == true) {
         data['content'] = 'コメントを復号できません';
       }

@@ -1,13 +1,13 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+
 import '../../utils/logger.dart';
 
 part 'schedule_comment.freezed.dart';
 part 'schedule_comment.g.dart';
 
-@freezed
-@JsonSerializable()
-class ScheduleComment with _$ScheduleComment {
+@Freezed(fromJson: true, toJson: true)
+abstract class ScheduleComment with _$ScheduleComment {
   const factory ScheduleComment({
     required String id,
     required String userId,
@@ -26,7 +26,8 @@ class ScheduleComment with _$ScheduleComment {
 
     // デバッグログを追加
     AppLogger.debug(
-        'ScheduleComment.fromJson: createdAt=$createdAt, updatedAt=$updatedAt, isEdited=$isEdited, json=$json');
+      'ScheduleComment.fromJson: createdAt=$createdAt, updatedAt=$updatedAt, isEdited=$isEdited, json=$json',
+    );
 
     try {
       final processedJson = {
@@ -37,8 +38,8 @@ class ScheduleComment with _$ScheduleComment {
         'updatedAt': updatedAt == null
             ? null
             : updatedAt is DateTime
-                ? updatedAt.toIso8601String()
-                : (updatedAt as Timestamp).toDate().toIso8601String(),
+            ? updatedAt.toIso8601String()
+            : (updatedAt as Timestamp).toDate().toIso8601String(),
         'isEdited': isEdited,
       };
 
@@ -59,8 +60,8 @@ class ScheduleComment with _$ScheduleComment {
         updatedAt: updatedAt == null
             ? null
             : updatedAt is DateTime
-                ? updatedAt
-                : (updatedAt as Timestamp).toDate(),
+            ? updatedAt
+            : (updatedAt as Timestamp).toDate(),
         isEdited: isEdited,
         userDisplayName: json['userDisplayName'] as String?,
         userPhotoUrl: json['userPhotoUrl'] as String?,

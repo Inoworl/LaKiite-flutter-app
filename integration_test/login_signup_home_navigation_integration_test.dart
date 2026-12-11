@@ -20,24 +20,14 @@ void main() {
     });
 
     testWidgets('ログイン成功後にカレンダー初期画面へ遷移する', (tester) async {
-      await startApp(
-        Environment.development,
-        TestProviders.forLoginForm,
-        true,
-      );
+      await startApp(Environment.development, TestProviders.forLoginForm, true);
       await _pumpUntilFound(
         tester,
-        find.descendant(
-          of: find.byType(AppBar),
-          matching: find.text('ログイン'),
-        ),
+        find.descendant(of: find.byType(AppBar), matching: find.text('ログイン')),
       );
 
       expect(
-        find.descendant(
-          of: find.byType(AppBar),
-          matching: find.text('ログイン'),
-        ),
+        find.descendant(of: find.byType(AppBar), matching: find.text('ログイン')),
         findsOneWidget,
       );
 
@@ -54,10 +44,7 @@ void main() {
         TestProviders.forSignupForm,
         true,
       );
-      await _pumpUntilFound(
-        tester,
-        find.text('アカウントをお持ちでない方は新規登録'),
-      );
+      await _pumpUntilFound(tester, find.text('アカウントをお持ちでない方は新規登録'));
 
       final signupLink = find.text('アカウントをお持ちでない方は新規登録');
       expect(signupLink, findsOneWidget);
@@ -65,17 +52,11 @@ void main() {
       await tester.tap(signupLink);
       await _pumpUntilFound(
         tester,
-        find.descendant(
-          of: find.byType(AppBar),
-          matching: find.text('新規登録'),
-        ),
+        find.descendant(of: find.byType(AppBar), matching: find.text('新規登録')),
       );
 
       expect(
-        find.descendant(
-          of: find.byType(AppBar),
-          matching: find.text('新規登録'),
-        ),
+        find.descendant(of: find.byType(AppBar), matching: find.text('新規登録')),
         findsOneWidget,
       );
 
@@ -101,10 +82,7 @@ Future<void> _pumpUntilCalendarInitialScreen(WidgetTester tester) async {
         find.text('カレンダー').evaluate().isNotEmpty &&
         find.text('タイムライン').evaluate().isNotEmpty &&
         find
-            .descendant(
-              of: find.byType(AppBar),
-              matching: find.text('ホーム'),
-            )
+            .descendant(of: find.byType(AppBar), matching: find.text('ホーム'))
             .evaluate()
             .isNotEmpty,
   );
@@ -144,10 +122,7 @@ void _expectCalendarInitialScreen() {
   expect(find.text('カレンダー'), findsOneWidget);
   expect(find.text('タイムライン'), findsOneWidget);
   expect(
-    find.descendant(
-      of: find.byType(AppBar),
-      matching: find.text('ホーム'),
-    ),
+    find.descendant(of: find.byType(AppBar), matching: find.text('ホーム')),
     findsOneWidget,
   );
 }

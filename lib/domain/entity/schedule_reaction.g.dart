@@ -6,8 +6,8 @@ part of 'schedule_reaction.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-ScheduleReaction _$ScheduleReactionFromJson(Map<String, dynamic> json) =>
-    ScheduleReaction(
+_ScheduleReaction _$ScheduleReactionFromJson(Map<String, dynamic> json) =>
+    _ScheduleReaction(
       id: json['id'] as String,
       userId: json['userId'] as String,
       type: $enumDecode(_$ReactionTypeEnumMap, json['type']),
@@ -16,7 +16,7 @@ ScheduleReaction _$ScheduleReactionFromJson(Map<String, dynamic> json) =>
       userPhotoUrl: json['userPhotoUrl'] as String?,
     );
 
-Map<String, dynamic> _$ScheduleReactionToJson(ScheduleReaction instance) =>
+Map<String, dynamic> _$ScheduleReactionToJson(_ScheduleReaction instance) =>
     <String, dynamic>{
       'id': instance.id,
       'userId': instance.userId,

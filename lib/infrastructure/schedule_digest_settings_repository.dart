@@ -9,8 +9,8 @@ class ScheduleDigestSettingsRepository
   ScheduleDigestSettingsRepository({
     FirebaseFirestore? firestore,
     FirebaseAuth? auth,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _auth = auth ?? FirebaseAuth.instance;
+  }) : _firestore = firestore ?? FirebaseFirestore.instance,
+       _auth = auth ?? FirebaseAuth.instance;
 
   final FirebaseFirestore _firestore;
   final FirebaseAuth _auth;
@@ -20,11 +20,9 @@ class ScheduleDigestSettingsRepository
   @override
   Stream<ScheduleDigestSettings> watchCurrentUserSettings() {
     final userId = _currentUserId();
-    return _firestore
-        .collection(collectionPath)
-        .doc(userId)
-        .snapshots()
-        .map((snapshot) {
+    return _firestore.collection(collectionPath).doc(userId).snapshots().map((
+      snapshot,
+    ) {
       if (!snapshot.exists) {
         return ScheduleDigestSettings.missingDocumentFallback(userId);
       }
@@ -37,14 +35,12 @@ class ScheduleDigestSettingsRepository
   }
 
   @override
-  Future<void> saveCurrentUserSettings(
-    ScheduleDigestSettings settings,
-  ) async {
+  Future<void> saveCurrentUserSettings(ScheduleDigestSettings settings) async {
     final userId = _currentUserId();
-    await _firestore.collection(collectionPath).doc(userId).set(
-          settings.toFirestore(),
-          SetOptions(merge: true),
-        );
+    await _firestore
+        .collection(collectionPath)
+        .doc(userId)
+        .set(settings.toFirestore(), SetOptions(merge: true));
   }
 
   String _currentUserId() {

@@ -1,4 +1,5 @@
 import 'dart:developer' as developer;
+
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -121,12 +122,14 @@ class ScheduleDetailPage extends HookConsumerWidget {
               targetKey = reactionSectionKey;
               break;
             case domain.NotificationType.comment:
-              final hasTargetComment = interactionId != null &&
+              final hasTargetComment =
+                  interactionId != null &&
                   interactions.comments.any(
                     (comment) => comment.id == interactionId,
                   );
-              targetKey =
-                  hasTargetComment ? targetCommentKey : commentSectionKey;
+              targetKey = hasTargetComment
+                  ? targetCommentKey
+                  : commentSectionKey;
               break;
             case domain.NotificationType.friend:
             case domain.NotificationType.groupInvitation:
@@ -302,8 +305,8 @@ class ScheduleDetailPage extends HookConsumerWidget {
                                   MaterialPageRoute(
                                     builder: (context) =>
                                         ScheduleSharedListsPage(
-                                      schedule: currentSchedule,
-                                    ),
+                                          schedule: currentSchedule,
+                                        ),
                                   ),
                                 );
                               },
@@ -320,14 +323,15 @@ class ScheduleDetailPage extends HookConsumerWidget {
                               vertical: 4,
                             ),
                             decoration: BoxDecoration(
-                              color: notificationType ==
+                              color:
+                                  notificationType ==
                                       domain.NotificationType.reaction
-                                  ? Theme.of(
-                                      context,
-                                    ).primaryColor.withValues(alpha: 0.08)
+                                  ? Theme.of(context).primaryColor
+                                        .withValues(alpha: 0.08)
                                   : Colors.grey[200],
                               borderRadius: BorderRadius.circular(8),
-                              border: notificationType ==
+                              border:
+                                  notificationType ==
                                       domain.NotificationType.reaction
                                   ? Border.all(
                                       color: Theme.of(context).primaryColor,
@@ -347,17 +351,18 @@ class ScheduleDetailPage extends HookConsumerWidget {
                                           width: 30,
                                           height: 30,
                                           child: ReactionIconWidget(
-                                            hasGoing:
-                                                interactions.reactions.any(
-                                              (r) =>
-                                                  r.type == ReactionType.going,
-                                            ),
-                                            hasThinking:
-                                                interactions.reactions.any(
-                                              (r) =>
-                                                  r.type ==
-                                                  ReactionType.thinking,
-                                            ),
+                                            hasGoing: interactions.reactions
+                                                .any(
+                                                  (r) =>
+                                                      r.type ==
+                                                      ReactionType.going,
+                                                ),
+                                            hasThinking: interactions.reactions
+                                                .any(
+                                                  (r) =>
+                                                      r.type ==
+                                                      ReactionType.thinking,
+                                                ),
                                           ),
                                         )
                                       else
@@ -372,10 +377,8 @@ class ScheduleDetailPage extends HookConsumerWidget {
                                         style: TextStyle(
                                           color:
                                               interactions.reactions.isNotEmpty
-                                                  ? Colors.grey
-                                                  : Theme.of(
-                                                      context,
-                                                    ).primaryColor,
+                                              ? Colors.grey
+                                              : Theme.of(context).primaryColor,
                                           fontWeight: FontWeight.bold,
                                           decoration: TextDecoration.underline,
                                         ),
@@ -408,7 +411,9 @@ class ScheduleDetailPage extends HookConsumerWidget {
                           ),
                           const SizedBox(height: 16),
                           // リアクションボタン
-                          ref.watch(authNotifierProvider).when(
+                          ref
+                              .watch(authNotifierProvider)
+                              .when(
                                 data: (authState) {
                                   if (authState.user == null) {
                                     return Container(); // 未ログイン時は表示しない
@@ -453,9 +458,8 @@ class ScheduleDetailPage extends HookConsumerWidget {
                                                 Icons.add_reaction,
                                                 size: 20,
                                                 color: userReaction != null
-                                                    ? Theme.of(
-                                                        context,
-                                                      ).primaryColor
+                                                    ? Theme.of(context)
+                                                          .primaryColor
                                                     : Colors.grey,
                                               ),
                                               const SizedBox(width: 4),
@@ -465,9 +469,8 @@ class ScheduleDetailPage extends HookConsumerWidget {
                                                     : 'リアクション',
                                                 style: TextStyle(
                                                   color: userReaction != null
-                                                      ? Theme.of(
-                                                          context,
-                                                        ).primaryColor
+                                                      ? Theme.of(context)
+                                                            .primaryColor
                                                       : Colors.grey,
                                                 ),
                                               ),
@@ -492,9 +495,7 @@ class ScheduleDetailPage extends HookConsumerWidget {
                                             child: Row(
                                               children: [
                                                 const Text('🙋 '),
-                                                Text(
-                                                  ReactionType.going.label,
-                                                ),
+                                                Text(ReactionType.going.label),
                                                 const Spacer(),
                                                 if (userReaction?.type ==
                                                     ReactionType.going)
@@ -660,22 +661,21 @@ class ScheduleDetailPage extends HookConsumerWidget {
 
     // リアクションが存在しない場合は通知を表示
     if (reactions.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('リアクションがありません')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('リアクションがありません')));
       return;
     }
 
-    final usersFuture = ref.read(userRepositoryProvider).getPublicProfiles(
+    final usersFuture = ref
+        .read(userRepositoryProvider)
+        .getPublicProfiles(
           reactions.map((reaction) => reaction.userId).toSet().toList(),
         );
 
     showModalBottomSheet(
       context: context,
-      builder: (context) => ReactionUsersSheet(
-        reactions: reactions,
-        usersFuture: usersFuture,
-      ),
+      builder: (context) =>
+          ReactionUsersSheet(reactions: reactions, usersFuture: usersFuture),
     );
   }
 
@@ -744,9 +744,9 @@ class ScheduleDetailPage extends HookConsumerWidget {
       // このスケジュールに関連する未読のリアクション・コメント通知をフィルタリング
       final unreadRelatedNotifications =
           ScheduleDetailLogic.unreadRelatedNotifications(
-        notifications: notifications,
-        scheduleId: schedule.id,
-      );
+            notifications: notifications,
+            scheduleId: schedule.id,
+          );
 
       developer.log('未読の関連通知数: ${unreadRelatedNotifications.length}件');
       developer.log('現在のスケジュールID: ${schedule.id}');
@@ -873,13 +873,12 @@ class ScheduleDetailPage extends HookConsumerWidget {
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
                             color: isTargetComment
-                                ? Theme.of(
-                                    context,
-                                  ).primaryColor.withValues(alpha: 0.08)
+                                ? Theme.of(context).primaryColor
+                                      .withValues(alpha: 0.08)
                                 : Theme.of(context)
-                                    .colorScheme
-                                    .surfaceContainerHighest
-                                    .withValues(alpha: 0.5),
+                                      .colorScheme
+                                      .surfaceContainerHighest
+                                      .withValues(alpha: 0.5),
                             borderRadius: BorderRadius.circular(12),
                             border: isTargetComment
                                 ? Border.all(
@@ -896,8 +895,7 @@ class ScheduleDetailPage extends HookConsumerWidget {
                                     MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    ScheduleDetailLogic
-                                        .commentAuthorDisplayName(
+                                    ScheduleDetailLogic.commentAuthorDisplayName(
                                       comment,
                                     ),
                                     style: const TextStyle(
@@ -978,14 +976,13 @@ class ScheduleDetailPage extends HookConsumerWidget {
                           child: Text(
                             comment.isEdited
                                 ? '${DateFormat('M月d日 HH:mm').format(comment.createdAt)} (編集済み)'
-                                : DateFormat(
-                                    'M月d日 HH:mm',
-                                  ).format(comment.createdAt),
+                                : DateFormat('M月d日 HH:mm')
+                                      .format(comment.createdAt),
                             style: TextStyle(
                               fontSize: 12,
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.onSurfaceVariant,
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurfaceVariant,
                             ),
                           ),
                         ),
@@ -1014,14 +1011,11 @@ class ScheduleDetailPage extends HookConsumerWidget {
         content: 'このコメントを削除してもよろしいですか？',
         onDelete: () {
           ref
-              .read(
-                scheduleInteractionNotifierProvider(schedule.id).notifier,
-              )
+              .read(scheduleInteractionNotifierProvider(schedule.id).notifier)
               .deleteComment(comment.id);
 
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(const SnackBar(content: Text('コメントを削除しました')));
+          ScaffoldMessenger.of(context)
+              .showSnackBar(const SnackBar(content: Text('コメントを削除しました')));
         },
       ),
     );
@@ -1042,9 +1036,7 @@ class ScheduleDetailPage extends HookConsumerWidget {
       builder: (dialogContext) => CommentEditDialog(
         initialContent: comment.content,
         onSave: (content) {
-          developer.log(
-            'コメント編集を実行: commentId=${comment.id}, content=$content',
-          );
+          developer.log('コメント編集を実行: commentId=${comment.id}, content=$content');
           final scaffoldMessenger = ScaffoldMessenger.of(context);
           scaffoldMessenger.showSnackBar(
             const SnackBar(
@@ -1067,37 +1059,33 @@ class ScheduleDetailPage extends HookConsumerWidget {
             }
 
             ref
-                .read(
-                  scheduleInteractionNotifierProvider(schedule.id).notifier,
-                )
+                .read(scheduleInteractionNotifierProvider(schedule.id).notifier)
                 .updateComment(comment.id, content)
                 .then((_) {
-              developer.log('コメント更新成功: ${comment.id}');
-              scaffoldMessenger.showSnackBar(
-                const SnackBar(content: Text('コメントを編集しました')),
-              );
-            }).catchError((error) {
-              developer.log('コメント更新エラー詳細: $error', error: error);
-              developer.log('スタックトレース: ${StackTrace.current}');
-              final errorMsg =
-                  ScheduleDetailLogic.commentUpdateErrorMessage(error);
+                  developer.log('コメント更新成功: ${comment.id}');
+                  scaffoldMessenger.showSnackBar(
+                    const SnackBar(content: Text('コメントを編集しました')),
+                  );
+                })
+                .catchError((error) {
+                  developer.log('コメント更新エラー詳細: $error', error: error);
+                  developer.log('スタックトレース: ${StackTrace.current}');
+                  final errorMsg =
+                      ScheduleDetailLogic.commentUpdateErrorMessage(error);
 
-              scaffoldMessenger.showSnackBar(
-                SnackBar(
-                  content: Text('エラー: $errorMsg'),
-                  backgroundColor: Colors.red,
-                  duration: const Duration(seconds: 4),
-                ),
-              );
-            });
+                  scaffoldMessenger.showSnackBar(
+                    SnackBar(
+                      content: Text('エラー: $errorMsg'),
+                      backgroundColor: Colors.red,
+                      duration: const Duration(seconds: 4),
+                    ),
+                  );
+                });
           } catch (e) {
             developer.log('コメント更新中に例外が発生: $e', error: e);
             developer.log('スタックトレース: ${StackTrace.current}');
             scaffoldMessenger.showSnackBar(
-              SnackBar(
-                content: Text('エラー: $e'),
-                backgroundColor: Colors.red,
-              ),
+              SnackBar(content: Text('エラー: $e'), backgroundColor: Colors.red),
             );
           }
         },
@@ -1120,9 +1108,8 @@ class ScheduleDetailPage extends HookConsumerWidget {
               .read(scheduleNotifierProvider.notifier)
               .deleteSchedule(schedule.id);
 
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(const SnackBar(content: Text('予定を削除しました')));
+          ScaffoldMessenger.of(context)
+              .showSnackBar(const SnackBar(content: Text('予定を削除しました')));
 
           Navigator.of(context).pop();
         },

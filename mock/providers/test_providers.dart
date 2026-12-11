@@ -7,6 +7,7 @@ import 'package:lakiite/domain/entity/user.dart';
 import 'package:lakiite/infrastructure/encryption/schedule_encryption_service.dart';
 import 'package:lakiite/infrastructure/providers.dart';
 import 'package:lakiite/presentation/presentation_provider.dart';
+
 import '../repositories/mock_auth_repository.dart';
 import '../repositories/mock_list_repository.dart';
 import '../repositories/mock_notification_repository.dart';
@@ -67,11 +68,13 @@ class TestProviders {
       userRepositoryProvider.overrideWithValue(mockUserRepository),
       scheduleRepositoryProvider.overrideWithValue(mockScheduleRepository),
       listRepositoryProvider.overrideWithValue(mockListRepository),
-      notification.notificationRepositoryProvider
-          .overrideWithValue(mockNotificationRepository),
+      notification.notificationRepositoryProvider.overrideWithValue(
+        mockNotificationRepository,
+      ),
       storageServiceProvider.overrideWithValue(mockStorageService),
-      imageProcessorServiceProvider
-          .overrideWithValue(mockImageProcessorService),
+      imageProcessorServiceProvider.overrideWithValue(
+        mockImageProcessorService,
+      ),
       scheduleEncryptionServiceProvider.overrideWithValue(
         _ReadyScheduleEncryptionService(),
       ),

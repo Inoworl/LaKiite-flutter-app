@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
 import '../home/home_page.dart';
 import '../friend/friend_list_page.dart';
 import '../encryption/schedule_private_key_gate.dart';
@@ -12,6 +13,7 @@ import '../widgets/auth_dependent_builder.dart';
 import '../../infrastructure/how_to_use_prompt_preferences.dart';
 import '../../infrastructure/deep_link_navigation_service.dart';
 import '../../infrastructure/notification_navigation_service.dart';
+
 import 'package:lakiite/app/di/providers.dart';
 
 class BottomNavigationPage extends ConsumerStatefulWidget {
@@ -72,8 +74,8 @@ class _AuthenticatedBottomNavigationShellState
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
       NotificationNavigationService.instance.markNavigationReady();
-      final didOpenDeepLink =
-          await DeepLinkNavigationService.instance.markNavigationReady();
+      final didOpenDeepLink = await DeepLinkNavigationService.instance
+          .markNavigationReady();
       if (!mounted || didOpenDeepLink) return;
       unawaited(_showHowToUsePromptIfNeeded());
     });

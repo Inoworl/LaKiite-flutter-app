@@ -30,8 +30,10 @@ void main() {
 
       expect(result, isTrue);
       expect(postedPayloads, hasLength(2));
-      expect(postedPayloads.map((payload) => payload['token']),
-          ['android-token', 'ios-token']);
+      expect(postedPayloads.map((payload) => payload['token']), [
+        'android-token',
+        'ios-token',
+      ]);
       final firstData = postedPayloads.first['data'] as Map<String, dynamic>;
       expect(firstData['type'], 'friend_request');
     });

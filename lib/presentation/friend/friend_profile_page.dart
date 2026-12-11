@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../app/di/providers.dart';
 import '../../application/auth/auth_notifier.dart';
 import '../../domain/entity/schedule.dart';
@@ -13,10 +14,7 @@ import 'friend_providers.dart';
 import '../../utils/logger.dart';
 
 class FriendProfilePage extends ConsumerWidget {
-  const FriendProfilePage({
-    super.key,
-    required this.userId,
-  });
+  const FriendProfilePage({super.key, required this.userId});
   final String userId;
 
   @override
@@ -25,7 +23,8 @@ class FriendProfilePage extends ConsumerWidget {
     final currentUserAsync = ref.watch(authNotifierProvider);
     final currentUserId = currentUserAsync.value?.user?.id;
     final friendsAsync = ref.watch(userFriendsStreamProvider);
-    final isFriend = friendsAsync.valueOrNull?.any((friend) {
+    final isFriend =
+        friendsAsync.valueOrNull?.any((friend) {
           return friend.id == userId;
         }) ??
         false;
@@ -116,14 +115,16 @@ class FriendProfilePage extends ConsumerWidget {
                                   onTap: () async {
                                     await Clipboard.setData(
                                       ClipboardData(
-                                          text: user.searchId.toString()),
+                                        text: user.searchId.toString(),
+                                      ),
                                     );
                                     if (context.mounted) {
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(
-                                        const SnackBar(
-                                            content: Text('検索IDをコピーしました')),
-                                      );
+                                            const SnackBar(
+                                              content: Text('検索IDをコピーしました'),
+                                            ),
+                                          );
                                     }
                                   },
                                   child: Row(
@@ -132,8 +133,7 @@ class FriendProfilePage extends ConsumerWidget {
                                         '@${user.searchId}',
                                         style: TextStyle(
                                           fontSize: 16,
-                                          color: Theme.of(context)
-                                              .primaryColor
+                                          color: Theme.of(context).primaryColor
                                               .withValues(alpha: 0.8),
                                         ),
                                       ),
@@ -167,8 +167,7 @@ class FriendProfilePage extends ConsumerWidget {
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
                           border: Border.all(
-                            color: Theme.of(context)
-                                .primaryColor
+                            color: Theme.of(context).primaryColor
                                 .withValues(alpha: 0.3),
                             width: 1,
                           ),
@@ -186,33 +185,37 @@ class FriendProfilePage extends ConsumerWidget {
                     ),
                   ],
                   const SizedBox(height: 24),
-                  const _SectionHeader(
-                    icon: Icons.event,
-                    title: '予定一覧',
-                  ),
+                  const _SectionHeader(icon: Icons.event, title: '予定一覧'),
                   const SizedBox(height: 16),
                   // StreamProviderを使用した予定一覧表示
                   schedulesAsync.when(
                     data: (schedules) {
                       AppLogger.debug(
-                          'FriendProfilePage: 全スケジュール数: ${schedules.length}');
+                        'FriendProfilePage: 全スケジュール数: ${schedules.length}',
+                      );
 
                       // 本日以降のスケジュールをフィルタリング
                       final today = DateTime.now().toUtc().toLocal();
-                      final todayStart =
-                          DateTime(today.year, today.month, today.day);
+                      final todayStart = DateTime(
+                        today.year,
+                        today.month,
+                        today.day,
+                      );
 
                       // この友人が所有者となっている予定だけを表示（キーポイント）
                       final userSchedules = schedules
-                          .where((s) =>
-                              // この友人が作成した予定
-                              s.ownerId == userId &&
-                              // 現在日以降の予定
-                              s.endDateTime.isAfter(todayStart))
+                          .where(
+                            (s) =>
+                                // この友人が作成した予定
+                                s.ownerId == userId &&
+                                // 現在日以降の予定
+                                s.endDateTime.isAfter(todayStart),
+                          )
                           .toList();
 
                       AppLogger.debug(
-                          'FriendProfilePage: フィルタリング後のスケジュール数: ${userSchedules.length}');
+                        'FriendProfilePage: フィルタリング後のスケジュール数: ${userSchedules.length}',
+                      );
 
                       if (userSchedules.isEmpty) {
                         return Center(
@@ -247,9 +250,7 @@ class FriendProfilePage extends ConsumerWidget {
                       }
 
                       final sortedSchedules =
-                          ScheduleDisplayOrder.sortedTimeline(
-                        userSchedules,
-                      );
+                          ScheduleDisplayOrder.sortedTimeline(userSchedules);
 
                       return ListView.builder(
                         shrinkWrap: true,
@@ -264,17 +265,17 @@ class FriendProfilePage extends ConsumerWidget {
                             showEditButton: false,
                             isTimelineView: false,
                             margin: const EdgeInsets.symmetric(
-                                horizontal: 8, vertical: 6),
+                              horizontal: 8,
+                              vertical: 6,
+                            ),
                           );
                         },
                       );
                     },
-                    loading: () => const Center(
-                      child: CircularProgressIndicator(),
-                    ),
-                    error: (error, stack) => Center(
-                      child: Text('エラーが発生しました: $error'),
-                    ),
+                    loading: () =>
+                        const Center(child: CircularProgressIndicator()),
+                    error: (error, stack) =>
+                        Center(child: Text('エラーが発生しました: $error')),
                   ),
                 ],
               ),
@@ -319,9 +320,8 @@ class FriendProfilePage extends ConsumerWidget {
       if (!context.mounted) {
         return;
       }
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('フレンドから削除しました')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('フレンドから削除しました')));
       if (Navigator.of(context).canPop()) {
         Navigator.of(context).pop();
       }
@@ -329,19 +329,15 @@ class FriendProfilePage extends ConsumerWidget {
       if (!context.mounted) {
         return;
       }
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('フレンドの削除に失敗しました: $e')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('フレンドの削除に失敗しました: $e')));
     }
   }
 }
 
 /// セクションヘッダーウィジェット
 class _SectionHeader extends StatelessWidget {
-  const _SectionHeader({
-    required this.icon,
-    required this.title,
-  });
+  const _SectionHeader({required this.icon, required this.title});
   final IconData icon;
   final String title;
 
@@ -349,11 +345,7 @@ class _SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(
-          icon,
-          size: 20,
-          color: Theme.of(context).primaryColor,
-        ),
+        Icon(icon, size: 20, color: Theme.of(context).primaryColor),
         const SizedBox(width: 8),
         Text(
           title,

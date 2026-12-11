@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lakiite/presentation/widgets/schedule_tile.dart';
 import 'package:lakiite/presentation/calendar/edit_schedule_page.dart';
 import 'package:lakiite/presentation/schedule/schedule_display_order.dart';
+
 import '../../calendar/schedule_providers.dart';
 
 /// ユーザーの予定一覧を表示するウィジェット
@@ -12,10 +13,7 @@ import '../../calendar/schedule_providers.dart';
 /// 予定がない場合は「予定がありません」というメッセージを表示します。
 /// 予定がある場合は、本日以降の日付でソートされたリストを表示します。
 class ScheduleList extends ConsumerWidget {
-  const ScheduleList({
-    super.key,
-    required this.userId,
-  });
+  const ScheduleList({super.key, required this.userId});
   final String userId;
 
   @override
@@ -31,7 +29,8 @@ class ScheduleList extends ConsumerWidget {
         // 自分の予定のみをフィルタリングし、さらに本日以降のものだけに絞る
         final mySchedules = schedules
             .where(
-                (s) => s.ownerId == userId && s.endDateTime.isAfter(todayStart))
+              (s) => s.ownerId == userId && s.endDateTime.isAfter(todayStart),
+            )
             .toList();
 
         if (mySchedules.isEmpty) {
@@ -39,18 +38,11 @@ class ScheduleList extends ConsumerWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(
-                  Icons.event_busy,
-                  size: 64,
-                  color: Colors.grey[400],
-                ),
+                Icon(Icons.event_busy, size: 64, color: Colors.grey[400]),
                 const SizedBox(height: 16),
                 Text(
                   '予定がありません',
-                  style: TextStyle(
-                    color: Colors.grey[600],
-                    fontSize: 16,
-                  ),
+                  style: TextStyle(color: Colors.grey[600], fontSize: 16),
                 ),
               ],
             ),
@@ -78,9 +70,7 @@ class ScheduleList extends ConsumerWidget {
               onEditPressed: () {
                 Navigator.of(context).push(
                   MaterialPageRoute(
-                    builder: (context) => EditSchedulePage(
-                      schedule: schedule,
-                    ),
+                    builder: (context) => EditSchedulePage(schedule: schedule),
                   ),
                 );
               },
@@ -88,12 +78,8 @@ class ScheduleList extends ConsumerWidget {
           },
         );
       },
-      loading: () => const Center(
-        child: CircularProgressIndicator(),
-      ),
-      error: (error, stack) => Center(
-        child: Text('エラーが発生しました: $error'),
-      ),
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (error, stack) => Center(child: Text('エラーが発生しました: $error')),
     );
   }
 }

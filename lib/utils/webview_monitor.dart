@@ -13,7 +13,8 @@ class WebViewMonitor {
   static void registerWebView(String id) {
     _activeWebViews.add(id);
     AppLogger.debug(
-        'WebView registered: $id (total: ${_activeWebViews.length})');
+      'WebView registered: $id (total: ${_activeWebViews.length})',
+    );
   }
 
   /// WebViewインスタンスを登録解除
@@ -22,7 +23,8 @@ class WebViewMonitor {
   static void unregisterWebView(String id) {
     _activeWebViews.remove(id);
     AppLogger.debug(
-        'WebView unregistered: $id (total: ${_activeWebViews.length})');
+      'WebView unregistered: $id (total: ${_activeWebViews.length})',
+    );
   }
 
   /// アクティブなWebViewの一覧を取得
@@ -35,7 +37,8 @@ class WebViewMonitor {
   /// 認証状態の変更時などに使用
   static void clearAll() {
     AppLogger.warning(
-        'Clearing all WebView instances: ${_activeWebViews.length}');
+      'Clearing all WebView instances: ${_activeWebViews.length}',
+    );
     _activeWebViews.clear();
   }
 

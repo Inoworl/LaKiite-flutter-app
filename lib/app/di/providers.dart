@@ -39,16 +39,17 @@ final growthAnalyticsProvider = Provider<IGrowthAnalytics>((ref) {
 /// Firebase認証インスタンスを提供するプロバイダー。
 final firebaseAuthProvider = Provider((ref) => FirebaseAuth.instance);
 
-final scheduleEncryptionServiceProvider =
-    Provider<ScheduleEncryptionService>((ref) {
+final scheduleEncryptionServiceProvider = Provider<ScheduleEncryptionService>((
+  ref,
+) {
   return ScheduleEncryptionService();
 });
 
-final schedulePrivateKeyBackupExistsProvider =
-    FutureProvider.autoDispose.family<bool, String>((ref, uid) {
-  final encryptionService = ref.watch(scheduleEncryptionServiceProvider);
-  return encryptionService.hasPrivateKeyBackup(uid);
-});
+final schedulePrivateKeyBackupExistsProvider = FutureProvider.autoDispose
+    .family<bool, String>((ref, uid) {
+      final encryptionService = ref.watch(scheduleEncryptionServiceProvider);
+      return encryptionService.hasPrivateKeyBackup(uid);
+    });
 
 /// Firebase 認証状態の変化を監視し、repository のセッション境界を提供する。
 final repositorySessionKeyProvider = StreamProvider.autoDispose<String?>((ref) {
@@ -62,8 +63,9 @@ final userRepositoryFactoryProvider = Provider<UserRepositoryFactory>((ref) {
 });
 
 /// スケジュールリポジトリを作成するfactory。
-final scheduleRepositoryFactoryProvider =
-    Provider<ScheduleRepositoryFactory>((ref) {
+final scheduleRepositoryFactoryProvider = Provider<ScheduleRepositoryFactory>((
+  ref,
+) {
   return () => ScheduleRepository();
 });
 
@@ -109,8 +111,8 @@ final friendListRepositoryProvider = Provider<IFriendListRepository>((ref) {
 /// スケジュールインタラクションリポジトリプロバイダー。
 final scheduleInteractionRepositoryProvider =
     Provider<IScheduleInteractionRepository>((ref) {
-  return ScheduleInteractionRepository();
-});
+      return ScheduleInteractionRepository();
+    });
 
 /// リアクションリポジトリプロバイダー。
 final reactionRepositoryProvider = Provider<ReactionRepository>((ref) {
@@ -171,9 +173,7 @@ class _LazyScheduleAccessGrantRepository
 
 /// ユーザー管理サービスのプロバイダー。
 final userManagerProvider = Provider<IUserManager>((ref) {
-  return UserManager(
-    ref.watch(userRepositoryProvider),
-  );
+  return UserManager(ref.watch(userRepositoryProvider));
 });
 
 /// スケジュール管理サービスのプロバイダー。

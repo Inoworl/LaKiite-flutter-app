@@ -47,8 +47,7 @@ class _TrackingListRepository implements IListRepository {
     required String ownerId,
     String? iconUrl,
     String? description,
-  }) =>
-      Future.error(UnimplementedError());
+  }) => Future.error(UnimplementedError());
 
   @override
   Future<void> deleteList(String listId) => Future.error(UnimplementedError());
@@ -130,8 +129,7 @@ class _TrackingScheduleAccessGrantRepository
   Stream<List<Schedule>> watchUserSchedulesForMonth(
     String userId,
     DateTime displayMonth,
-  ) =>
-      const Stream.empty();
+  ) => const Stream.empty();
 }
 
 void main() {
@@ -205,16 +203,15 @@ void main() {
           .read(listManagerProvider)
           .addMember('list-id', 'new-user-id');
 
-      expect(
-        listRepository.addedMembers,
-        [(listId: 'list-id', userId: 'new-user-id')],
-      );
+      expect(listRepository.addedMembers, [
+        (listId: 'list-id', userId: 'new-user-id'),
+      ]);
       expect(scheduleRepository.grantRequests, isEmpty);
       expect(scheduleRepository.syncRequests.single.beforeList, beforeList);
-      expect(
-        scheduleRepository.syncRequests.single.afterList.memberIds,
-        ['existing-user-id', 'new-user-id'],
-      );
+      expect(scheduleRepository.syncRequests.single.afterList.memberIds, [
+        'existing-user-id',
+        'new-user-id',
+      ]);
     });
 
     test('リスト更新後に変更前後のリストで予定公開範囲を同期する', () async {

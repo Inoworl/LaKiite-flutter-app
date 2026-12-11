@@ -62,8 +62,10 @@ void main() {
       expect(data['displayName'], 'Display Name');
       expect(data['searchId'], 'SEARCH01');
       expect(data['private'], isA<Map<String, dynamic>>());
-      expect((data['private'] as Map<String, dynamic>)['createdAt'],
-          Timestamp.fromDate(createdAt));
+      expect(
+        (data['private'] as Map<String, dynamic>)['createdAt'],
+        Timestamp.fromDate(createdAt),
+      );
       expect(data['friends'], ['friend-1']);
       expect(data['groups'], ['group-1']);
     });
