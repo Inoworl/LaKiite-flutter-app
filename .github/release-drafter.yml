@@ -3,7 +3,8 @@ tag-template: "v$RESOLVED_VERSION"
 tag-prefix: "v"
 version-template: "$MAJOR.$MINOR.$PATCH"
 commitish: "main"
-filter-by-commitish: true
+# Published app releases can target the exact main commit SHA.
+filter-by-commitish: false
 exclude-labels:
   - "skip-changelog"
   - "semver:none"

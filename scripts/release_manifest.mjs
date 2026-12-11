@@ -32,6 +32,18 @@ export function createManifest(input) {
   return { ...value, digest: digest(value) };
 }
 
+export function validateNextReleaseTag(candidate, publishedTags) {
+  requireThat(candidate.startsWith('v') && semver.test(candidate.slice(1)), 'Invalid candidate tag');
+  const next = candidate.slice(1).split('.').map(BigInt);
+  for (const tag of publishedTags) {
+    if (!tag.startsWith('v') || !semver.test(tag.slice(1))) continue;
+    const previous = tag.slice(1).split('.').map(BigInt);
+    const index = next.findIndex((value, position) => value !== previous[position]);
+    requireThat(index >= 0 && next[index] > previous[index],
+      `Candidate ${candidate} must be newer than published release ${tag}`);
+  }
+}
+
 export function shouldRestoreSnapshot(artifacts, attempt) {
   requireThat(idPattern.test(attempt) && Array.isArray(artifacts), 'Invalid snapshot lookup');
   const matches = artifacts.filter(artifact => artifact.name === 'release-manifest');
@@ -88,6 +100,8 @@ function main(command, args) {
     const sourceSha = validateSourceRun(json(args[0]), process.env.RELEASE_RUN_ID, process.env.GITHUB_REPOSITORY);
     output('sha', sourceSha);
     output('run_id', process.env.RELEASE_RUN_ID);
+  } else if (command === 'check-published') {
+    validateNextReleaseTag(args[0], readFileSync(args[1], 'utf8').split(/\r?\n/));
   } else if (command === 'create') {
     requireThat(head() === process.env.RELEASE_SHA, 'Snapshot checkout source mismatch');
     render(createManifest({ version: process.env.RELEASE_VERSION, tag: process.env.RELEASE_TAG, sourceSha: process.env.RELEASE_SHA, runId: process.env.GITHUB_RUN_ID, releaseId: process.env.RELEASE_ID, notes: json('release-notes/ja-JP.json') }));
