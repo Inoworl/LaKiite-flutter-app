@@ -65,6 +65,19 @@ fvm flutter test integration_test/login_signup_home_navigation_integration_test.
 | M-11 | AdMob実広告ロード | 必須 | 必須 | 本番AdMob設定と配信版でのロード確認 |
 | M-12 | 権限ダイアログ | 必須 | 必須 | OS表示文言、拒否時挙動確認 |
 
+### iOSのHTTPS招待リンク（署名済みDevビルド）
+
+対象ビルドのLaKiite DevをTestFlightまたは開発用署名でiPhoneにインストールし、受信用のDevテストアカウントでログインする。初回の権限画面を閉じ、ホームを表示する。別のDevテストアカウントで「友人をアプリに招待する」を開き、共有シートからHTTPS短縮リンクをコピーする。両アカウントは未フレンド・申請前とし、招待元には識別できるテスト用の表示名を使う。
+
+MacのXcodeでiPhoneが利用可能なこと、開発用テストランナーの署名設定とCocoaPods付属のRuby gem `xcodeproj` が利用できることを確認する。次の環境変数に短縮リンク、招待元の表示名、署名チームを設定して実行する。
+
+```bash
+INVITE_URL="$DEV_INVITE_URL" INVITER_NAME="$DEV_INVITER_NAME" IOS_TEST_TEAM_ID="$TEAM_ID" \
+  ruby scripts/test_ios_signed_invite.rb "$IPHONE_UDID" build/ios/signed-invite.xcresult
+```
+
+テストランナーは終了状態からリンクをiOSに開かせ、友達検索の結果に招待元の表示名と「申請する」が表示されることを確認する。結果を閉じて検索画面から戻り、アプリをバックグラウンドにして同じリンクを再度開く。両方で成功した記録は指定した `.xcresult` に残る。端末で確認したLaKiite Devのバージョンとビルド番号を結果と一緒に記録する。
+
 ## Push通知種別
 
 | ID | 通知種別 | 発火操作 | 受信者 | iOS | Android | 両OS必須度 | 備考 |

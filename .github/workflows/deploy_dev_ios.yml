@@ -11,7 +11,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 60
     environment: dev
 
@@ -24,7 +24,7 @@ jobs:
         run: |
           xcode-select -p
           xcodebuild -version
-          echo "Using default Xcode for iOS 26 SDK upload compliance"
+          echo "Using Xcode 27 for iOS 27 SDK submissions"
 
       - name: Setup CI
         uses: ./.github/actions/setup
@@ -79,6 +79,9 @@ jobs:
             rm -rf build
             echo "Keeping Pods and Podfile.lock so dependency caches can be reused"
           fi
+
+      - name: Resolve dev Flutter and native dependencies for the archive
+        run: flutter build ios --config-only --no-codesign --release --flavor dev --dart-define-from-file=dart_define/dev_dart_define.json
 
       - name: Debug certificates and provisioning profiles
         env:

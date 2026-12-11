@@ -1,0 +1,103 @@
+name: iOS SDK build check
+
+on:
+  pull_request:
+    paths:
+      - 'ios/**'
+      - '.fvmrc'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - '.github/workflows/ios-sdk-check.yml'
+      - 'integration_test/ios_scene_launch.dart'
+      - 'scripts/test_ios_scene_launch.sh'
+      - 'scripts/test_ios_signed_invite.rb'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Xcode 27 - ${{ matrix.check }}
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [archives, simulator]
+    runs-on: xcode-27
+    timeout-minutes: ${{ matrix.check == 'simulator' && 90 || 60 }}
+    steps:
+      - uses: actions/checkout@v5.0.1
+
+      - name: Prepare compile-only Firebase settings
+        run: |
+          cat > lib/firebase_options.dart <<'DART'
+          import 'package:firebase_core/firebase_core.dart';
+
+          class DefaultFirebaseOptions {
+            static FirebaseOptions get currentPlatform =>
+                throw UnsupportedError('Compile-only configuration');
+          }
+          DART
+          for flavor in Dev Prod; do
+            mkdir -p "ios/Runner/Firebase/$flavor"
+            plist="ios/Runner/Firebase/$flavor/GoogleService-Info.plist"
+            plutil -create xml1 "$plist"
+            plutil -insert PLIST_VERSION -string 1 "$plist"
+            plutil -insert IS_GCM_ENABLED -bool false "$plist"
+            plutil -insert GOOGLE_APP_ID -string '1:123456789012:ios:0123456789abcdef' "$plist"
+            plutil -insert GCM_SENDER_ID -string '123456789012' "$plist"
+            plutil -insert PROJECT_ID -string 'demo-lakiite-build' "$plist"
+            plutil -insert API_KEY -string 'AIzaSyXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX' "$plist"
+            bundle=com.inoworl.lakiite
+            if [[ "$flavor" == Dev ]]; then bundle="$bundle.dev"; fi
+            plutil -insert BUNDLE_ID -string "$bundle" "$plist"
+          done
+
+      - uses: ./.github/actions/setup
+
+      - name: Verify dev and prod iOS release archives
+        if: matrix.check == 'archives'
+        run: |
+          for flavor in dev prod; do
+            environment=development
+            if [[ "$flavor" == prod ]]; then environment=production; fi
+            flutter build ipa --release --no-codesign --no-pub --flavor "$flavor" \
+              --dart-define="FLAVOR=$environment"
+            archive=build/ios/archive/Runner.xcarchive
+            app=$(plutil -extract ApplicationProperties.ApplicationPath raw "$archive/Info.plist")
+            plist="$archive/Products/$app/Info.plist"
+            sdk=$(plutil -extract DTPlatformVersion raw "$plist")
+            minimum=$(plutil -extract MinimumOSVersion raw "$plist")
+            echo "$flavor SDK $sdk, deployment target $minimum"
+            test "${sdk%%.*}" -ge 27
+            test "$minimum" = '15.0'
+          done
+          git diff --exit-code -- ios/Podfile.lock
+
+      - name: Check the signed-device invite test runner
+        if: matrix.check == 'simulator'
+        run: |
+          ruby -c scripts/test_ios_signed_invite.rb
+          sdk=$(xcrun --sdk iphonesimulator --show-sdk-path)
+          platform=$(xcrun --sdk iphonesimulator --show-sdk-platform-path)
+          xcrun --sdk iphonesimulator swiftc -typecheck -sdk "$sdk" \
+            -target "$(uname -m)-apple-ios17.0-simulator" \
+            -F "$platform/Developer/Library/Frameworks" -I "$platform/Developer/usr/lib" \
+            ios/RunnerUITests/SignedInviteTests.swift
+
+      - name: Build the iOS 27 simulator app
+        if: matrix.check == 'simulator'
+        timeout-minutes: 70
+        run: |
+          flutter build ios --simulator --debug --no-pub --flavor dev \
+            --target=integration_test/ios_scene_launch.dart --dart-define=TEST_MODE=true --dart-define=FLUTTER_TEST=true
+
+      - name: Verify cold and warm invite links on iOS 27
+        if: matrix.check == 'simulator'
+        timeout-minutes: 12
+        run: |
+          device=$(xcrun simctl list devices available -j | jq -er '
+            [.devices | to_entries[] | select(.key | startswith("com.apple.CoreSimulator.SimRuntime.iOS-27-"))
+             | .value[] | select(.isAvailable and (.name | startswith("iPhone")))]
+            | first.udid')
+          bash scripts/test_ios_scene_launch.sh "$device"
