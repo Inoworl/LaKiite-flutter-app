@@ -46,7 +46,7 @@ jobs:
             -alias "$ANDROID_UPLOAD_KEY_ALIAS" -storepass:env ANDROID_UPLOAD_KEYSTORE_PASSWORD \
             -keypass:env ANDROID_UPLOAD_KEY_PASSWORD -dname 'CN=CI Startup Test' \
             -keyalg RSA -keysize 2048 -validity 1
-          flutter build apk --release --no-pub --flavor dev --target-platform android-x64 \
+          flutter build apk --release --flavor dev --target-platform android-x64 \
             --dart-define=FLAVOR=development --dart-define=TEST_MODE=true \
             --dart-define=USE_FIREBASE_EMULATOR=true --dart-define=FIREBASE_EMULATOR_HOST=127.0.0.1
           test -s build/app/outputs/mapping/devRelease/mapping.txt
