@@ -70,10 +70,14 @@ jobs:
       - name: Freeze release version and notes
         if: github.event_name == 'push' && steps.frozen.outputs.exists == 'false'
         env:
+          GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ steps.draft.outputs.tag_name }}
           RELEASE_ID: ${{ steps.draft.outputs.id }}
           RELEASE_SHA: ${{ github.sha }}
         run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases" \
+            --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name' > "$RUNNER_TEMP/published-tags"
+          node scripts/release_manifest.mjs check-published "$RELEASE_TAG" "$RUNNER_TEMP/published-tags"
           export RELEASE_VERSION="${RELEASE_TAG#v}"
           node scripts/release_manifest.mjs create
 

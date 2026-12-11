@@ -5,7 +5,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createManifest, validateManifest, validateBuild, validateSourceRun, shouldRestoreSnapshot } from './release_manifest.mjs';
+import { createManifest, validateManifest, validateBuild, validateSourceRun, shouldRestoreSnapshot, validateNextReleaseTag } from './release_manifest.mjs';
 
 const sha = '75579cec858526e10d7d27a8b02a885a76d7ee57';
 const notes = { apple: '・友だち申請の承認処理を見直しました。', googlePlay: '・友だち申請の承認処理を見直しました。' };
@@ -61,6 +61,15 @@ test('rejects unsupported versions, mismatching tags, empty/overlong notes and i
   assert.throws(() => createManifest({ ...input, runId: '../123' }));
   assert.throws(() => createManifest({ ...input, notes: { ...notes, googlePlay: '' } }));
   assert.throws(() => createManifest({ ...input, notes: { ...notes, googlePlay: 'あ'.repeat(501) } }));
+});
+
+test('a new store release must advance beyond all published app tags', () => {
+  const tags = ['v2.2.0', 'v2.3.0', 'unrelated', 'v9.0.0-beta'];
+  assert.throws(() => validateNextReleaseTag('v2.2.1', tags), /v2.3.0/);
+  assert.throws(() => validateNextReleaseTag('v2.3.0', tags), /v2.3.0/);
+  assert.doesNotThrow(() => validateNextReleaseTag('v2.3.1', tags));
+  assert.doesNotThrow(() => validateNextReleaseTag('v2.10.0', ['v2.9.9']));
+  assert.doesNotThrow(() => validateNextReleaseTag('v1.0.0', []));
 });
 
 test('artifact version and build number must both match the planned upload', () => {
