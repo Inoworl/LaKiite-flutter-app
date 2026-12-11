@@ -130,15 +130,19 @@ class MockScheduleRepository implements IScheduleRepository {
 
   @override
   Stream<List<Schedule>> watchUserSchedulesForMonth(
-      String userId, DateTime displayMonth) async* {
+    String userId,
+    DateTime displayMonth,
+  ) async* {
     final startOfMonth = DateTime(displayMonth.year, displayMonth.month, 1);
     final endOfMonth = DateTime(displayMonth.year, displayMonth.month + 1, 1);
 
     yield _schedules
-        .where((schedule) =>
-            schedule.ownerId == userId &&
-            schedule.startDateTime.isAfter(startOfMonth) &&
-            schedule.startDateTime.isBefore(endOfMonth))
+        .where(
+          (schedule) =>
+              schedule.ownerId == userId &&
+              schedule.startDateTime.isAfter(startOfMonth) &&
+              schedule.startDateTime.isBefore(endOfMonth),
+        )
         .toList();
   }
 
@@ -162,24 +166,30 @@ class MockScheduleRepository implements IScheduleRepository {
   ) async {
     await Future.delayed(const Duration(milliseconds: 200));
     return _schedules
-        .where((schedule) =>
-            schedule.ownerId == userId &&
-            schedule.startDateTime.isAfter(startDate) &&
-            schedule.startDateTime.isBefore(endDate))
+        .where(
+          (schedule) =>
+              schedule.ownerId == userId &&
+              schedule.startDateTime.isAfter(startDate) &&
+              schedule.startDateTime.isBefore(endDate),
+        )
         .toList();
   }
 
   Future<List<Schedule>> getSchedulesByDate(
-      String userId, DateTime date) async {
+    String userId,
+    DateTime date,
+  ) async {
     await Future.delayed(const Duration(milliseconds: 200));
     final startOfDay = DateTime(date.year, date.month, date.day);
     final endOfDay = startOfDay.add(const Duration(days: 1));
 
     return _schedules
-        .where((schedule) =>
-            schedule.ownerId == userId &&
-            schedule.startDateTime.isAfter(startOfDay) &&
-            schedule.startDateTime.isBefore(endOfDay))
+        .where(
+          (schedule) =>
+              schedule.ownerId == userId &&
+              schedule.startDateTime.isAfter(startOfDay) &&
+              schedule.startDateTime.isBefore(endOfDay),
+        )
         .toList();
   }
 

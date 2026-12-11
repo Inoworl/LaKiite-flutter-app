@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../app/di/providers.dart';
 import '../../application/auth/auth_notifier.dart';
 import '../../application/notification/notification_notifier.dart';
@@ -66,8 +67,9 @@ class NotificationListPage extends ConsumerWidget {
                         filter.label,
                         style: TextStyle(
                           color: isSelected ? Colors.white : Colors.grey[800],
-                          fontWeight:
-                              isSelected ? FontWeight.bold : FontWeight.normal,
+                          fontWeight: isSelected
+                              ? FontWeight.bold
+                              : FontWeight.normal,
                         ),
                       ),
                       selected: isSelected,
@@ -275,11 +277,9 @@ class _NotificationItem extends ConsumerWidget {
             );
             break;
           case domain.NotificationType.groupInvitation:
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('グループ機能は現在利用できません'),
-              ),
-            );
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(const SnackBar(content: Text('グループ機能は現在利用できません')));
             break;
           case domain.NotificationType.reaction:
           case domain.NotificationType.comment:
@@ -486,25 +486,24 @@ class _NotificationItem extends ConsumerWidget {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: notification.status ==
+                      color:
+                          notification.status ==
                               domain.NotificationStatus.accepted
-                          ? Theme.of(
-                              context,
-                            ).primaryColor.withValues(alpha: 0.1)
-                          : Theme.of(
-                              context,
-                            ).primaryColor.withValues(alpha: 0.05),
+                          ? Theme.of(context).primaryColor
+                                .withValues(alpha: 0.1)
+                          : Theme.of(context).primaryColor
+                                .withValues(alpha: 0.05),
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Text(
                       NotificationItemLogic.statusLabel(notification.status),
                       style: TextStyle(
-                        color: notification.status ==
+                        color:
+                            notification.status ==
                                 domain.NotificationStatus.accepted
                             ? Theme.of(context).primaryColor
-                            : Theme.of(
-                                context,
-                              ).primaryColor.withValues(alpha: 0.8),
+                            : Theme.of(context).primaryColor
+                                  .withValues(alpha: 0.8),
                         fontWeight: FontWeight.bold,
                         fontSize: 12,
                       ),

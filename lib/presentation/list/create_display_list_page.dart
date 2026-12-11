@@ -33,28 +33,28 @@ class _CreateDisplayListPageState extends ConsumerState<CreateDisplayListPage> {
 
     final name = _nameController.text.trim();
     if (name.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('リスト名を入力してください')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('リスト名を入力してください')));
       return;
     }
 
     setState(() => _isSaving = true);
     try {
-      await ref.read(displayListRepositoryProvider).createDisplayList(
-        ownerId: user.id,
-        name: name,
-        colorKey: _selectedColorKey,
-        memberIds: const [],
-      );
+      await ref
+          .read(displayListRepositoryProvider)
+          .createDisplayList(
+            ownerId: user.id,
+            name: name,
+            colorKey: _selectedColorKey,
+            memberIds: const [],
+          );
       if (mounted) {
         Navigator.of(context).pop();
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('表示用リストの作成に失敗しました: $e')),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('表示用リストの作成に失敗しました: $e')));
       }
     } finally {
       if (mounted) {

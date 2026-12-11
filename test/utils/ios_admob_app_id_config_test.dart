@@ -12,7 +12,9 @@ void main() {
 
     expect(infoPlist, contains('<key>GADApplicationIdentifier</key>'));
     expect(
-        infoPlist, contains('<string>\$(GAD_APPLICATION_IDENTIFIER)</string>'));
+      infoPlist,
+      contains('<string>\$(GAD_APPLICATION_IDENTIFIER)</string>'),
+    );
     expect(
       infoPlist,
       isNot(contains('ca-app-pub-3940256099942544~1458002511')),
@@ -26,10 +28,12 @@ void main() {
   });
 
   test('iOS build configurations use matching AdMob app ids', () {
-    final devAdMobAppId =
-        _readDartDefine('dart_define/dev_dart_define.json')['ADMOB_IOS_APP_ID'];
+    final devAdMobAppId = _readDartDefine(
+      'dart_define/dev_dart_define.json',
+    )['ADMOB_IOS_APP_ID'];
     final prodAdMobAppId = _readDartDefine(
-        'dart_define/prod_dart_define.json')['ADMOB_IOS_APP_ID'];
+      'dart_define/prod_dart_define.json',
+    )['ADMOB_IOS_APP_ID'];
 
     final project = File(xcodeProjectPath).readAsStringSync();
     final targetBuildSettings = _extractRunnerTargetBuildSettings(project);
@@ -43,8 +47,7 @@ void main() {
       expect(
         nativeAdMobAppId,
         isNotEmpty,
-        reason:
-            'Every Runner target build configuration needs a native AdMob app id.',
+        reason: 'Every Runner target build configuration needs a native AdMob app id.',
       );
 
       if (bundleId == 'com.inoworl.lakiite.dev') {
@@ -68,10 +71,14 @@ List<Map<String, String>> _extractRunnerTargetBuildSettings(String project) {
   for (final configuration in _runnerBuildConfigurationReferences(project)) {
     final settings = _extractBuildSettingsBlock(project, configuration.key);
     result.add({
-      'PRODUCT_BUNDLE_IDENTIFIER':
-          _extractBuildSetting(settings, 'PRODUCT_BUNDLE_IDENTIFIER'),
-      'GAD_APPLICATION_IDENTIFIER':
-          _extractBuildSetting(settings, 'GAD_APPLICATION_IDENTIFIER'),
+      'PRODUCT_BUNDLE_IDENTIFIER': _extractBuildSetting(
+        settings,
+        'PRODUCT_BUNDLE_IDENTIFIER',
+      ),
+      'GAD_APPLICATION_IDENTIFIER': _extractBuildSetting(
+        settings,
+        'GAD_APPLICATION_IDENTIFIER',
+      ),
     });
   }
 
@@ -89,13 +96,10 @@ List<MapEntry<String, String>> _runnerBuildConfigurationReferences(
     throw StateError('Runner target build configuration list was not found.');
   }
 
-  return RegExp(r'(?<id>[A-Z0-9]+) /\* (?<name>[^*]+) \*/')
-      .allMatches(configurationList.namedGroup('configs')!)
-      .map((match) {
-    return MapEntry(
-      match.namedGroup('id')!,
-      match.namedGroup('name')!.trim(),
-    );
+  return RegExp(
+    r'(?<id>[A-Z0-9]+) /\* (?<name>[^*]+) \*/',
+  ).allMatches(configurationList.namedGroup('configs')!).map((match) {
+    return MapEntry(match.namedGroup('id')!, match.namedGroup('name')!.trim());
   }).toList();
 }
 
@@ -106,7 +110,8 @@ String _extractBuildSettingsBlock(String project, String configurationId) {
 
   if (block == null) {
     throw StateError(
-        'Runner build configuration $configurationId was not found.');
+      'Runner build configuration $configurationId was not found.',
+    );
   }
 
   return block.namedGroup('settings')!;

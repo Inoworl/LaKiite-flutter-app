@@ -40,10 +40,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      find.descendant(
-        of: find.byType(AppBar),
-        matching: find.text('ログイン'),
-      ),
+      find.descendant(of: find.byType(AppBar), matching: find.text('ログイン')),
       findsOneWidget,
     );
 
@@ -74,10 +71,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      find.descendant(
-        of: find.byType(AppBar),
-        matching: find.text('新規登録'),
-      ),
+      find.descendant(of: find.byType(AppBar), matching: find.text('新規登録')),
       findsOneWidget,
     );
 
@@ -112,10 +106,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
 
     expect(
-      find.descendant(
-        of: find.byType(AppBar),
-        matching: find.text('マイページ'),
-      ),
+      find.descendant(of: find.byType(AppBar), matching: find.text('マイページ')),
       findsOneWidget,
     );
 
@@ -124,10 +115,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
 
     expect(
-      find.descendant(
-        of: find.byType(AppBar),
-        matching: find.text('設定'),
-      ),
+      find.descendant(of: find.byType(AppBar), matching: find.text('設定')),
       findsOneWidget,
     );
 
@@ -146,10 +134,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      find.descendant(
-        of: find.byType(AppBar),
-        matching: find.text('ログイン'),
-      ),
+      find.descendant(of: find.byType(AppBar), matching: find.text('ログイン')),
       findsOneWidget,
     );
   });
@@ -174,19 +159,18 @@ void main() {
     final bottomNavigationBar = tester.widget<BottomNavigationBar>(
       find.byType(BottomNavigationBar),
     );
-    expect(
-      bottomNavigationBar.items.map((item) => item.label),
-      ['ホーム', 'フレンド', 'リスト', 'マイページ'],
-    );
+    expect(bottomNavigationBar.items.map((item) => item.label), [
+      'ホーム',
+      'フレンド',
+      'リスト',
+      'マイページ',
+    ]);
 
     await tester.tap(find.text('リスト'));
     await tester.pump(const Duration(milliseconds: 300));
 
     expect(
-      find.descendant(
-        of: find.byType(AppBar),
-        matching: find.text('リスト'),
-      ),
+      find.descendant(of: find.byType(AppBar), matching: find.text('リスト')),
       findsOneWidget,
     );
     expect(find.text('公開用'), findsOneWidget);
@@ -198,10 +182,7 @@ void _expectCalendarInitialScreen() {
   expect(find.text('カレンダー'), findsOneWidget);
   expect(find.text('タイムライン'), findsOneWidget);
   expect(
-    find.descendant(
-      of: find.byType(AppBar),
-      matching: find.text('ホーム'),
-    ),
+    find.descendant(of: find.byType(AppBar), matching: find.text('ホーム')),
     findsOneWidget,
   );
 }

@@ -4,88 +4,95 @@ import 'package:lakiite/infrastructure/encryption/schedule_cipher.dart';
 
 void main() {
   group('ScheduleCipher', () {
-    test('encrypts details once and unwraps the schedule key for each viewer',
-        () async {
-      final cipher = ScheduleCipher();
-      final ownerKeyPair = await cipher.newUserKeyPair();
-      final viewerKeyPair = await cipher.newUserKeyPair();
-      final scheduleKey = cipher.newScheduleKey();
+    test(
+      'encrypts details once and unwraps the schedule key for each viewer',
+      () async {
+        final cipher = ScheduleCipher();
+        final ownerKeyPair = await cipher.newUserKeyPair();
+        final viewerKeyPair = await cipher.newUserKeyPair();
+        final scheduleKey = cipher.newScheduleKey();
 
-      const details = SchedulePlainDetails(
-        title: '打ち合わせ',
-        description: '次回リリースの確認',
-        location: '会議室A',
-      );
+        const details = SchedulePlainDetails(
+          title: '打ち合わせ',
+          description: '次回リリースの確認',
+          location: '会議室A',
+        );
 
-      final encryptedPayload = await cipher.encryptDetails(
-        details: details,
-        scheduleKey: scheduleKey,
-      );
-      final ownerEncryptedKey = await cipher.encryptScheduleKey(
-        scheduleKey: scheduleKey,
-        recipientPublicKey: ownerKeyPair.publicKey,
-        keyVersion: 1,
-      );
-      final viewerEncryptedKey = await cipher.encryptScheduleKey(
-        scheduleKey: scheduleKey,
-        recipientPublicKey: viewerKeyPair.publicKey,
-        keyVersion: 1,
-      );
+        final encryptedPayload = await cipher.encryptDetails(
+          details: details,
+          scheduleKey: scheduleKey,
+        );
+        final ownerEncryptedKey = await cipher.encryptScheduleKey(
+          scheduleKey: scheduleKey,
+          recipientPublicKey: ownerKeyPair.publicKey,
+          keyVersion: 1,
+        );
+        final viewerEncryptedKey = await cipher.encryptScheduleKey(
+          scheduleKey: scheduleKey,
+          recipientPublicKey: viewerKeyPair.publicKey,
+          keyVersion: 1,
+        );
 
-      final ownerScheduleKey = await cipher.decryptScheduleKey(
-        encryptedKey: ownerEncryptedKey,
-        privateKey: ownerKeyPair,
-      );
-      final viewerScheduleKey = await cipher.decryptScheduleKey(
-        encryptedKey: viewerEncryptedKey,
-        privateKey: viewerKeyPair,
-      );
+        final ownerScheduleKey = await cipher.decryptScheduleKey(
+          encryptedKey: ownerEncryptedKey,
+          privateKey: ownerKeyPair,
+        );
+        final viewerScheduleKey = await cipher.decryptScheduleKey(
+          encryptedKey: viewerEncryptedKey,
+          privateKey: viewerKeyPair,
+        );
 
-      expect(
-        await cipher.decryptDetails(
-          payload: encryptedPayload,
-          scheduleKey: ownerScheduleKey,
-        ),
-        isA<SchedulePlainDetails>()
-            .having((value) => value.title, 'title', details.title)
-            .having(
-              (value) => value.description,
-              'description',
-              details.description,
-            )
-            .having((value) => value.location, 'location', details.location),
-      );
-      expect(
-        await cipher.decryptDetails(
-          payload: encryptedPayload,
-          scheduleKey: viewerScheduleKey,
-        ),
-        isA<SchedulePlainDetails>()
-            .having((value) => value.title, 'title', details.title),
-      );
-    });
+        expect(
+          await cipher.decryptDetails(
+            payload: encryptedPayload,
+            scheduleKey: ownerScheduleKey,
+          ),
+          isA<SchedulePlainDetails>()
+              .having((value) => value.title, 'title', details.title)
+              .having(
+                (value) => value.description,
+                'description',
+                details.description,
+              )
+              .having((value) => value.location, 'location', details.location),
+        );
+        expect(
+          await cipher.decryptDetails(
+            payload: encryptedPayload,
+            scheduleKey: viewerScheduleKey,
+          ),
+          isA<SchedulePlainDetails>().having(
+            (value) => value.title,
+            'title',
+            details.title,
+          ),
+        );
+      },
+    );
 
-    test('does not unwrap a schedule key with a different private key',
-        () async {
-      final cipher = ScheduleCipher();
-      final viewerKeyPair = await cipher.newUserKeyPair();
-      final otherKeyPair = await cipher.newUserKeyPair();
-      final scheduleKey = cipher.newScheduleKey();
+    test(
+      'does not unwrap a schedule key with a different private key',
+      () async {
+        final cipher = ScheduleCipher();
+        final viewerKeyPair = await cipher.newUserKeyPair();
+        final otherKeyPair = await cipher.newUserKeyPair();
+        final scheduleKey = cipher.newScheduleKey();
 
-      final encryptedKey = await cipher.encryptScheduleKey(
-        scheduleKey: scheduleKey,
-        recipientPublicKey: viewerKeyPair.publicKey,
-        keyVersion: 1,
-      );
+        final encryptedKey = await cipher.encryptScheduleKey(
+          scheduleKey: scheduleKey,
+          recipientPublicKey: viewerKeyPair.publicKey,
+          keyVersion: 1,
+        );
 
-      expect(
-        cipher.decryptScheduleKey(
-          encryptedKey: encryptedKey,
-          privateKey: otherKeyPair,
-        ),
-        throwsA(isA<Exception>()),
-      );
-    });
+        expect(
+          cipher.decryptScheduleKey(
+            encryptedKey: encryptedKey,
+            privateKey: otherKeyPair,
+          ),
+          throwsA(isA<Exception>()),
+        );
+      },
+    );
 
     test('encrypts and decrypts comment text with a schedule key', () async {
       final cipher = ScheduleCipher();
@@ -103,27 +110,31 @@ void main() {
       );
     });
 
-    test('backs up and restores a private key with a transfer password',
-        () async {
-      final cipher = ScheduleCipher();
-      final keyPair = await cipher.newUserKeyPair();
-      const password = 'transfer-password-123';
+    test(
+      'backs up and restores a private key with a transfer password',
+      () async {
+        final cipher = ScheduleCipher();
+        final keyPair = await cipher.newUserKeyPair();
+        const password = 'transfer-password-123';
 
-      final backup = await cipher.encryptPrivateKeyBackup(
-        keyPair: keyPair,
-        password: password,
-        keyVersion: 1,
-      );
-      final restored = await cipher.decryptPrivateKeyBackup(
-        backup: backup,
-        password: password,
-      );
+        final backup = await cipher.encryptPrivateKeyBackup(
+          keyPair: keyPair,
+          password: password,
+          keyVersion: 1,
+        );
+        final restored = await cipher.decryptPrivateKeyBackup(
+          backup: backup,
+          password: password,
+        );
 
-      expect(
-          backup.cipherText, isNot(contains(cipher.privateKeyToJson(keyPair))));
-      expect(restored.bytes, keyPair.bytes);
-      expect(restored.publicKey.bytes, keyPair.publicKey.bytes);
-    });
+        expect(
+          backup.cipherText,
+          isNot(contains(cipher.privateKeyToJson(keyPair))),
+        );
+        expect(restored.bytes, keyPair.bytes);
+        expect(restored.publicKey.bytes, keyPair.publicKey.bytes);
+      },
+    );
 
     test('detects whether a private key matches a stored public key', () async {
       final cipher = ScheduleCipher();
@@ -146,24 +157,26 @@ void main() {
       );
     });
 
-    test('does not restore a private key backup with a wrong password',
-        () async {
-      final cipher = ScheduleCipher();
-      final keyPair = await cipher.newUserKeyPair();
+    test(
+      'does not restore a private key backup with a wrong password',
+      () async {
+        final cipher = ScheduleCipher();
+        final keyPair = await cipher.newUserKeyPair();
 
-      final backup = await cipher.encryptPrivateKeyBackup(
-        keyPair: keyPair,
-        password: 'correct-password',
-        keyVersion: 1,
-      );
+        final backup = await cipher.encryptPrivateKeyBackup(
+          keyPair: keyPair,
+          password: 'correct-password',
+          keyVersion: 1,
+        );
 
-      expect(
-        cipher.decryptPrivateKeyBackup(
-          backup: backup,
-          password: 'wrong-password',
-        ),
-        throwsA(isA<Exception>()),
-      );
-    });
+        expect(
+          cipher.decryptPrivateKeyBackup(
+            backup: backup,
+            password: 'wrong-password',
+          ),
+          throwsA(isA<Exception>()),
+        );
+      },
+    );
   });
 }

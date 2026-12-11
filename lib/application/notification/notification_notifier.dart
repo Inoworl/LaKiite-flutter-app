@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'accept_friend_request_use_case.dart';
 import '../../domain/entity/notification.dart' as domain;
 import '../../domain/interfaces/i_notification_repository.dart';
@@ -7,7 +8,9 @@ import '../../infrastructure/firebase/push_notification_service.dart';
 import '../../utils/logger.dart';
 import '../../infrastructure/user_repository.dart';
 import '../../infrastructure/firebase/push_notification_sender.dart';
+
 import 'dart:async';
+
 import '../../app/di/providers.dart' hide notificationRepositoryProvider;
 import '../auth/auth_notifier.dart';
 
@@ -25,13 +28,14 @@ final pushNotificationSenderProvider = Provider<PushNotificationSender>((ref) {
 });
 
 /// 友達申請承認UseCaseを提供する。
-final acceptFriendRequestUseCaseProvider =
-    Provider<AcceptFriendRequestUseCase>((ref) {
-  return AcceptFriendRequestUseCase(
-    notificationRepository: ref.watch(notificationRepositoryProvider),
-    growthAnalytics: ref.watch(growthAnalyticsProvider),
-  );
-});
+final acceptFriendRequestUseCaseProvider = Provider<AcceptFriendRequestUseCase>(
+  (ref) {
+    return AcceptFriendRequestUseCase(
+      notificationRepository: ref.watch(notificationRepositoryProvider),
+      growthAnalytics: ref.watch(growthAnalyticsProvider),
+    );
+  },
+);
 
 /// 現在のユーザーIDを提供するプロバイダー
 final currentUserIdProvider = Provider<String?>((ref) {
@@ -50,7 +54,8 @@ final currentUserIdProvider = Provider<String?>((ref) {
     },
     error: (error, _) {
       AppLogger.warning(
-          'currentUserIdProvider - authState エラーのためnullを返却: $error');
+        'currentUserIdProvider - authState エラーのためnullを返却: $error',
+      );
       return null;
     },
   );
@@ -74,11 +79,11 @@ final unreadNotificationCountProvider = StreamProvider<int>((ref) {
 /// 未ログイン時は0を返す
 final unreadNotificationCountByTypeProvider =
     StreamProvider.family<int, NotificationType>((ref, type) {
-  final repository = ref.watch(notificationRepositoryProvider);
-  final userId = ref.watch(currentUserIdProvider);
-  if (userId == null) return Stream.value(0);
-  return repository.watchUnreadCountByType(userId, type);
-});
+      final repository = ref.watch(notificationRepositoryProvider);
+      final userId = ref.watch(currentUserIdProvider);
+      if (userId == null) return Stream.value(0);
+      return repository.watchUnreadCountByType(userId, type);
+    });
 
 /// 受信した通知一覧を監視するプロバイダー
 ///
@@ -98,11 +103,11 @@ final receivedNotificationsProvider = StreamProvider<List<Notification>>((ref) {
 /// 未ログイン時は空配列を返す
 final receivedNotificationsByTypeProvider =
     StreamProvider.family<List<Notification>, NotificationType>((ref, type) {
-  final repository = ref.watch(notificationRepositoryProvider);
-  final userId = ref.watch(currentUserIdProvider);
-  if (userId == null) return Stream.value([]);
-  return repository.watchReceivedNotificationsByType(userId, type);
-});
+      final repository = ref.watch(notificationRepositoryProvider);
+      final userId = ref.watch(currentUserIdProvider);
+      if (userId == null) return Stream.value([]);
+      return repository.watchReceivedNotificationsByType(userId, type);
+    });
 
 /// 送信した通知一覧を監視するプロバイダー
 ///
@@ -122,11 +127,11 @@ final sentNotificationsProvider = StreamProvider<List<Notification>>((ref) {
 /// 未ログイン時は空配列を返す
 final sentNotificationsByTypeProvider =
     StreamProvider.family<List<Notification>, NotificationType>((ref, type) {
-  final repository = ref.watch(notificationRepositoryProvider);
-  final userId = ref.watch(currentUserIdProvider);
-  if (userId == null) return Stream.value([]);
-  return repository.watchSentNotificationsByType(userId, type);
-});
+      final repository = ref.watch(notificationRepositoryProvider);
+      final userId = ref.watch(currentUserIdProvider);
+      if (userId == null) return Stream.value([]);
+      return repository.watchSentNotificationsByType(userId, type);
+    });
 
 /// 通知の作成、更新、承認などの操作を提供するNotifier
 ///
@@ -293,11 +298,13 @@ class NotificationNotifier extends StateNotifier<AsyncValue<void>> {
         throw Exception('Notification not found');
       }
 
-      AppLogger.debug('Found notification: id=${notification.id}, '
-          'type=${notification.type.name}, '
-          'isRead=${notification.isRead}, '
-          'relatedItemId=${notification.relatedItemId ?? "null"}, '
-          'interactionId=${notification.interactionId ?? "null"}');
+      AppLogger.debug(
+        'Found notification: id=${notification.id}, '
+        'type=${notification.type.name}, '
+        'isRead=${notification.isRead}, '
+        'relatedItemId=${notification.relatedItemId ?? "null"}, '
+        'interactionId=${notification.interactionId ?? "null"}',
+      );
 
       // すでに既読なら処理をスキップ
       if (notification.isRead) {
@@ -309,13 +316,15 @@ class NotificationNotifier extends StateNotifier<AsyncValue<void>> {
       // 既読にする
       await _repository.markAsRead(notificationId);
       AppLogger.debug(
-          'Notification marked as read successfully: $notificationId');
+        'Notification marked as read successfully: $notificationId',
+      );
 
       // バッジカウントをクリア
       try {
         await PushNotificationService.instance.clearBadgeCount();
         AppLogger.debug(
-            'Badge count cleared after marking notification as read');
+          'Badge count cleared after marking notification as read',
+        );
       } catch (e) {
         AppLogger.warning('Failed to clear badge count: $e');
       }
@@ -344,7 +353,8 @@ class NotificationNotifier extends StateNotifier<AsyncValue<void>> {
     String? fromUserDisplayName,
   }) async {
     AppLogger.debug(
-        'Creating reaction notification - toUserId: $toUserId, fromUserId: $fromUserId, scheduleId: $scheduleId, interactionId: $interactionId');
+      'Creating reaction notification - toUserId: $toUserId, fromUserId: $fromUserId, scheduleId: $scheduleId, interactionId: $interactionId',
+    );
     state = const AsyncValue.loading();
     try {
       final notification = Notification.createReactionNotification(
@@ -357,7 +367,8 @@ class NotificationNotifier extends StateNotifier<AsyncValue<void>> {
       AppLogger.debug('Created notification object: $notification');
       await _repository.createNotification(notification);
       AppLogger.debug(
-          'Successfully created reaction notification in Firestore');
+        'Successfully created reaction notification in Firestore',
+      );
       state = const AsyncValue.data(null);
     } catch (e, stack) {
       AppLogger.error('Error creating reaction notification: $e');
@@ -381,7 +392,8 @@ class NotificationNotifier extends StateNotifier<AsyncValue<void>> {
     String? fromUserDisplayName,
   }) async {
     AppLogger.debug(
-        'Creating comment notification - toUserId: $toUserId, fromUserId: $fromUserId, scheduleId: $scheduleId, interactionId: $interactionId');
+      'Creating comment notification - toUserId: $toUserId, fromUserId: $fromUserId, scheduleId: $scheduleId, interactionId: $interactionId',
+    );
     state = const AsyncValue.loading();
     try {
       final notification = Notification.createCommentNotification(
@@ -406,7 +418,7 @@ class NotificationNotifier extends StateNotifier<AsyncValue<void>> {
 /// 通知操作を提供するNotifierのプロバイダー
 final notificationNotifierProvider =
     StateNotifierProvider<NotificationNotifier, AsyncValue<void>>((ref) {
-  final repository = ref.watch(notificationRepositoryProvider);
-  final pushNotificationSender = ref.watch(pushNotificationSenderProvider);
-  return NotificationNotifier(repository, pushNotificationSender, ref);
-});
+      final repository = ref.watch(notificationRepositoryProvider);
+      final pushNotificationSender = ref.watch(pushNotificationSenderProvider);
+      return NotificationNotifier(repository, pushNotificationSender, ref);
+    });

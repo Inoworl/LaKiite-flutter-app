@@ -17,11 +17,7 @@ class ScheduleDigestSettings {
   }
 
   factory ScheduleDigestSettings.defaults(String userId) {
-    return ScheduleDigestSettings(
-      userId: userId,
-      enabled: true,
-      notifyHour: 8,
-    );
+    return ScheduleDigestSettings(userId: userId, enabled: true, notifyHour: 8);
   }
 
   factory ScheduleDigestSettings.missingDocumentFallback(String userId) {

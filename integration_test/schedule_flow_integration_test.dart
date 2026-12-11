@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:lakiite/main.dart';
 import 'package:lakiite/config/app_config.dart';
+
 import '../mock/providers/test_providers.dart';
 import '../utils/test_utils.dart';
 
@@ -27,7 +28,10 @@ void main() {
     testWidgets('スケジュール作成フロー', (tester) async {
       // 認証済み状態でアプリ起動（Firebase初期化をスキップ）
       await startApp(
-          Environment.development, TestProviders.forScheduleCreation, true);
+        Environment.development,
+        TestProviders.forScheduleCreation,
+        true,
+      );
       await tester.pumpAndSettle();
 
       // スプラッシュ画面の待機
@@ -36,11 +40,9 @@ void main() {
 
       // ホーム画面が表示されていることを確認
       expect(
-          find.descendant(
-            of: find.byType(AppBar),
-            matching: find.text('ホーム'),
-          ),
-          findsOneWidget);
+        find.descendant(of: find.byType(AppBar), matching: find.text('ホーム')),
+        findsOneWidget,
+      );
 
       // スケジュール作成ボタンをタップ（実際のボタンテキスト「予定を作成」）
       final createButton = find.text('予定を作成');
@@ -51,11 +53,9 @@ void main() {
 
       // スケジュール作成フォームが表示されることを確認（実際のAppBarタイトル「予定作成」）
       expect(
-          find.descendant(
-            of: find.byType(AppBar),
-            matching: find.text('予定作成'),
-          ),
-          findsOneWidget);
+        find.descendant(of: find.byType(AppBar), matching: find.text('予定作成')),
+        findsOneWidget,
+      );
 
       // フォームフィールドが表示されていることを確認
       expect(find.text('タイトル'), findsOneWidget);
@@ -76,7 +76,10 @@ void main() {
     testWidgets('スケジュール一覧表示フロー', (tester) async {
       // 既存のスケジュールがある状態でアプリ起動（Firebase初期化をスキップ）
       await startApp(
-          Environment.development, TestProviders.forScheduleCreation, true);
+        Environment.development,
+        TestProviders.forScheduleCreation,
+        true,
+      );
       await tester.pumpAndSettle();
 
       await Future.delayed(const Duration(seconds: 2));
@@ -84,11 +87,9 @@ void main() {
 
       // ホーム画面が表示されていることを確認
       expect(
-          find.descendant(
-            of: find.byType(AppBar),
-            matching: find.text('ホーム'),
-          ),
-          findsOneWidget);
+        find.descendant(of: find.byType(AppBar), matching: find.text('ホーム')),
+        findsOneWidget,
+      );
 
       // カレンダータブとタイムラインタブがあることを確認
       expect(find.text('カレンダー'), findsOneWidget);
@@ -101,7 +102,10 @@ void main() {
 
     testWidgets('スケジュール編集フロー', (tester) async {
       await startApp(
-          Environment.development, TestProviders.forScheduleCreation, true);
+        Environment.development,
+        TestProviders.forScheduleCreation,
+        true,
+      );
       await tester.pumpAndSettle();
 
       await Future.delayed(const Duration(seconds: 2));
@@ -109,11 +113,9 @@ void main() {
 
       // ホーム画面が表示されていることを確認
       expect(
-          find.descendant(
-            of: find.byType(AppBar),
-            matching: find.text('ホーム'),
-          ),
-          findsOneWidget);
+        find.descendant(of: find.byType(AppBar), matching: find.text('ホーム')),
+        findsOneWidget,
+      );
 
       // スケジュールカードをタップして詳細表示
       final scheduleCard = find.byType(Card).first;
@@ -124,11 +126,9 @@ void main() {
 
       // スケジュール詳細画面が表示されることを確認
       expect(
-          find.descendant(
-            of: find.byType(AppBar),
-            matching: find.text('予定の詳細'),
-          ),
-          findsOneWidget);
+        find.descendant(of: find.byType(AppBar), matching: find.text('予定の詳細')),
+        findsOneWidget,
+      );
 
       // 編集ボタンをタップ
       final editButton = find.byIcon(Icons.edit);
@@ -139,11 +139,9 @@ void main() {
 
       // 編集フォームが表示されることを確認（実際のAppBarタイトル「予定編集」）
       expect(
-          find.descendant(
-            of: find.byType(AppBar),
-            matching: find.text('予定編集'),
-          ),
-          findsOneWidget);
+        find.descendant(of: find.byType(AppBar), matching: find.text('予定編集')),
+        findsOneWidget,
+      );
 
       // タイトルフィールドが存在することを確認
       expect(find.text('タイトル'), findsOneWidget);
@@ -151,7 +149,10 @@ void main() {
 
     testWidgets('スケジュール削除フロー', (tester) async {
       await startApp(
-          Environment.development, TestProviders.forScheduleCreation, true);
+        Environment.development,
+        TestProviders.forScheduleCreation,
+        true,
+      );
       await tester.pumpAndSettle();
 
       await Future.delayed(const Duration(seconds: 2));
@@ -159,11 +160,9 @@ void main() {
 
       // ホーム画面が表示されていることを確認
       expect(
-          find.descendant(
-            of: find.byType(AppBar),
-            matching: find.text('ホーム'),
-          ),
-          findsOneWidget);
+        find.descendant(of: find.byType(AppBar), matching: find.text('ホーム')),
+        findsOneWidget,
+      );
 
       // スケジュールカードをタップして詳細表示
       final scheduleCard = find.byType(Card).first;
@@ -174,11 +173,9 @@ void main() {
 
       // スケジュール詳細画面が表示されることを確認
       expect(
-          find.descendant(
-            of: find.byType(AppBar),
-            matching: find.text('予定の詳細'),
-          ),
-          findsOneWidget);
+        find.descendant(of: find.byType(AppBar), matching: find.text('予定の詳細')),
+        findsOneWidget,
+      );
 
       // 削除ボタンをタップ
       final deleteButton = find.byIcon(Icons.delete);
@@ -200,7 +197,10 @@ void main() {
 
     testWidgets('カレンダービューでのスケジュール表示', (tester) async {
       await startApp(
-          Environment.development, TestProviders.forScheduleCreation, true);
+        Environment.development,
+        TestProviders.forScheduleCreation,
+        true,
+      );
       await tester.pumpAndSettle();
 
       await Future.delayed(const Duration(seconds: 2));
@@ -208,11 +208,9 @@ void main() {
 
       // ホーム画面が表示されていることを確認
       expect(
-          find.descendant(
-            of: find.byType(AppBar),
-            matching: find.text('ホーム'),
-          ),
-          findsOneWidget);
+        find.descendant(of: find.byType(AppBar), matching: find.text('ホーム')),
+        findsOneWidget,
+      );
 
       // カレンダータブをタップ
       final calendarTab = find.text('カレンダー');
@@ -231,7 +229,10 @@ void main() {
 
     testWidgets('月次ビューでのスケジュール表示', (tester) async {
       await startApp(
-          Environment.development, TestProviders.forScheduleCreation, true);
+        Environment.development,
+        TestProviders.forScheduleCreation,
+        true,
+      );
       await tester.pumpAndSettle();
 
       await Future.delayed(const Duration(seconds: 2));
@@ -239,11 +240,9 @@ void main() {
 
       // ホーム画面が表示されていることを確認
       expect(
-          find.descendant(
-            of: find.byType(AppBar),
-            matching: find.text('ホーム'),
-          ),
-          findsOneWidget);
+        find.descendant(of: find.byType(AppBar), matching: find.text('ホーム')),
+        findsOneWidget,
+      );
 
       // カレンダータブをタップ
       final calendarTab = find.text('カレンダー');
@@ -259,7 +258,10 @@ void main() {
 
     testWidgets('スケジュール検索フロー', (tester) async {
       await startApp(
-          Environment.development, TestProviders.forScheduleCreation, true);
+        Environment.development,
+        TestProviders.forScheduleCreation,
+        true,
+      );
       await tester.pumpAndSettle();
 
       await Future.delayed(const Duration(seconds: 2));
@@ -267,11 +269,9 @@ void main() {
 
       // ホーム画面が表示されていることを確認
       expect(
-          find.descendant(
-            of: find.byType(AppBar),
-            matching: find.text('ホーム'),
-          ),
-          findsOneWidget);
+        find.descendant(of: find.byType(AppBar), matching: find.text('ホーム')),
+        findsOneWidget,
+      );
 
       // タイムラインタブをタップ
       final timelineTab = find.text('タイムライン');
@@ -289,7 +289,10 @@ void main() {
 
     testWidgets('フレンドとのスケジュール共有フロー', (tester) async {
       await startApp(
-          Environment.development, TestProviders.forScheduleCreation, true);
+        Environment.development,
+        TestProviders.forScheduleCreation,
+        true,
+      );
       await tester.pumpAndSettle();
 
       await Future.delayed(const Duration(seconds: 2));
@@ -297,11 +300,9 @@ void main() {
 
       // ホーム画面が表示されていることを確認
       expect(
-          find.descendant(
-            of: find.byType(AppBar),
-            matching: find.text('ホーム'),
-          ),
-          findsOneWidget);
+        find.descendant(of: find.byType(AppBar), matching: find.text('ホーム')),
+        findsOneWidget,
+      );
 
       // フレンドタブをタップ
       final friendTab = find.text('フレンド');

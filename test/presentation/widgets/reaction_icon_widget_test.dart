@@ -7,10 +7,7 @@ void main() {
     await tester.pumpWidget(
       const Directionality(
         textDirection: TextDirection.ltr,
-        child: ReactionIconWidget(
-          hasGoing: true,
-          hasThinking: true,
-        ),
+        child: ReactionIconWidget(hasGoing: true, hasThinking: true),
       ),
     );
 
@@ -23,17 +20,16 @@ void main() {
     expect(find.text('🙋'), findsOneWidget);
     expect(find.text('🤔'), findsOneWidget);
 
-    final thinkingTransform = tester.widget<Transform>(find.ancestor(
-      of: find.text('🤔'),
-      matching: find.byType(Transform),
-    ));
-    final goingTransform = tester.widget<Transform>(find.ancestor(
-      of: find.text('🙋'),
-      matching: find.byType(Transform),
-    ));
+    final thinkingTransform = tester.widget<Transform>(
+      find.ancestor(of: find.text('🤔'), matching: find.byType(Transform)),
+    );
+    final goingTransform = tester.widget<Transform>(
+      find.ancestor(of: find.text('🙋'), matching: find.byType(Transform)),
+    );
 
-    final thinkingOffset =
-        MatrixUtils.getAsTranslation(thinkingTransform.transform);
+    final thinkingOffset = MatrixUtils.getAsTranslation(
+      thinkingTransform.transform,
+    );
     final goingOffset = MatrixUtils.getAsTranslation(goingTransform.transform);
 
     expect(thinkingOffset!.dy, goingOffset!.dy);

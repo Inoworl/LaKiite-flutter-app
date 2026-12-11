@@ -7,11 +7,7 @@ abstract class ReactionRepository {
   Future<List<Reaction>> getReactionsForSchedule(String scheduleId);
 
   /// 指定したユーザーのリアクションを追加または更新する。
-  Future<void> addReaction(
-    String scheduleId,
-    String userId,
-    ReactionType type,
-  );
+  Future<void> addReaction(String scheduleId, String userId, ReactionType type);
 
   /// 指定したユーザーのリアクションを削除する。
   Future<void> removeReaction(String scheduleId, String userId);

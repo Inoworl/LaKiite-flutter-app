@@ -27,9 +27,7 @@ class PasswordTextField extends StatelessWidget {
         border: const OutlineInputBorder(),
         suffixIcon: IconButton(
           tooltip: obscureText ? '$labelTextを表示' : '$labelTextを非表示',
-          icon: Icon(
-            obscureText ? Icons.visibility : Icons.visibility_off,
-          ),
+          icon: Icon(obscureText ? Icons.visibility : Icons.visibility_off),
           onPressed: onToggleVisibility,
         ),
       ),

@@ -107,8 +107,9 @@ class ScheduleTile extends ConsumerWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(8),
         side: BorderSide(
-          color:
-              isTimelineView ? ownershipStyle.borderColor : Colors.grey[300]!,
+          color: isTimelineView
+              ? ownershipStyle.borderColor
+              : Colors.grey[300]!,
           width: 1,
         ),
       ),
@@ -141,7 +142,8 @@ class ScheduleTile extends ConsumerWidget {
                     if (showEditButton)
                       IconButton(
                         icon: Icon(Icons.edit, color: Colors.grey[600]),
-                        onPressed: onEditPressed ??
+                        onPressed:
+                            onEditPressed ??
                             () {
                               Navigator.of(context).push(
                                 MaterialPageRoute(
@@ -154,7 +156,8 @@ class ScheduleTile extends ConsumerWidget {
                     if (showDeleteButton)
                       IconButton(
                         icon: Icon(Icons.delete, color: Colors.grey[600]),
-                        onPressed: onDeletePressed ??
+                        onPressed:
+                            onDeletePressed ??
                             () => _showDeleteConfirmDialog(context, ref),
                       ),
                   ],
@@ -176,9 +179,9 @@ class ScheduleTile extends ConsumerWidget {
                     child: Text(
                       schedule.isAllDay
                           ? '${DateFormat('yyyy/MM/dd').format(schedule.startDateTime)} - '
-                              '${DateFormat('yyyy/MM/dd').format(schedule.endDateTime)} 終日（時間未定など）'
+                                '${DateFormat('yyyy/MM/dd').format(schedule.endDateTime)} 終日（時間未定など）'
                           : '${DateFormat('yyyy/MM/dd HH:mm').format(schedule.startDateTime)} - '
-                              '${DateFormat('yyyy/MM/dd HH:mm').format(schedule.endDateTime)}',
+                                '${DateFormat('yyyy/MM/dd HH:mm').format(schedule.endDateTime)}',
                       style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                     ),
                   ),
@@ -253,7 +256,8 @@ class ScheduleTile extends ConsumerWidget {
                       if (counts.reactionCount > 0)
                         // リアクションアイコンをタップすると詳細ページに遷移（または指定されたコールバックを実行）
                         GestureDetector(
-                          onTap: onReactionTap ??
+                          onTap:
+                              onReactionTap ??
                               () {
                                 Navigator.of(context).push(
                                   MaterialPageRoute(
@@ -334,9 +338,8 @@ class ScheduleTile extends ConsumerWidget {
                   .deleteSchedule(schedule.id);
 
               // 削除完了メッセージ
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(const SnackBar(content: Text('予定を削除しました')));
+              ScaffoldMessenger.of(context)
+                  .showSnackBar(const SnackBar(content: Text('予定を削除しました')));
             },
             child: const Text('削除', style: TextStyle(color: Colors.red)),
           ),

@@ -85,8 +85,9 @@ void main() {
         displayName: '申請先ユーザー',
       );
       final pendingUser = pendingUserBase.copyWith(
-        publicProfile:
-            pendingUserBase.publicProfile.copyWith(iconUrl: pendingIconUrl),
+        publicProfile: pendingUserBase.publicProfile.copyWith(
+          iconUrl: pendingIconUrl,
+        ),
       );
       final pendingRequest = domain.Notification.createFriendRequest(
         fromUserId: currentUser.id,
@@ -101,9 +102,7 @@ void main() {
             auth.authNotifierProvider.overrideWith(
               () => _StubAuthNotifier(AuthState.authenticated(currentUser)),
             ),
-            userFriendsStreamProvider.overrideWith(
-              (ref) => Stream.value([]),
-            ),
+            userFriendsStreamProvider.overrideWith((ref) => Stream.value([])),
             notification.sentNotificationsByTypeProvider.overrideWith(
               (ref, type) => Stream.value([pendingRequest]),
             ),
@@ -264,10 +263,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        find.descendant(
-          of: find.byType(AppBar),
-          matching: find.text('フレンド'),
-        ),
+        find.descendant(of: find.byType(AppBar), matching: find.text('フレンド')),
         findsOneWidget,
       );
       expect(find.text('リスト'), findsNothing);

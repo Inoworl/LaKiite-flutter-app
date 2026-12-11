@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../application/list/list_notifier.dart';
 import '../../domain/entity/list.dart';
 import 'list_member_invite_page.dart';
@@ -42,9 +43,7 @@ class _ListDetailPageState extends ConsumerState<ListDetailPage> {
           memberCount: list.memberIds.length,
           onEdit: () {
             Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (context) => ListEditPage(list: list),
-              ),
+              MaterialPageRoute(builder: (context) => ListEditPage(list: list)),
             );
           },
           onAddMember: () {

@@ -165,10 +165,7 @@ class _EditEmailPageState extends ConsumerState<EditEmailPage> {
           children: [
             const Text(
               '新しいメールアドレス',
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             TextField(
@@ -185,10 +182,7 @@ class _EditEmailPageState extends ConsumerState<EditEmailPage> {
             const SizedBox(height: 24),
             const Text(
               '現在のパスワード',
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             TextField(
@@ -208,10 +202,7 @@ class _EditEmailPageState extends ConsumerState<EditEmailPage> {
             const SizedBox(height: 16),
             const Text(
               'メールアドレスを変更すると、確認メールが送信されます。\nメール内のリンクをクリックして変更を完了してください。',
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.grey,
-              ),
+              style: TextStyle(fontSize: 12, color: Colors.grey),
             ),
           ],
         ),

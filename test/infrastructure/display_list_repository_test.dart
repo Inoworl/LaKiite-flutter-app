@@ -31,10 +31,7 @@ void main() {
   });
 }
 
-DisplayList _displayList({
-  required String id,
-  required String name,
-}) {
+DisplayList _displayList({required String id, required String name}) {
   return DisplayList(
     id: id,
     name: name,

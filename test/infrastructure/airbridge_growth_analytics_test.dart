@@ -11,17 +11,18 @@ void main() {
     setUp(() {
       events = [];
       analytics = AirbridgeGrowthAnalytics(
-        sender: ({
-          required String category,
-          required Map<String, dynamic> customAttributes,
-        }) {
-          events.add(
-            _RecordedEvent(
-              category: category,
-              customAttributes: customAttributes,
-            ),
-          );
-        },
+        sender:
+            ({
+              required String category,
+              required Map<String, dynamic> customAttributes,
+            }) {
+              events.add(
+                _RecordedEvent(
+                  category: category,
+                  customAttributes: customAttributes,
+                ),
+              );
+            },
       );
     });
 
@@ -38,9 +39,7 @@ void main() {
     });
 
     test('招待リンク作成は表示面だけを送る', () {
-      analytics.trackFriendInviteLinkCreated(
-        surface: FriendInviteSurface.qr,
-      );
+      analytics.trackFriendInviteLinkCreated(surface: FriendInviteSurface.qr);
 
       expect(events.single.category, 'friend_invite_link_created');
       expect(events.single.customAttributes, {
@@ -130,12 +129,13 @@ void main() {
 
     test('transport例外をbusiness actionへ伝播させない', () {
       final failingAnalytics = AirbridgeGrowthAnalytics(
-        sender: ({
-          required String category,
-          required Map<String, dynamic> customAttributes,
-        }) {
-          throw StateError('transport failed');
-        },
+        sender:
+            ({
+              required String category,
+              required Map<String, dynamic> customAttributes,
+            }) {
+              throw StateError('transport failed');
+            },
       );
 
       expect(
@@ -201,17 +201,18 @@ void main() {
         testMode: false,
         flutterTest: false,
         useFirebaseEmulator: false,
-        sender: ({
-          required String category,
-          required Map<String, dynamic> customAttributes,
-        }) {
-          events.add(
-            _RecordedEvent(
-              category: category,
-              customAttributes: customAttributes,
-            ),
-          );
-        },
+        sender:
+            ({
+              required String category,
+              required Map<String, dynamic> customAttributes,
+            }) {
+              events.add(
+                _RecordedEvent(
+                  category: category,
+                  customAttributes: customAttributes,
+                ),
+              );
+            },
       );
 
       analytics.trackFriendRequestAccepted();

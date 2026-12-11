@@ -45,15 +45,15 @@ class ReactionRepositoryImpl implements ReactionRepository {
         .collection('reactions')
         .doc(userId)
         .set({
-      'userId': userId,
-      'type': switch (type) {
-        ReactionType.going => 'going',
-        ReactionType.thinking => 'thinking',
-      },
-      'userDisplayName': userData?['displayName'] as String,
-      'userPhotoUrl': userData?['iconUrl'] as String?,
-      'createdAt': FieldValue.serverTimestamp(),
-    });
+          'userId': userId,
+          'type': switch (type) {
+            ReactionType.going => 'going',
+            ReactionType.thinking => 'thinking',
+          },
+          'userDisplayName': userData?['displayName'] as String,
+          'userPhotoUrl': userData?['iconUrl'] as String?,
+          'createdAt': FieldValue.serverTimestamp(),
+        });
   }
 
   @override

@@ -41,9 +41,11 @@ class ReactionIconWidget extends StatelessWidget {
     double iconSize = 20,
     bool isLoading = false,
   }) {
-    final hasGoing = reactionCounts[ReactionType.going] != null &&
+    final hasGoing =
+        reactionCounts[ReactionType.going] != null &&
         reactionCounts[ReactionType.going]! > 0;
-    final hasThinking = reactionCounts[ReactionType.thinking] != null &&
+    final hasThinking =
+        reactionCounts[ReactionType.thinking] != null &&
         reactionCounts[ReactionType.thinking]! > 0;
 
     return ReactionIconWidget(
@@ -77,9 +79,7 @@ class ReactionIconWidget extends StatelessWidget {
           child: SizedBox(
             width: 16,
             height: 16,
-            child: CircularProgressIndicator(
-              strokeWidth: 2,
-            ),
+            child: CircularProgressIndicator(strokeWidth: 2),
           ),
         ),
       );
@@ -107,14 +107,10 @@ class ReactionIconWidget extends StatelessWidget {
       );
     } else if (hasGoing) {
       // 「行きます！」のみの場合
-      return Center(
-        child: _emoji('🙋'),
-      );
+      return Center(child: _emoji('🙋'));
     } else {
       // 「考え中！」のみの場合（defaultはこちら）
-      return Center(
-        child: _emoji('🤔'),
-      );
+      return Center(child: _emoji('🤔'));
     }
   }
 
@@ -127,10 +123,7 @@ class ReactionIconWidget extends StatelessWidget {
         height: 1,
         forceStrutHeight: true,
       ),
-      style: TextStyle(
-        fontSize: iconSize,
-        height: 1,
-      ),
+      style: TextStyle(fontSize: iconSize, height: 1),
     );
   }
 }

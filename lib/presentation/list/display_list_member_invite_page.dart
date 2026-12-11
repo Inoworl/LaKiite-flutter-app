@@ -35,7 +35,7 @@ class _DisplayListMemberInvitePageState
         final friendsAsync = ref.watch(userFriendsStreamProvider);
         final displayLists =
             ref.watch(userDisplayListsStreamProvider).valueOrNull ??
-                const <DisplayList>[];
+            const <DisplayList>[];
         final matchingDisplayLists = displayLists
             .where((item) => item.id == widget.displayList.id)
             .toList();
@@ -43,20 +43,20 @@ class _DisplayListMemberInvitePageState
             ? widget.displayList
             : matchingDisplayLists.first;
         final selectedFriendsToAdd = _selectedFriendIds
-            .where((friendId) =>
-                !currentDisplayList.memberIds.contains(friendId) &&
-                DisplayListMembership.findConflictingList(
-                      displayLists: displayLists,
-                      targetListId: currentDisplayList.id,
-                      userId: friendId,
-                    ) ==
-                    null)
+            .where(
+              (friendId) =>
+                  !currentDisplayList.memberIds.contains(friendId) &&
+                  DisplayListMembership.findConflictingList(
+                        displayLists: displayLists,
+                        targetListId: currentDisplayList.id,
+                        userId: friendId,
+                      ) ==
+                      null,
+            )
             .toSet();
 
         return Scaffold(
-          appBar: AppBar(
-            title: Text('${currentDisplayList.name}にメンバーを追加'),
-          ),
+          appBar: AppBar(title: Text('${currentDisplayList.name}にメンバーを追加')),
           body: friendsAsync.when(
             data: (friends) {
               return ListView.builder(
@@ -64,14 +64,15 @@ class _DisplayListMemberInvitePageState
                 itemBuilder: (context, index) {
                   final friend = friends[index];
                   final friendId = friend.id;
-                  final isInCurrentList =
-                      currentDisplayList.memberIds.contains(friendId);
+                  final isInCurrentList = currentDisplayList.memberIds.contains(
+                    friendId,
+                  );
                   final conflictingList =
                       DisplayListMembership.findConflictingList(
-                    displayLists: displayLists,
-                    targetListId: currentDisplayList.id,
-                    userId: friendId,
-                  );
+                        displayLists: displayLists,
+                        targetListId: currentDisplayList.id,
+                        userId: friendId,
+                      );
                   final isUnavailable =
                       isInCurrentList || conflictingList != null;
                   final isSelected =
@@ -79,8 +80,8 @@ class _DisplayListMemberInvitePageState
                   final subtitle = conflictingList != null
                       ? '${conflictingList.name}に追加済み'
                       : isInCurrentList
-                          ? 'このリストに追加済み'
-                          : friend.shortBio;
+                      ? 'このリストに追加済み'
+                      : friend.shortBio;
 
                   return ListTile(
                     enabled: !isUnavailable,

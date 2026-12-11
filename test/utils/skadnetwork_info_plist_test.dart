@@ -71,9 +71,10 @@ void main() {
 
   test('Info.plist does not contain duplicate SKAdNetwork identifiers', () {
     final infoPlist = File('ios/Runner/Info.plist').readAsStringSync();
-    final identifiers = RegExp(
-      r'<string>([a-z0-9]+\.skadnetwork)</string>',
-    ).allMatches(infoPlist).map((match) => match.group(1)!).toList();
+    final identifiers = RegExp(r'<string>([a-z0-9]+\.skadnetwork)</string>')
+        .allMatches(infoPlist)
+        .map((match) => match.group(1)!)
+        .toList();
 
     expect(identifiers.toSet(), hasLength(identifiers.length));
   });

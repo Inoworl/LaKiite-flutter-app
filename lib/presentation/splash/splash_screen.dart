@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lakiite/application/auth/auth_notifier.dart';
 import 'package:lakiite/application/auth/auth_state.dart';
+
 import '../bottom_navigation/bottom_navigation.dart';
 import '../login/login_page.dart';
 
@@ -100,11 +101,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(
-              'assets/icon/icon.png',
-              width: 150,
-              height: 150,
-            ),
+            Image.asset('assets/icon/icon.png', width: 150, height: 150),
             const SizedBox(height: 32),
             const CircularProgressIndicator(
               valueColor: AlwaysStoppedAnimation<Color>(Colors.white),

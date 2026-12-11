@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+
 import '../domain/interfaces/i_friend_list_repository.dart';
 import '../utils/logger.dart';
 
@@ -23,7 +24,8 @@ class FriendListRepository implements IFriendListRepository {
 
       final memberIds = List<String>.from(data['memberIds'] as List? ?? []);
       AppLogger.debug(
-          'Retrieved ${memberIds.length} members for list: $listId');
+        'Retrieved ${memberIds.length} members for list: $listId',
+      );
       return memberIds;
     } catch (e) {
       AppLogger.error('Error getting list members: $e');

@@ -6,11 +6,7 @@ import '../../utils/logger.dart';
 
 /// Firebase Hosting上の静的HTMLをWebViewで表示するページ
 class LegalInfoPage extends StatefulWidget {
-  const LegalInfoPage({
-    super.key,
-    required this.title,
-    required this.urlPath,
-  });
+  const LegalInfoPage({super.key, required this.title, required this.urlPath});
 
   /// 表示するページのタイトル
   final String title;
@@ -124,7 +120,8 @@ class _LegalInfoPageState extends State<LegalInfoPage> {
       }
     } catch (e) {
       AppLogger.error(
-          'WebViewController initialization error: ${e.toString()}');
+        'WebViewController initialization error: ${e.toString()}',
+      );
       if (mounted && !_isDisposed) {
         setState(() {
           _hasError = true;
@@ -138,9 +135,7 @@ class _LegalInfoPageState extends State<LegalInfoPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.title),
-      ),
+      appBar: AppBar(title: Text(widget.title)),
       body: SafeArea(
         child: Stack(
           children: [
@@ -152,8 +147,11 @@ class _LegalInfoPageState extends State<LegalInfoPage> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.error_outline,
-                          size: 48, color: Colors.red),
+                      const Icon(
+                        Icons.error_outline,
+                        size: 48,
+                        color: Colors.red,
+                      ),
                       const SizedBox(height: 16),
                       Text(_errorMessage, textAlign: TextAlign.center),
                       const SizedBox(height: 16),
@@ -177,17 +175,12 @@ class _LegalInfoPageState extends State<LegalInfoPage> {
               Stack(
                 children: [
                   // WebViewが表示されていない場合は空のコンテナを表示
-                  if (_isLoading)
-                    Container(
-                      color: Colors.white,
-                    ),
+                  if (_isLoading) Container(color: Colors.white),
                   // WebViewを表示
                   WebViewWidget(controller: _controller),
                   // ローディング中はプログレスインジケータを表示
                   if (_isLoading)
-                    const Center(
-                      child: CircularProgressIndicator(),
-                    ),
+                    const Center(child: CircularProgressIndicator()),
                 ],
               ),
           ],

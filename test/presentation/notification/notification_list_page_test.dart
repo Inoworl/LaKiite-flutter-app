@@ -43,11 +43,7 @@ void main() {
 
       userRepository.addTestUser(currentUser);
       userRepository.addTestUser(
-        UserModel.create(
-          id: 'sender-id',
-          name: '申請者',
-          displayName: '申請者',
-        ),
+        UserModel.create(id: 'sender-id', name: '申請者', displayName: '申請者'),
       );
       notificationRepository.addTestNotification(friendRequest);
     });
@@ -87,8 +83,9 @@ void main() {
       await tester.tap(find.widgetWithText(ElevatedButton, '承認'));
       await tester.pump(const Duration(milliseconds: 400));
 
-      final acceptedNotification =
-          notificationRepository.findTestNotification(friendRequest.id);
+      final acceptedNotification = notificationRepository.findTestNotification(
+        friendRequest.id,
+      );
 
       expect(acceptedNotification?.status, domain.NotificationStatus.accepted);
       expect(navigatorObserver.pushedRoutes, isEmpty);

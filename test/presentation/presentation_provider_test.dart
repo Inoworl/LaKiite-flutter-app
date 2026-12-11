@@ -50,8 +50,9 @@ class _TrackingScheduleRepository implements IScheduleRepository {
 
   @override
   Stream<List<Schedule>> watchUserSchedulesForMonth(
-          String userId, DateTime displayMonth) =>
-      _controller.stream;
+    String userId,
+    DateTime displayMonth,
+  ) => _controller.stream;
 
   @override
   Stream<List<Schedule>> watchListSchedules(String listId) =>
@@ -129,8 +130,7 @@ class _TrackingListRepository implements IListRepository {
     required String ownerId,
     String? iconUrl,
     String? description,
-  }) =>
-      Future.error(UnimplementedError());
+  }) => Future.error(UnimplementedError());
 
   @override
   Future<void> deleteList(String listId) => Future.error(UnimplementedError());
@@ -196,22 +196,26 @@ void main() {
       container.dispose();
     });
 
-    test('application notifier providers are re-exported without redefining',
-        () {
-      expect(
-        identical(authStateStreamProvider, auth_app.authStateStreamProvider),
-        isTrue,
-      );
-      expect(
-        identical(
-            scheduleNotifierProvider, schedule_app.scheduleNotifierProvider),
-        isTrue,
-      );
-      expect(
-        identical(listNotifierProvider, list_app.listNotifierProvider),
-        isTrue,
-      );
-    });
+    test(
+      'application notifier providers are re-exported without redefining',
+      () {
+        expect(
+          identical(authStateStreamProvider, auth_app.authStateStreamProvider),
+          isTrue,
+        );
+        expect(
+          identical(
+            scheduleNotifierProvider,
+            schedule_app.scheduleNotifierProvider,
+          ),
+          isTrue,
+        );
+        expect(
+          identical(listNotifierProvider, list_app.listNotifierProvider),
+          isTrue,
+        );
+      },
+    );
 
     test('userSchedulesStreamProvider はログアウト時に空配列へ切り替わる', () async {
       final authFuture = container.read(authNotifierProvider.future);
@@ -437,19 +441,16 @@ Future<T> _waitForProviderValue<T>(
 
   final completer = Completer<T>();
   late final ProviderSubscription<AsyncValue<T>> subscription;
-  subscription = container.listen<AsyncValue<T>>(
-    provider,
-    (_, next) {
-      if (!next.hasValue || completer.isCompleted) {
-        return;
-      }
+  subscription = container.listen<AsyncValue<T>>(provider, (_, next) {
+    if (!next.hasValue || completer.isCompleted) {
+      return;
+    }
 
-      final value = next.requireValue;
-      if (matches(value)) {
-        completer.complete(value);
-      }
-    },
-  );
+    final value = next.requireValue;
+    if (matches(value)) {
+      completer.complete(value);
+    }
+  });
 
   try {
     return await completer.future.timeout(const Duration(seconds: 2));

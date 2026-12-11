@@ -107,9 +107,8 @@ class _FriendSearchQrScannerPageState extends State<FriendSearchQrScannerPage> {
     }
 
     _isHandlingBarcode = true;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('検索IDのQRコードではありません')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('検索IDのQRコードではありません')));
 
     Future<void>.delayed(const Duration(seconds: 2), () {
       if (mounted) {
@@ -121,25 +120,17 @@ class _FriendSearchQrScannerPageState extends State<FriendSearchQrScannerPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('QRコードを読み取る'),
-      ),
+      appBar: AppBar(title: const Text('QRコードを読み取る')),
       body: Stack(
         children: [
-          MobileScanner(
-            controller: _controller,
-            onDetect: _handleBarcode,
-          ),
+          MobileScanner(controller: _controller, onDetect: _handleBarcode),
           Center(
             child: SizedBox(
               width: 240,
               height: 240,
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  border: Border.all(
-                    color: Colors.white,
-                    width: 3,
-                  ),
+                  border: Border.all(color: Colors.white, width: 3),
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),

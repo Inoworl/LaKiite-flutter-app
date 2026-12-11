@@ -1,19 +1,23 @@
 /// テスト環境での設定を管理するクラス
 class TestConfig {
   static const bool isCI = bool.fromEnvironment('CI', defaultValue: false);
-  static const bool isFlutterTest =
-      bool.fromEnvironment('FLUTTER_TEST', defaultValue: false);
+  static const bool isFlutterTest = bool.fromEnvironment(
+    'FLUTTER_TEST',
+    defaultValue: false,
+  );
 
   /// テスト実行時のタイムアウト設定（秒）
   static const int testTimeoutSeconds = isCI ? 120 : 60;
 
   /// Widget テストでのpumpAndSettle最大実行時間（ミリ秒）
-  static const Duration maxPumpDuration =
-      Duration(milliseconds: isCI ? 10000 : 5000);
+  static const Duration maxPumpDuration = Duration(
+    milliseconds: isCI ? 10000 : 5000,
+  );
 
   /// Integration テストでのタイムアウト設定
-  static const Duration integrationTestTimeout =
-      Duration(minutes: isCI ? 5 : 3);
+  static const Duration integrationTestTimeout = Duration(
+    minutes: isCI ? 5 : 3,
+  );
 
   /// Firebase エミュレータの設定
   static const String firestoreEmulatorHost = '127.0.0.1';

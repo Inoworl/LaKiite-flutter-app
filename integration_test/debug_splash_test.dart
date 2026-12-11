@@ -4,6 +4,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lakiite/main.dart';
 import 'package:lakiite/config/app_config.dart';
+
 import '../mock/providers/test_providers.dart';
 
 void main() {
@@ -125,8 +126,10 @@ void _printCurrentScreenState(WidgetTester tester) {
   }
 
   // 主要なテキストを確認
-  final textWidgets =
-      tester.widgetList<Text>(find.byType(Text)).take(10).toList();
+  final textWidgets = tester
+      .widgetList<Text>(find.byType(Text))
+      .take(10)
+      .toList();
   if (textWidgets.isNotEmpty) {
     print('  表示されているテキスト（上位10個）:');
     for (int i = 0; i < textWidgets.length; i++) {

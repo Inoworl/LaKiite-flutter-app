@@ -106,13 +106,10 @@ List<MapEntry<String, String>> _runnerBuildConfigurationReferences(
     throw StateError('Runner target build configuration list was not found.');
   }
 
-  return RegExp(r'(?<id>[A-Z0-9]+) /\* (?<name>[^*]+) \*/')
-      .allMatches(configurationList.namedGroup('configs')!)
-      .map((match) {
-    return MapEntry(
-      match.namedGroup('id')!,
-      match.namedGroup('name')!.trim(),
-    );
+  return RegExp(
+    r'(?<id>[A-Z0-9]+) /\* (?<name>[^*]+) \*/',
+  ).allMatches(configurationList.namedGroup('configs')!).map((match) {
+    return MapEntry(match.namedGroup('id')!, match.namedGroup('name')!.trim());
   }).toList();
 }
 
@@ -123,7 +120,8 @@ String _extractBuildSettingsBlock(String project, String configurationId) {
 
   if (block == null) {
     throw StateError(
-        'Runner build configuration $configurationId was not found.');
+      'Runner build configuration $configurationId was not found.',
+    );
   }
 
   return block.namedGroup('settings')!;

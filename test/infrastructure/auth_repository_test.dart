@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 import 'package:lakiite/infrastructure/auth_repository.dart';
@@ -219,8 +220,7 @@ void main() {
       mockFirebaseAuth.setSignInException(
         firebase_auth.FirebaseAuthException(
           code: 'invalid-credential',
-          message:
-              'The supplied auth credential is incorrect, malformed or has expired.',
+          message: 'The supplied auth credential is incorrect, malformed or has expired.',
         ),
       );
 

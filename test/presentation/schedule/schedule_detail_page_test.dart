@@ -62,7 +62,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
 
     expect(
-        find.byKey(const Key('schedule_shared_lists_button')), findsOneWidget);
+      find.byKey(const Key('schedule_shared_lists_button')),
+      findsOneWidget,
+    );
     expect(find.text('公開先リスト'), findsOneWidget);
   });
 
@@ -93,9 +95,7 @@ void main() {
       id: 'other-user-schedule-id',
       ownerId: 'other-user',
       ownerDisplayName: 'ほかのユーザー',
-    ).copyWith(
-      sharedLists: const ['list-1'],
-    );
+    ).copyWith(sharedLists: const ['list-1']);
     TestProviders.mockScheduleRepository.addTestSchedule(schedule);
 
     await tester.pumpWidget(
@@ -130,8 +130,7 @@ class _EmptyScheduleInteractionRepository
     String scheduleId,
     String userId,
     ReactionType type,
-  ) =>
-      Future.value('reaction-id');
+  ) => Future.value('reaction-id');
 
   @override
   Future<void> deleteComment(String scheduleId, String commentId) async {}

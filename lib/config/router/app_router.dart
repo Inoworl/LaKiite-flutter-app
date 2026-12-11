@@ -139,10 +139,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: 'how-to-use',
-            builder: (context, state) => const LegalInfoPage(
-              title: '使い方',
-              urlPath: 'how-to-use',
-            ),
+            builder: (context, state) =>
+                const LegalInfoPage(title: '使い方', urlPath: 'how-to-use'),
           ),
           GoRoute(
             path: 'privacy-policy',
@@ -153,10 +151,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: 'terms-of-service',
-            builder: (context, state) => const LegalInfoPage(
-              title: '利用規約',
-              urlPath: 'terms-of-service',
-            ),
+            builder: (context, state) =>
+                const LegalInfoPage(title: '利用規約', urlPath: 'terms-of-service'),
           ),
         ],
       ),

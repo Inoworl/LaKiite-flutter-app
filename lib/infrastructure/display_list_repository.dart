@@ -30,8 +30,9 @@ class DisplayListRepository implements IDisplayListRepository {
   static List<DisplayList> sortByName(Iterable<DisplayList> displayLists) {
     final sortedDisplayLists = [...displayLists];
     sortedDisplayLists.sort((a, b) {
-      final nameComparison =
-          a.name.trim().toLowerCase().compareTo(b.name.trim().toLowerCase());
+      final nameComparison = a.name.trim().toLowerCase().compareTo(
+        b.name.trim().toLowerCase(),
+      );
       if (nameComparison != 0) {
         return nameComparison;
       }
@@ -104,9 +105,9 @@ class DisplayListRepository implements IDisplayListRepository {
 
   @override
   Future<void> updateDisplayList(DisplayList displayList) async {
-    await _collection(displayList.ownerId).doc(displayList.id).update(
-          _toFirestore(displayList.copyWith(updatedAt: DateTime.now())),
-        );
+    await _collection(displayList.ownerId)
+        .doc(displayList.id)
+        .update(_toFirestore(displayList.copyWith(updatedAt: DateTime.now())));
   }
 
   @override

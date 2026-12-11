@@ -6,8 +6,10 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:lakiite/infrastructure/admob_service.dart';
 
 // 各ウィジェットインスタンスごとに新しいBannerAdを作成するためのファミリープロバイダー
-final bannerAdProvider =
-    Provider.autoDispose.family<BannerAd, String>((ref, id) {
+final bannerAdProvider = Provider.autoDispose.family<BannerAd, String>((
+  ref,
+  id,
+) {
   final bannerAd = AdMobService.createBannerAd();
   bannerAd.load();
   ref.onDispose(() {
@@ -17,10 +19,7 @@ final bannerAdProvider =
 });
 
 class BannerAdWidget extends ConsumerWidget {
-  const BannerAdWidget({
-    super.key,
-    required this.uniqueId,
-  });
+  const BannerAdWidget({super.key, required this.uniqueId});
   // 一意のIDを追加
   final String uniqueId;
 

@@ -36,15 +36,16 @@ class _DisplayListEditPageState extends ConsumerState<DisplayListEditPage> {
   Future<void> _save() async {
     final name = _nameController.text.trim();
     if (name.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('リスト名を入力してください')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('リスト名を入力してください')));
       return;
     }
 
     setState(() => _isSaving = true);
     try {
-      await ref.read(displayListRepositoryProvider).updateDisplayList(
+      await ref
+          .read(displayListRepositoryProvider)
+          .updateDisplayList(
             widget.displayList.copyWith(
               name: name,
               colorKey: _selectedColorKey,
@@ -55,9 +56,8 @@ class _DisplayListEditPageState extends ConsumerState<DisplayListEditPage> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('表示用リストの更新に失敗しました: $e')),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('表示用リストの更新に失敗しました: $e')));
       }
     } finally {
       if (mounted) {
@@ -71,12 +71,7 @@ class _DisplayListEditPageState extends ConsumerState<DisplayListEditPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('表示用リストを編集'),
-        actions: [
-          ListEditSaveAction(
-            isSaving: _isSaving,
-            onSave: _save,
-          ),
-        ],
+        actions: [ListEditSaveAction(isSaving: _isSaving, onSave: _save)],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

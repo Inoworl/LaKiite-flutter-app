@@ -8,10 +8,7 @@ import '../../application/force_update/force_update_providers.dart';
 
 /// 強制アップデートが必要な場合に、通常操作をブロックするゲート。
 class ForceUpdateGate extends ConsumerWidget {
-  const ForceUpdateGate({
-    super.key,
-    required this.child,
-  });
+  const ForceUpdateGate({super.key, required this.child});
 
   final Widget child;
 
@@ -23,9 +20,7 @@ class ForceUpdateGate extends ConsumerWidget {
       children: [
         child,
         if (isForceUpdateRequired)
-          const Positioned.fill(
-            child: _ForceUpdateOverlay(),
-          ),
+          const Positioned.fill(child: _ForceUpdateOverlay()),
       ],
     );
   }
@@ -37,13 +32,15 @@ class _ForceUpdateOverlay extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(appUpdateSettingsStreamProvider).asData?.value;
-    final title =
-        settings?.title.trim().isNotEmpty == true ? settings!.title : 'アプリの更新';
+    final title = settings?.title.trim().isNotEmpty == true
+        ? settings!.title
+        : 'アプリの更新';
     final content = settings?.content.trim().isNotEmpty == true
         ? settings!.content
         : '最新バージョンのアプリがご利用可能です。ストアから最新バージョンをダウンロードしてください。';
-    final storeUrl =
-        Platform.isIOS ? settings?.appStoreUrl : settings?.googlePlayUrl;
+    final storeUrl = Platform.isIOS
+        ? settings?.appStoreUrl
+        : settings?.googlePlayUrl;
     final storeName = Platform.isIOS ? 'App Store' : 'Google Play';
 
     return ColoredBox(
@@ -80,8 +77,7 @@ class _ForceUpdateOverlay extends ConsumerWidget {
       return;
     }
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('ストアを開けませんでした')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('ストアを開けませんでした')));
   }
 }

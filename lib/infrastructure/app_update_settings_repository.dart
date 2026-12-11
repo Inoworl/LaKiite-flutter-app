@@ -5,9 +5,8 @@ import '../domain/interfaces/i_app_update_settings_repository.dart';
 
 /// Firestore からアプリ更新設定を読み取るリポジトリ。
 class AppUpdateSettingsRepository implements IAppUpdateSettingsRepository {
-  AppUpdateSettingsRepository({
-    FirebaseFirestore? firestore,
-  }) : _firestore = firestore ?? FirebaseFirestore.instance;
+  AppUpdateSettingsRepository({FirebaseFirestore? firestore})
+    : _firestore = firestore ?? FirebaseFirestore.instance;
 
   static const settingsCollection = 'settings';
   static const appVersionDocumentId = 'appVersion';
@@ -21,11 +20,11 @@ class AppUpdateSettingsRepository implements IAppUpdateSettingsRepository {
         .doc(appVersionDocumentId)
         .snapshots()
         .map((snapshot) {
-      final data = snapshot.data();
-      if (!snapshot.exists || data == null) {
-        return null;
-      }
-      return AppUpdateSettings.fromJson(data);
-    });
+          final data = snapshot.data();
+          if (!snapshot.exists || data == null) {
+            return null;
+          }
+          return AppUpdateSettings.fromJson(data);
+        });
   }
 }

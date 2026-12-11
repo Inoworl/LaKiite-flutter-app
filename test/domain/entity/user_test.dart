@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lakiite/domain/entity/user.dart';
 import 'package:lakiite/domain/value/user_id.dart';
+
 import '../../mock/base_mock.dart';
 
 void main() {
@@ -12,10 +13,7 @@ void main() {
         const name = 'テストユーザー';
 
         // Act
-        final user = UserModel.create(
-          id: id,
-          name: name,
-        );
+        final user = UserModel.create(id: id, name: name);
 
         // Assert
         expect(user.id, id);
@@ -59,7 +57,9 @@ void main() {
         expect(user1.searchId, isNotNull);
         expect(user2.searchId, isNotNull);
         expect(
-            user1.searchId, isNot(equals(user2.searchId))); // 異なるsearchIdが生成される
+          user1.searchId,
+          isNot(equals(user2.searchId)),
+        ); // 異なるsearchIdが生成される
         expect(user1.searchId.toString().length, 8); // 8文字のID
         expect(user2.searchId.toString().length, 8);
       });
@@ -144,8 +144,9 @@ void main() {
         const newDisplayName = '新しい表示名';
 
         // Act
-        final updatedUser =
-            originalUser.updateProfile(displayName: newDisplayName);
+        final updatedUser = originalUser.updateProfile(
+          displayName: newDisplayName,
+        );
 
         // Assert
         expect(updatedUser.displayName, newDisplayName);
@@ -196,8 +197,10 @@ void main() {
         expect(updatedUser.displayName, originalUser.displayName);
         expect(updatedUser.searchId, originalUser.searchId);
         expect(updatedUser.iconUrl, originalUser.iconUrl);
-        expect(updatedUser.publicProfile.shortBio,
-            originalUser.publicProfile.shortBio);
+        expect(
+          updatedUser.publicProfile.shortBio,
+          originalUser.publicProfile.shortBio,
+        );
       });
 
       test('イミュータブルであることを確認（元のオブジェクトは変更されない）', () {

@@ -41,13 +41,12 @@ class _SessionScopedSubtree extends StatelessWidget {
 }
 
 void main() {
-  testWidgets('userId を切り替えると subtree 配下の provider state がリセットされる',
-      (tester) async {
+  testWidgets('userId を切り替えると subtree 配下の provider state がリセットされる', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       const MaterialApp(
-        home: Scaffold(
-          body: _SessionScopedSubtree(userId: 'user-a'),
-        ),
+        home: Scaffold(body: _SessionScopedSubtree(userId: 'user-a')),
       ),
     );
 
@@ -59,9 +58,7 @@ void main() {
 
     await tester.pumpWidget(
       const MaterialApp(
-        home: Scaffold(
-          body: _SessionScopedSubtree(userId: 'user-b'),
-        ),
+        home: Scaffold(body: _SessionScopedSubtree(userId: 'user-b')),
       ),
     );
     await tester.pumpAndSettle();

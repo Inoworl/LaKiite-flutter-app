@@ -26,18 +26,16 @@ class ListMemberProfileTile extends ConsumerWidget {
           margin: const EdgeInsets.only(bottom: 8),
           child: ListTile(
             leading: CircleAvatar(
-              backgroundImage:
-                  member.iconUrl != null ? NetworkImage(member.iconUrl!) : null,
+              backgroundImage: member.iconUrl != null
+                  ? NetworkImage(member.iconUrl!)
+                  : null,
               child: member.iconUrl == null ? const Icon(Icons.person) : null,
             ),
             title: Text(member.displayName),
             subtitle: member.shortBio != null && member.shortBio!.isNotEmpty
                 ? Text(
                     member.shortBio!,
-                    style: TextStyle(
-                      color: Colors.grey[600],
-                      fontSize: 14,
-                    ),
+                    style: TextStyle(color: Colors.grey[600], fontSize: 14),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   )
@@ -105,10 +103,7 @@ class EditableListMemberProfileTile extends ConsumerWidget {
               subtitle: member.shortBio != null && member.shortBio!.isNotEmpty
                   ? Text(
                       member.shortBio!,
-                      style: TextStyle(
-                        color: Colors.grey[600],
-                        fontSize: 14,
-                      ),
+                      style: TextStyle(color: Colors.grey[600], fontSize: 14),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     )

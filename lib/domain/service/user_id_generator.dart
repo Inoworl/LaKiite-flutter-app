@@ -1,4 +1,5 @@
 import 'dart:math';
+
 import '../value/user_id.dart';
 
 /// ユーザー検索用IDを生成するユーティリティクラス

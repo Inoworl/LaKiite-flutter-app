@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../application/auth/auth_notifier.dart';
 import '../../application/auth/auth_state.dart';
 import '../../application/list/list_notifier.dart';
@@ -9,10 +10,7 @@ import 'list_providers.dart';
 
 /// リストメンバー追加ページ
 class ListMemberInvitePage extends ConsumerStatefulWidget {
-  const ListMemberInvitePage({
-    super.key,
-    required this.list,
-  });
+  const ListMemberInvitePage({super.key, required this.list});
   final UserList list;
 
   @override
@@ -30,9 +28,7 @@ class _ListMemberInvitePageState extends ConsumerState<ListMemberInvitePage> {
     return authStateAsync.when(
       data: (state) {
         if (state.status != AuthStatus.authenticated || state.user == null) {
-          return const Scaffold(
-            body: Center(child: Text('認証が必要です')),
-          );
+          return const Scaffold(body: Center(child: Text('認証が必要です')));
         }
 
         final friendsAsync = ref.watch(userFriendsStreamProvider);
@@ -43,9 +39,7 @@ class _ListMemberInvitePageState extends ConsumerState<ListMemberInvitePage> {
             .toSet();
 
         return Scaffold(
-          appBar: AppBar(
-            title: Text('${currentList.listName}にメンバーを追加'),
-          ),
+          appBar: AppBar(title: Text('${currentList.listName}にメンバーを追加')),
           body: friendsAsync.when(
             data: (friends) {
               return ListView.builder(
@@ -59,8 +53,9 @@ class _ListMemberInvitePageState extends ConsumerState<ListMemberInvitePage> {
 
                   return ListTile(
                     enabled: !isInList,
-                    tileColor:
-                        isInList ? Colors.grey.withValues(alpha: 0.1) : null,
+                    tileColor: isInList
+                        ? Colors.grey.withValues(alpha: 0.1)
+                        : null,
                     leading: CircleAvatar(
                       backgroundImage: friend.iconUrl != null
                           ? NetworkImage(friend.iconUrl!)
@@ -72,16 +67,16 @@ class _ListMemberInvitePageState extends ConsumerState<ListMemberInvitePage> {
                     title: Text(friend.displayName),
                     subtitle:
                         friend.shortBio != null && friend.shortBio!.isNotEmpty
-                            ? Text(
-                                friend.shortBio!,
-                                style: TextStyle(
-                                  color: Colors.grey[600],
-                                  fontSize: 14,
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              )
-                            : null,
+                        ? Text(
+                            friend.shortBio!,
+                            style: TextStyle(
+                              color: Colors.grey[600],
+                              fontSize: 14,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          )
+                        : null,
                     trailing: Checkbox(
                       value: isSelected,
                       onChanged: isInList
@@ -112,9 +107,7 @@ class _ListMemberInvitePageState extends ConsumerState<ListMemberInvitePage> {
               );
             },
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (error, stack) => Center(
-              child: Text('エラーが発生しました: $error'),
-            ),
+            error: (error, stack) => Center(child: Text('エラーが発生しました: $error')),
           ),
           bottomNavigationBar: SafeArea(
             child: Padding(
@@ -131,10 +124,7 @@ class _ListMemberInvitePageState extends ConsumerState<ListMemberInvitePage> {
                             // リストにメンバーを追加
                             await ref
                                 .read(listNotifierProvider.notifier)
-                                .addMember(
-                                  currentList.id,
-                                  friendId,
-                                );
+                                .addMember(currentList.id, friendId);
                           }
                           if (mounted) {
                             navigator.pop();
@@ -153,12 +143,10 @@ class _ListMemberInvitePageState extends ConsumerState<ListMemberInvitePage> {
           ),
         );
       },
-      loading: () => const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      ),
-      error: (error, stack) => Scaffold(
-        body: Center(child: Text('エラーが発生しました: $error')),
-      ),
+      loading: () =>
+          const Scaffold(body: Center(child: CircularProgressIndicator())),
+      error: (error, stack) =>
+          Scaffold(body: Center(child: Text('エラーが発生しました: $error'))),
     );
   }
 }

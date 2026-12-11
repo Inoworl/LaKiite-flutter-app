@@ -1,4 +1,5 @@
 import 'package:firebase_core/firebase_core.dart';
+
 import '../firebase_options.dart';
 
 /// アプリケーションの環境設定を管理するクラス
@@ -49,15 +50,18 @@ class AppConfig {
     String friendInviteLinkUrl;
 
     // 環境変数からFirebaseOptionsクラス名を取得（検証用）
-    const firebaseOptionsClass =
-        String.fromEnvironment('FIREBASE_OPTIONS_CLASS');
+    const firebaseOptionsClass = String.fromEnvironment(
+      'FIREBASE_OPTIONS_CLASS',
+    );
 
     // 環境変数からアプリ名を取得
     appName = const String.fromEnvironment('APP_NAME', defaultValue: 'LaKiite');
 
     // テスト環境の場合はダミーのFirebaseOptionsを使用
-    const isTestEnvironment =
-        bool.fromEnvironment('FLUTTER_TEST', defaultValue: false);
+    const isTestEnvironment = bool.fromEnvironment(
+      'FLUTTER_TEST',
+      defaultValue: false,
+    );
 
     if (isTestEnvironment) {
       options = const FirebaseOptions(
@@ -78,31 +82,29 @@ class AppConfig {
 
         if (environment == Environment.production) {
           // 本番環境
-          pushNotificationUrl =
-              'https://asia-northeast1-lakiite-flutter-app-prod.cloudfunctions.net/sendNotification';
-          friendInviteLinkUrl =
-              'https://asia-northeast1-lakiite-flutter-app-prod.cloudfunctions.net/createFriendInviteLink';
+          pushNotificationUrl = 'https://asia-northeast1-lakiite-flutter-app-prod.cloudfunctions.net/sendNotification';
+          friendInviteLinkUrl = 'https://asia-northeast1-lakiite-flutter-app-prod.cloudfunctions.net/createFriendInviteLink';
 
           // 検証: FIREBASE_OPTIONS_CLASSが一致しているか確認（後方互換性のため）
           if (firebaseOptionsClass.isNotEmpty &&
               firebaseOptionsClass != 'DefaultFirebaseOptions' &&
               firebaseOptionsClass != 'ProdFirebaseOptions') {
             throw Exception(
-                '環境の不整合: environment=production だが FIREBASE_OPTIONS_CLASS=$firebaseOptionsClass');
+              '環境の不整合: environment=production だが FIREBASE_OPTIONS_CLASS=$firebaseOptionsClass',
+            );
           }
         } else {
           // 開発環境
-          pushNotificationUrl =
-              'https://asia-northeast1-lakiite-flutter-app-dev.cloudfunctions.net/sendNotification';
-          friendInviteLinkUrl =
-              'https://asia-northeast1-lakiite-flutter-app-dev.cloudfunctions.net/createFriendInviteLink';
+          pushNotificationUrl = 'https://asia-northeast1-lakiite-flutter-app-dev.cloudfunctions.net/sendNotification';
+          friendInviteLinkUrl = 'https://asia-northeast1-lakiite-flutter-app-dev.cloudfunctions.net/createFriendInviteLink';
 
           // 検証: FIREBASE_OPTIONS_CLASSが一致しているか確認（後方互換性のため）
           if (firebaseOptionsClass.isNotEmpty &&
               firebaseOptionsClass != 'DefaultFirebaseOptions' &&
               firebaseOptionsClass != 'DevFirebaseOptions') {
             throw Exception(
-                '環境の不整合: environment=development だが FIREBASE_OPTIONS_CLASS=$firebaseOptionsClass');
+              '環境の不整合: environment=development だが FIREBASE_OPTIONS_CLASS=$firebaseOptionsClass',
+            );
           }
         }
       } catch (e) {

@@ -12,10 +12,10 @@ void main() {
         commentCount: 3,
       );
 
-      expect(
-        cache.getInteractionCounts('schedule-1'),
-        (reactionCount: 2, commentCount: 3),
-      );
+      expect(cache.getInteractionCounts('schedule-1'), (
+        reactionCount: 2,
+        commentCount: 3,
+      ));
     });
 
     test('invalidateScheduleはinteraction countを破棄する', () {

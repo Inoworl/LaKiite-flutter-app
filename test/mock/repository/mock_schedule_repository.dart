@@ -1,5 +1,6 @@
 import 'package:lakiite/domain/interfaces/i_schedule_repository.dart';
 import 'package:lakiite/domain/entity/schedule.dart';
+
 import '../base_mock.dart';
 
 class MockScheduleRepository extends BaseMock implements IScheduleRepository {
@@ -116,7 +117,9 @@ class MockScheduleRepository extends BaseMock implements IScheduleRepository {
 
   @override
   Stream<List<Schedule>> watchUserSchedulesForMonth(
-      String userId, DateTime displayMonth) {
+    String userId,
+    DateTime displayMonth,
+  ) {
     return Stream.periodic(const Duration(milliseconds: 100), (_) {
       return _schedules.where((s) {
         return s.ownerId == userId &&

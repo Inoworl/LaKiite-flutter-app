@@ -23,8 +23,9 @@ final imageCropperServiceProvider = Provider<IImageCropperService>((ref) {
   return FlutterImageCropperService();
 });
 
-final friendInviteLinkServiceProvider =
-    Provider<IFriendInviteLinkService>((ref) {
+final friendInviteLinkServiceProvider = Provider<IFriendInviteLinkService>((
+  ref,
+) {
   final httpClient = http.Client();
   ref.onDispose(httpClient.close);
   return FriendInviteLinkService.fromAppConfig(httpClient: httpClient);

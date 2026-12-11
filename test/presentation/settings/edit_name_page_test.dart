@@ -38,20 +38,22 @@ void main() {
 
     expect(find.text('名前の設定'), findsOneWidget);
     expect(
-        find.byKey(const Key('edit-name-bottom-save-button')), findsOneWidget);
+      find.byKey(const Key('edit-name-bottom-save-button')),
+      findsOneWidget,
+    );
   });
 }
 
 class _StubMyPageViewModel extends MyPageViewModel {
   _StubMyPageViewModel(UserModel user, Ref ref)
-      : super(
-          MockUserRepository(),
-          MockScheduleRepository(),
-          _FakeStorageService(),
-          _FakeImageProcessorService(),
-          _FakeImageCropperService(),
-          ref,
-        ) {
+    : super(
+        MockUserRepository(),
+        MockScheduleRepository(),
+        _FakeStorageService(),
+        _FakeImageProcessorService(),
+        _FakeImageCropperService(),
+        ref,
+      ) {
     state = AsyncValue.data(user);
   }
 

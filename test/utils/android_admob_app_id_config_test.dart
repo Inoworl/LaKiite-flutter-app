@@ -7,9 +7,7 @@ void main() {
   const manifestPath = 'android/app/src/main/AndroidManifest.xml';
   const buildGradlePath = 'android/app/build.gradle';
 
-  test(
-      'AndroidManifest resolves Google Mobile Ads app id from flavor placeholders',
-      () {
+  test('AndroidManifest resolves Google Mobile Ads app id from flavor placeholders', () {
     final manifest = File(manifestPath).readAsStringSync();
 
     expect(manifest, contains('com.google.android.gms.ads.APPLICATION_ID'));
@@ -17,8 +15,7 @@ void main() {
     expect(
       manifest,
       isNot(contains('ca-app-pub-3940256099942544~3347511713')),
-      reason:
-          'AndroidManifest.xml must not hard-code the development AdMob app id.',
+      reason: 'AndroidManifest.xml must not hard-code the development AdMob app id.',
     );
     expect(
       manifest,
@@ -42,8 +39,7 @@ void main() {
       expect(
         manifest,
         isNot(contains(permission)),
-        reason:
-            'Use Android Photo Picker for user-selected media instead of broad storage access.',
+        reason: 'Use Android Photo Picker for user-selected media instead of broad storage access.',
       );
     }
   });
@@ -68,18 +64,15 @@ Map<String, dynamic> _readDartDefine(String path) {
 }
 
 String _extractFlavorAdMobAppId(String buildGradle, String flavor) {
-  final flavorBlock = RegExp(
-    '$flavor \\{(?<settings>[\\s\\S]*?)\\n        \\}',
-  ).firstMatch(buildGradle);
+  final flavorBlock = RegExp('$flavor \\{(?<settings>[\\s\\S]*?)\\n        \\}')
+      .firstMatch(buildGradle);
 
   if (flavorBlock == null) {
     fail('Missing Android flavor block: $flavor');
   }
 
   final settings = flavorBlock.namedGroup('settings')!;
-  final appId = RegExp(
-    r'adMobApplicationId:\s*"([^"]+)"',
-  ).firstMatch(settings);
+  final appId = RegExp(r'adMobApplicationId:\s*"([^"]+)"').firstMatch(settings);
 
   if (appId == null) {
     fail('Missing adMobApplicationId for Android flavor: $flavor');

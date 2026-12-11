@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:math' as math;
+
 import 'package:image/image.dart' as img;
 
 void main() async {
@@ -76,8 +77,11 @@ img.Image addDevBanner(img.Image base) {
       // 画像内の座標のみ描画
       if (pixelX >= 0 && pixelX < size && pixelY >= 0 && pixelY < size) {
         // えんじ色のバナーを描画
-        result.setPixel(pixelX, pixelY,
-            img.ColorRgba8(burgundyR, burgundyG, burgundyB, 255));
+        result.setPixel(
+          pixelX,
+          pixelY,
+          img.ColorRgba8(burgundyR, burgundyG, burgundyB, 255),
+        );
       }
     }
   }
@@ -89,8 +93,15 @@ img.Image addDevBanner(img.Image base) {
 }
 
 // DEVテキストを描画する
-void drawDevText(img.Image image, int centerX, int centerY, double angle,
-    int bannerWidth, int bannerHeight, int imageSize) {
+void drawDevText(
+  img.Image image,
+  int centerX,
+  int centerY,
+  double angle,
+  int bannerWidth,
+  int bannerHeight,
+  int imageSize,
+) {
   // DEVの文字をドット絵で表現（マニュアルでフォントを定義）
   final List<List<bool>> letterD = [
     [true, true, true, false],
@@ -164,7 +175,10 @@ void drawDevText(img.Image image, int centerX, int centerY, double angle,
                   pixelY >= 0 &&
                   pixelY < image.height) {
                 image.setPixel(
-                    pixelX, pixelY, img.ColorRgba8(255, 255, 255, 255));
+                  pixelX,
+                  pixelY,
+                  img.ColorRgba8(255, 255, 255, 255),
+                );
               }
             }
           }

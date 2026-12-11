@@ -31,17 +31,14 @@ void main() {
     testWidgets('Native初期Deep Linkを友達検索遷移へ流す', (tester) async {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(nativeDeepLinkChannel, (call) async {
-        if (call.method == 'getInitialDeepLink') {
-          return 'https://lakiitedev.airbridge.io/friend/search?searchId=Pj5I7M58';
-        }
-        return null;
-      });
+            if (call.method == 'getInitialDeepLink') {
+              return 'https://lakiitedev.airbridge.io/friend/search?searchId=Pj5I7M58';
+            }
+            return null;
+          });
 
       await tester.pumpWidget(
-        MaterialApp(
-          navigatorKey: navigatorKey,
-          home: const Text('home'),
-        ),
+        MaterialApp(navigatorKey: navigatorKey, home: const Text('home')),
       );
 
       AirbridgeDeepLinkService(
@@ -60,17 +57,14 @@ void main() {
     testWidgets('Nativeから通知されたDeep Linkを友達検索遷移へ流す', (tester) async {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(nativeDeepLinkChannel, (call) async {
-        if (call.method == 'getInitialDeepLink') {
-          return null;
-        }
-        return null;
-      });
+            if (call.method == 'getInitialDeepLink') {
+              return null;
+            }
+            return null;
+          });
 
       await tester.pumpWidget(
-        MaterialApp(
-          navigatorKey: navigatorKey,
-          home: const Text('home'),
-        ),
+        MaterialApp(navigatorKey: navigatorKey, home: const Text('home')),
       );
 
       AirbridgeDeepLinkService(
@@ -88,10 +82,10 @@ void main() {
       );
       await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .handlePlatformMessage(
-        nativeDeepLinkChannel.name,
-        encodedCall,
-        (ByteData? data) {},
-      );
+            nativeDeepLinkChannel.name,
+            encodedCall,
+            (ByteData? data) {},
+          );
 
       await navigationService.markNavigationReady();
       await tester.pumpAndSettle();

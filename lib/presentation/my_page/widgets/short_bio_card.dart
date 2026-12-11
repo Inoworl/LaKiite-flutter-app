@@ -4,10 +4,7 @@ import 'package:flutter/material.dart';
 ///
 /// [shortBio] 表示する一言コメント
 class ShortBioCard extends StatelessWidget {
-  const ShortBioCard({
-    super.key,
-    this.shortBio,
-  });
+  const ShortBioCard({super.key, this.shortBio});
   final String? shortBio;
 
   @override
@@ -25,10 +22,7 @@ class ShortBioCard extends StatelessWidget {
       );
     } else {
       displayText = shortBio!.trim();
-      textStyle = TextStyle(
-        fontSize: 16,
-        color: Colors.grey[800],
-      );
+      textStyle = TextStyle(fontSize: 16, color: Colors.grey[800]);
     }
 
     return Card(
@@ -44,10 +38,7 @@ class ShortBioCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
           color: Colors.white,
         ),
-        child: Text(
-          displayText,
-          style: textStyle,
-        ),
+        child: Text(displayText, style: textStyle),
       ),
     );
   }

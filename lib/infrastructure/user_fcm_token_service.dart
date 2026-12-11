@@ -1,18 +1,17 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
+
 import '../infrastructure/firebase/push_notification_service.dart';
 import '../utils/logger.dart';
 import '../utils/notification_token_log_formatter.dart';
 
 /// ユーザーのFCMトークンを管理するサービスクラス
 class UserFcmTokenService {
-  UserFcmTokenService({
-    FirebaseFirestore? firestore,
-    FirebaseAuth? auth,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _auth = auth ?? FirebaseAuth.instance,
-        _pushNotificationService = PushNotificationService.instance;
+  UserFcmTokenService({FirebaseFirestore? firestore, FirebaseAuth? auth})
+    : _firestore = firestore ?? FirebaseFirestore.instance,
+      _auth = auth ?? FirebaseAuth.instance,
+      _pushNotificationService = PushNotificationService.instance;
   final FirebaseFirestore _firestore;
   final FirebaseAuth _auth;
   final PushNotificationService _pushNotificationService;
@@ -35,7 +34,8 @@ class UserFcmTokenService {
       }
 
       AppLogger.debug(
-          'FCMトークン更新: ユーザーID=${user.uid}, トークン=${maskNotificationToken(token)}');
+        'FCMトークン更新: ユーザーID=${user.uid}, トークン=${maskNotificationToken(token)}',
+      );
 
       // ZENと同じく、複数端末のトークンを配列で保持する。
       // 単一fcmTokenフィールドは使わず、iOS/Androidや複数端末の上書きを避ける。
@@ -98,7 +98,8 @@ class UserFcmTokenService {
             AppLogger.error('FCMトークン削除エラー: ネットワーク接続の問題 - ${e.message}');
           } else {
             AppLogger.error(
-                'FCMトークン削除エラー: Firebase例外 - ${e.code}: ${e.message}');
+              'FCMトークン削除エラー: Firebase例外 - ${e.code}: ${e.message}',
+            );
           }
         } else {
           AppLogger.error('FCMトークン削除エラー: $e');
@@ -149,7 +150,8 @@ class UserFcmTokenService {
 
       final tokens = extractFcmTokens(doc.data());
       AppLogger.debug(
-          'FCMトークン一覧取得: ${tokens.length}件 (${tokens.map(maskNotificationToken).join(', ')})');
+        'FCMトークン一覧取得: ${tokens.length}件 (${tokens.map(maskNotificationToken).join(', ')})',
+      );
       return tokens;
     } catch (e, stack) {
       AppLogger.error('FCMトークン一覧取得エラー: $e');

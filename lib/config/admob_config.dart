@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import '../utils/logger.dart';
 
 /// AdMob設定を管理するクラス
@@ -44,8 +45,8 @@ class AdMobConfig {
     // テスト環境かどうかを確認
     const isTestEnvironment =
         bool.fromEnvironment('FLUTTER_TEST', defaultValue: false) ||
-            bool.fromEnvironment('TEST_MODE', defaultValue: false) ||
-            bool.fromEnvironment('USE_FIREBASE_EMULATOR', defaultValue: false);
+        bool.fromEnvironment('TEST_MODE', defaultValue: false) ||
+        bool.fromEnvironment('USE_FIREBASE_EMULATOR', defaultValue: false);
 
     if (isTestEnvironment || forceTestMode) {
       // テスト環境ではダミー値を設定

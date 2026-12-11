@@ -63,8 +63,9 @@ class ScheduleItem extends ConsumerWidget {
         FutureBuilder<UserModel?>(
           future: ref.read(userRepositoryProvider).getUser(schedule.ownerId),
           builder: (context, snapshot) {
-            final ownerName =
-                snapshot.hasData ? snapshot.data!.displayName : '読み込み中...';
+            final ownerName = snapshot.hasData
+                ? snapshot.data!.displayName
+                : '読み込み中...';
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -83,9 +84,9 @@ class ScheduleItem extends ConsumerWidget {
                       child: Text(
                         schedule.isAllDay
                             ? '${DateFormat('yyyy/MM/dd').format(schedule.startDateTime)} - '
-                                '${DateFormat('yyyy/MM/dd').format(schedule.endDateTime)} 終日（時間未定など）'
+                                  '${DateFormat('yyyy/MM/dd').format(schedule.endDateTime)} 終日（時間未定など）'
                             : '${DateFormat('yyyy/MM/dd HH:mm').format(schedule.startDateTime)} - '
-                                '${DateFormat('yyyy/MM/dd HH:mm').format(schedule.endDateTime)}',
+                                  '${DateFormat('yyyy/MM/dd HH:mm').format(schedule.endDateTime)}',
                         style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                       ),
                     ),

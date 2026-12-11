@@ -1,10 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../application/auth/auth_notifier.dart';
 
 final loginViewModelProvider =
     StateNotifierProvider<LoginViewModel, AsyncValue<void>>(
-  (ref) => LoginViewModel(ref),
-);
+      (ref) => LoginViewModel(ref),
+    );
 
 class LoginViewModel extends StateNotifier<AsyncValue<void>> {
   LoginViewModel(this.ref) : super(const AsyncData(null));

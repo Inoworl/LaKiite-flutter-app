@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:typed_data';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
+
 import '../domain/entity/user.dart';
 import '../domain/interfaces/i_user_repository.dart';
 import '../domain/value/user_id.dart';
@@ -9,8 +11,8 @@ import '../utils/logger.dart';
 
 class UserRepository implements IUserRepository {
   UserRepository()
-      : _firestore = FirebaseFirestore.instance,
-        _storage = FirebaseStorage.instance;
+    : _firestore = FirebaseFirestore.instance,
+      _storage = FirebaseStorage.instance;
   final FirebaseFirestore _firestore;
   final FirebaseStorage _storage;
 
@@ -139,18 +141,16 @@ class UserRepository implements IUserRepository {
         if (docSnapshot.exists) {
           throw Exception('ユーザーデータが既に存在します');
         }
-        final reservationSnapshot =
-            await transaction.get(searchIdReservationRef);
+        final reservationSnapshot = await transaction.get(
+          searchIdReservationRef,
+        );
         if (reservationSnapshot.exists) {
           throw Exception('このsearchIdは既に使用されています');
         }
 
         transaction.set(
           searchIdReservationRef,
-          _toSearchIdReservation(
-            ownerUid: user.id,
-            searchId: user.searchId,
-          ),
+          _toSearchIdReservation(ownerUid: user.id, searchId: user.searchId),
         );
 
         // 公開情報を親ドキュメントに保存
@@ -187,17 +187,15 @@ class UserRepository implements IUserRepository {
             currentUserSnapshot.data()?['searchId'] as String?;
         if (currentSearchId != user.searchId.value) {
           final searchIdReservationRef = _searchIdReservationRef(user.searchId);
-          final reservationSnapshot =
-              await transaction.get(searchIdReservationRef);
+          final reservationSnapshot = await transaction.get(
+            searchIdReservationRef,
+          );
           if (reservationSnapshot.exists) {
             throw Exception('このsearchIdは既に使用されています');
           }
           transaction.set(
             searchIdReservationRef,
-            _toSearchIdReservation(
-              ownerUid: user.id,
-              searchId: user.searchId,
-            ),
+            _toSearchIdReservation(ownerUid: user.id, searchId: user.searchId),
           );
         }
 
@@ -374,16 +372,16 @@ class UserRepository implements IUserRepository {
         .doc('profile')
         .snapshots()
         .map((doc) {
-      if (!doc.exists) return null;
-      final data = doc.data()!;
-      data['lists'] = data['lists'] ?? [];
-      final privateModel = PrivateUserModel.fromJson(data);
+          if (!doc.exists) return null;
+          final data = doc.data()!;
+          data['lists'] = data['lists'] ?? [];
+          final privateModel = PrivateUserModel.fromJson(data);
 
-      // キャッシュを更新
-      _privateProfileCache[id] = privateModel;
+          // キャッシュを更新
+          _privateProfileCache[id] = privateModel;
 
-      return privateModel;
-    });
+          return privateModel;
+        });
   }
 
   @override

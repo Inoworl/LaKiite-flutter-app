@@ -67,12 +67,15 @@ void main() {
           }),
           di.userRepositoryProvider.overrideWithValue(userRepository),
           di.scheduleRepositoryProvider.overrideWithValue(scheduleRepository),
-          di.friendListRepositoryProvider
-              .overrideWithValue(friendListRepository),
-          di.scheduleInteractionRepositoryProvider
-              .overrideWithValue(scheduleInteractionRepository),
-          notification_app.notificationRepositoryProvider
-              .overrideWithValue(notificationRepository),
+          di.friendListRepositoryProvider.overrideWithValue(
+            friendListRepository,
+          ),
+          di.scheduleInteractionRepositoryProvider.overrideWithValue(
+            scheduleInteractionRepository,
+          ),
+          notification_app.notificationRepositoryProvider.overrideWithValue(
+            notificationRepository,
+          ),
           notification_app.pushNotificationSenderProvider.overrideWithValue(
             PushNotificationSender(
               cloudFunctionUrl: 'https://example.test/push',
@@ -80,8 +83,9 @@ void main() {
             ),
           ),
           storageServiceProvider.overrideWithValue(storageService),
-          imageProcessorServiceProvider
-              .overrideWithValue(imageProcessorService),
+          imageProcessorServiceProvider.overrideWithValue(
+            imageProcessorService,
+          ),
           imageCropperServiceProvider.overrideWithValue(imageCropperService),
           imagePickerServiceProvider.overrideWithValue(imagePickerService),
         ],
@@ -116,7 +120,9 @@ void main() {
     test('新規作成すると表示名がユーザー情報へ反映される', () async {
       userRepository.addTestUser(BaseMock.createTestUser());
 
-      await container.read(auth_app.authNotifierProvider.notifier).signUp(
+      await container
+          .read(auth_app.authNotifierProvider.notifier)
+          .signUp(
             'new-user@example.com',
             'password123',
             '登録名',
@@ -167,8 +173,9 @@ void main() {
           .read(notification_app.notificationNotifierProvider.notifier)
           .acceptNotification('friend-request-id');
 
-      final accepted =
-          await notificationRepository.getNotification('friend-request-id');
+      final accepted = await notificationRepository.getNotification(
+        'friend-request-id',
+      );
 
       expect(accepted?.status, NotificationStatus.accepted);
       expect(accepted?.isRead, isTrue);
@@ -193,8 +200,9 @@ void main() {
           .read(notification_app.notificationNotifierProvider.notifier)
           .acceptNotification('deleted-sender-request-id');
 
-      final accepted = await notificationRepository
-          .getNotification('deleted-sender-request-id');
+      final accepted = await notificationRepository.getNotification(
+        'deleted-sender-request-id',
+      );
 
       expect(accepted?.status, NotificationStatus.accepted);
       expect(accepted?.isRead, isTrue);
@@ -206,16 +214,18 @@ void main() {
       userRepository.addTestUser(owner);
 
       final start = DateTime(2026, 6, 1, 10);
-      await container.read(scheduleNotifierProvider.notifier).createSchedule(
-        title: 'ランチ',
-        description: '友達とランチ',
-        location: '渋谷',
-        startDateTime: start,
-        endDateTime: start.add(const Duration(hours: 1)),
-        ownerId: owner.id,
-        sharedLists: const [],
-        visibleTo: const [],
-      );
+      await container
+          .read(scheduleNotifierProvider.notifier)
+          .createSchedule(
+            title: 'ランチ',
+            description: '友達とランチ',
+            location: '渋谷',
+            startDateTime: start,
+            endDateTime: start.add(const Duration(hours: 1)),
+            ownerId: owner.id,
+            sharedLists: const [],
+            visibleTo: const [],
+          );
 
       final schedules = await scheduleRepository.getUserSchedules(owner.id);
 

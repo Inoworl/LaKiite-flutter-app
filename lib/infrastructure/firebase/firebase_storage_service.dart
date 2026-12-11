@@ -1,15 +1,15 @@
 import 'dart:io';
+
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+
 import '../../domain/interfaces/i_storage_service.dart';
 import '../../utils/logger.dart';
 
 class FirebaseStorageService implements IStorageService {
-  FirebaseStorageService({
-    FirebaseStorage? storage,
-    FirebaseAuth? auth,
-  })  : _storage = storage ?? FirebaseStorage.instance,
-        _auth = auth ?? FirebaseAuth.instance;
+  FirebaseStorageService({FirebaseStorage? storage, FirebaseAuth? auth})
+    : _storage = storage ?? FirebaseStorage.instance,
+      _auth = auth ?? FirebaseAuth.instance;
   final FirebaseStorage _storage;
   final FirebaseAuth _auth;
 
@@ -33,7 +33,8 @@ class FirebaseStorageService implements IStorageService {
       }
       AppLogger.debug('FirebaseStorage: 認証済みユーザー - ${user.uid}');
       AppLogger.debug(
-          'FirebaseStorage: ユーザートークン有効期限 - ${user.metadata.lastSignInTime}');
+        'FirebaseStorage: ユーザートークン有効期限 - ${user.metadata.lastSignInTime}',
+      );
 
       AppLogger.debug('FirebaseStorage: アップロード開始 - パス: $path');
 
@@ -85,7 +86,8 @@ class FirebaseStorageService implements IStorageService {
         uploadTask.snapshotEvents.listen(
           (TaskSnapshot snapshot) {
             AppLogger.debug(
-                'FirebaseStorage: アップロード進行状況 - ${snapshot.bytesTransferred}/${snapshot.totalBytes} bytes');
+              'FirebaseStorage: アップロード進行状況 - ${snapshot.bytesTransferred}/${snapshot.totalBytes} bytes',
+            );
             AppLogger.debug('FirebaseStorage: アップロード状態 - ${snapshot.state}');
           },
           onError: (error) {
@@ -119,8 +121,11 @@ class FirebaseStorageService implements IStorageService {
           throw Exception('アップロードが完了しましたが、状態が不正です');
         }
       } catch (e) {
-        AppLogger.error('FirebaseStorage: アップロード処理エラー', e,
-            e is FirebaseException ? e.stackTrace : StackTrace.current);
+        AppLogger.error(
+          'FirebaseStorage: アップロード処理エラー',
+          e,
+          e is FirebaseException ? e.stackTrace : StackTrace.current,
+        );
         if (e is FirebaseException) {
           throw Exception('ファイルのアップロードに失敗しました: ${e.code}');
         }

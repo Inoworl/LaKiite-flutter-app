@@ -1,7 +1,9 @@
 import 'dart:async';
+
 import 'package:lakiite/domain/interfaces/i_auth_repository.dart';
 import 'package:lakiite/domain/entity/user.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+
 import '../base_mock.dart';
 
 class MockAuthRepository extends BaseMock implements IAuthRepository {
@@ -68,10 +70,7 @@ class MockAuthRepository extends BaseMock implements IAuthRepository {
 
     // 基本的なバリデーション
     if (!email.contains('@')) {
-      throw FirebaseAuthException(
-        code: 'invalid-email',
-        message: '無効なメールアドレス',
-      );
+      throw FirebaseAuthException(code: 'invalid-email', message: '無効なメールアドレス');
     }
 
     if (password.length < 6) {
@@ -103,10 +102,7 @@ class MockAuthRepository extends BaseMock implements IAuthRepository {
 
     // 基本的なバリデーション
     if (!email.contains('@')) {
-      throw FirebaseAuthException(
-        code: 'invalid-email',
-        message: '無効なメールアドレス',
-      );
+      throw FirebaseAuthException(code: 'invalid-email', message: '無効なメールアドレス');
     }
 
     if (password.length < 6) {
@@ -120,10 +116,7 @@ class MockAuthRepository extends BaseMock implements IAuthRepository {
       throw ArgumentError('名前を入力してください');
     }
 
-    _currentUser = BaseMock.createTestUser(
-      name: name,
-      displayName: name,
-    );
+    _currentUser = BaseMock.createTestUser(name: name, displayName: name);
     _authStateController.add(_currentUser);
     return _currentUser;
   }

@@ -23,9 +23,9 @@ void main() {
         for (final testCase in testCases) {
           // DateTime.nowをモックできないため、差分を計算してテスト
           final now = DateTime.now();
-          final targetTime = now.subtract(Duration(
-            seconds: baseTime.difference(testCase).inSeconds,
-          ));
+          final targetTime = now.subtract(
+            Duration(seconds: baseTime.difference(testCase).inSeconds),
+          );
 
           final result = DateFormatter.formatRelativeTime(targetTime);
           expect(result, 'たった今');
@@ -215,7 +215,9 @@ void main() {
         // Arrange
         final now = DateTime.now();
         final testDates = List.generate(
-            1000, (index) => now.subtract(Duration(minutes: index)));
+          1000,
+          (index) => now.subtract(Duration(minutes: index)),
+        );
 
         // Act
         final stopwatch = Stopwatch()..start();

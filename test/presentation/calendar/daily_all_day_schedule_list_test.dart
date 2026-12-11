@@ -55,8 +55,9 @@ void main() {
     final plusOneText = tester.widget<Text>(find.text('+1'));
     expect(plusOneText.style?.fontSize, 16.8);
 
-    final listRight =
-        tester.getTopRight(find.byType(DailyAllDayScheduleList)).dx;
+    final listRight = tester
+        .getTopRight(find.byType(DailyAllDayScheduleList))
+        .dx;
     final plusOneRight = tester.getTopRight(find.text('+1')).dx;
     expect(listRight - plusOneRight, lessThan(20));
 
@@ -103,8 +104,9 @@ void main() {
 
     final firstTop = tester.getTopLeft(find.text('1件目')).dy;
     final secondTop = tester.getTopLeft(find.text('2件目')).dy;
-    final listBottom =
-        tester.getBottomLeft(find.byType(DailyAllDayScheduleList)).dy;
+    final listBottom = tester
+        .getBottomLeft(find.byType(DailyAllDayScheduleList))
+        .dy;
 
     expect(secondTop - firstTop, greaterThan(0));
     expect(listBottom - secondTop, lessThan(48));

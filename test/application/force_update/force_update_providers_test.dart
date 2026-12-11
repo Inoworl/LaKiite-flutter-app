@@ -61,10 +61,7 @@ void main() {
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
       final container = _createContainer(
         currentVersion: '1.0.0',
-        settings: _settings(
-          forceUpdate: false,
-          iOSMinRequiredVersion: '2.0.0',
-        ),
+        settings: _settings(forceUpdate: false, iOSMinRequiredVersion: '2.0.0'),
       );
       addTearDown(container.dispose);
 

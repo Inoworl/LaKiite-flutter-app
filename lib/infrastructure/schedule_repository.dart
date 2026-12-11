@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+
 import '../domain/entity/list.dart';
 import '../domain/entity/schedule.dart';
 import '../domain/interfaces/i_schedule_access_grant_repository.dart';
@@ -17,10 +18,10 @@ class ScheduleRepository
     FirebaseFirestore? firestore,
     FirebaseAuth? auth,
     ScheduleEncryptionService? encryptionService,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _auth = auth ?? FirebaseAuth.instance,
-        _encryptionService = encryptionService ??
-            ScheduleEncryptionService(firestore: firestore);
+  }) : _firestore = firestore ?? FirebaseFirestore.instance,
+       _auth = auth ?? FirebaseAuth.instance,
+       _encryptionService =
+           encryptionService ?? ScheduleEncryptionService(firestore: firestore);
 
   final FirebaseFirestore _firestore;
   final FirebaseAuth _auth;
@@ -81,8 +82,9 @@ class ScheduleRepository
         decryptedDetails: decryptedDetails,
       );
 
-      final (reactionCount, commentCount) =
-          await _fetchInteractionCounts(doc.reference);
+      final (reactionCount, commentCount) = await _fetchInteractionCounts(
+        doc.reference,
+      );
 
       return schedule.copyWith(
         reactionCount: reactionCount,
@@ -130,13 +132,13 @@ class ScheduleRepository
         .orderBy('startDateTime', descending: false)
         .get(const GetOptions(source: Source.cache))
         .catchError((error) async {
-      // キャッシュが利用できない場合はサーバーから取得
-      return await _firestore
-          .collection('schedules')
-          .where('sharedLists', arrayContains: listId)
-          .orderBy('startDateTime', descending: false)
-          .get();
-    });
+          // キャッシュが利用できない場合はサーバーから取得
+          return await _firestore
+              .collection('schedules')
+              .where('sharedLists', arrayContains: listId)
+              .orderBy('startDateTime', descending: false)
+              .get();
+        });
 
     final schedules = await Future.wait(
       snapshot.docs.map((doc) => _enrichScheduleIfDisplayable(doc)),
@@ -163,14 +165,14 @@ class ScheduleRepository
         .orderBy('startDateTime', descending: false)
         .get(const GetOptions(source: Source.cache))
         .catchError((error) async {
-      // キャッシュが利用できない場合はサーバーから取得
-      return await _firestore
-          .collection('schedules')
-          .where('visibleTo', arrayContains: userId)
-          .where('startDateTime', isGreaterThanOrEqualTo: previousMonthIso)
-          .orderBy('startDateTime', descending: false)
-          .get();
-    });
+          // キャッシュが利用できない場合はサーバーから取得
+          return await _firestore
+              .collection('schedules')
+              .where('visibleTo', arrayContains: userId)
+              .where('startDateTime', isGreaterThanOrEqualTo: previousMonthIso)
+              .orderBy('startDateTime', descending: false)
+              .get();
+        });
 
     final schedules = await Future.wait(
       snapshot.docs.map((doc) => _enrichScheduleIfDisplayable(doc)),
@@ -183,7 +185,8 @@ class ScheduleRepository
     try {
       await _ensureAuthenticated();
       AppLogger.debug(
-          'ScheduleRepository: Starting encrypted schedule creation');
+        'ScheduleRepository: Starting encrypted schedule creation',
+      );
       AppLogger.debug('OwnerId: ${schedule.ownerId}');
       AppLogger.debug('SharedLists: ${schedule.sharedLists}');
       AppLogger.debug('VisibleTo: ${schedule.visibleTo}');
@@ -214,7 +217,8 @@ class ScheduleRepository
     try {
       await _ensureAuthenticated();
       AppLogger.debug(
-          'Starting encrypted schedule update for ID: ${schedule.id}');
+        'Starting encrypted schedule update for ID: ${schedule.id}',
+      );
       AppLogger.debug('SharedLists: ${schedule.sharedLists}');
       AppLogger.debug('VisibleTo: ${schedule.visibleTo}');
 
@@ -289,12 +293,12 @@ class ScheduleRepository
       };
 
       if (data['encrypted'] == true) {
-        final encryptedKey =
-            await _encryptionService.encryptedScheduleKeyForAdditionalViewer(
-          doc: doc,
-          currentUserId: _auth.currentUser!.uid,
-          viewerId: userId,
-        );
+        final encryptedKey = await _encryptionService
+            .encryptedScheduleKeyForAdditionalViewer(
+              doc: doc,
+              currentUserId: _auth.currentUser!.uid,
+              viewerId: userId,
+            );
         if (encryptedKey == null) {
           continue;
         }
@@ -324,8 +328,11 @@ class ScheduleRepository
     }
 
     final today = DateTime.now();
-    final todayIso =
-        DateTime(today.year, today.month, today.day).toIso8601String();
+    final todayIso = DateTime(
+      today.year,
+      today.month,
+      today.day,
+    ).toIso8601String();
     final snapshot = await _firestore
         .collection('schedules')
         .where('ownerId', isEqualTo: currentUserId)
@@ -338,8 +345,9 @@ class ScheduleRepository
         continue;
       }
 
-      final sharedListIds =
-          List<String>.from(data['sharedLists'] as List? ?? []);
+      final sharedListIds = List<String>.from(
+        data['sharedLists'] as List? ?? [],
+      );
       if (!sharedListIds.contains(afterList.id)) {
         continue;
       }
@@ -386,32 +394,36 @@ class ScheduleRepository
     Iterable<String> listIds, {
     required UserList changedList,
   }) async {
-    final entries = await Future.wait(listIds.map((listId) async {
-      if (listId == changedList.id) {
-        return MapEntry(listId, changedList.memberIds);
-      }
+    final entries = await Future.wait(
+      listIds.map((listId) async {
+        if (listId == changedList.id) {
+          return MapEntry(listId, changedList.memberIds);
+        }
 
-      final doc = await _firestore.collection('lists').doc(listId).get();
-      final data = doc.data();
-      return MapEntry(
-        listId,
-        List<String>.from(data?['memberIds'] as List? ?? []),
-      );
-    }));
+        final doc = await _firestore.collection('lists').doc(listId).get();
+        final data = doc.data();
+        return MapEntry(
+          listId,
+          List<String>.from(data?['memberIds'] as List? ?? []),
+        );
+      }),
+    );
     return Map.fromEntries(entries);
   }
 
   Future<Map<String, Iterable<String>>> _currentMembersByListId(
     Iterable<String> listIds,
   ) async {
-    final entries = await Future.wait(listIds.map((listId) async {
-      final doc = await _firestore.collection('lists').doc(listId).get();
-      final data = doc.data();
-      return MapEntry(
-        listId,
-        List<String>.from(data?['memberIds'] as List? ?? []),
-      );
-    }));
+    final entries = await Future.wait(
+      listIds.map((listId) async {
+        final doc = await _firestore.collection('lists').doc(listId).get();
+        final data = doc.data();
+        return MapEntry(
+          listId,
+          List<String>.from(data?['memberIds'] as List? ?? []),
+        );
+      }),
+    );
     return Map.fromEntries(entries);
   }
 
@@ -430,12 +442,12 @@ class ScheduleRepository
         continue;
       }
 
-      final encryptedKey =
-          await _encryptionService.encryptedScheduleKeyForAdditionalViewer(
-        doc: doc,
-        currentUserId: currentUserId,
-        viewerId: userId,
-      );
+      final encryptedKey = await _encryptionService
+          .encryptedScheduleKeyForAdditionalViewer(
+            doc: doc,
+            currentUserId: currentUserId,
+            viewerId: userId,
+          );
       if (encryptedKey != null) {
         encryptedKeys[userId] = encryptedKey.toJson();
       }
@@ -454,11 +466,8 @@ class ScheduleRepository
     required String currentUserId,
     Schedule? scheduleOverride,
   }) async {
-    final schedule =
-        (scheduleOverride ?? await _decryptedSchedule(doc)).copyWith(
-      visibleTo: recipientIds.toList(),
-      updatedAt: DateTime.now(),
-    );
+    final schedule = (scheduleOverride ?? await _decryptedSchedule(doc))
+        .copyWith(visibleTo: recipientIds.toList(), updatedAt: DateTime.now());
     final commentSnapshot = await doc.reference.collection('comments').get();
     final decryptedComments = await Future.wait(
       commentSnapshot.docs.map((commentDoc) async {
@@ -484,11 +493,11 @@ class ScheduleRepository
     final batch = _firestore.batch();
     batch.update(doc.reference, rekeyed.scheduleData);
     for (final comment in decryptedComments) {
-      final contentData =
-          await _encryptionService.toEncryptedCommentContentDataWithScheduleKey(
-        scheduleKey: rekeyed.scheduleKey,
-        content: comment.value,
-      );
+      final contentData = await _encryptionService
+          .toEncryptedCommentContentDataWithScheduleKey(
+            scheduleKey: rekeyed.scheduleKey,
+            content: comment.value,
+          );
       batch.update(comment.key, {
         ...contentData,
         'content': FieldValue.delete(),
@@ -501,11 +510,8 @@ class ScheduleRepository
     DocumentSnapshot<Map<String, dynamic>> doc,
   ) async {
     final currentUserId = _auth.currentUser!.uid;
-    final decryptedDetails =
-        await _encryptionService.decryptDetailsForCurrentUser(
-      doc: doc,
-      currentUserId: currentUserId,
-    );
+    final decryptedDetails = await _encryptionService
+        .decryptDetailsForCurrentUser(doc: doc, currentUserId: currentUserId);
     return ScheduleMapper.fromFirestore(
       doc,
       decryptedDetails: decryptedDetails,
@@ -537,11 +543,11 @@ class ScheduleRepository
         .orderBy('startDateTime', descending: false)
         .snapshots()
         .asyncMap((snapshot) async {
-      final schedules = await Future.wait(
-        snapshot.docs.map((doc) => _enrichScheduleIfDisplayable(doc)),
-      );
-      return schedules.whereType<Schedule>().toList();
-    });
+          final schedules = await Future.wait(
+            snapshot.docs.map((doc) => _enrichScheduleIfDisplayable(doc)),
+          );
+          return schedules.whereType<Schedule>().toList();
+        });
   }
 
   @override
@@ -586,7 +592,9 @@ class ScheduleRepository
 
   @override
   Stream<List<Schedule>> watchUserSchedulesForMonth(
-      String userId, DateTime displayMonth) async* {
+    String userId,
+    DateTime displayMonth,
+  ) async* {
     try {
       await _ensureAuthenticated();
 
@@ -597,10 +605,7 @@ class ScheduleRepository
         final cachedSnapshot = await _firestore
             .collection('schedules')
             .where('visibleTo', arrayContains: userId)
-            .where(
-              'startDateTime',
-              isLessThan: range.endExclusiveIso,
-            )
+            .where('startDateTime', isLessThan: range.endExclusiveIso)
             .where(
               'endDateTime',
               isGreaterThanOrEqualTo: range.startInclusiveIso,
@@ -620,10 +625,7 @@ class ScheduleRepository
                 return null;
               }
             }),
-          ))
-              .whereType<Schedule>()
-              .where(range.overlaps)
-              .toList();
+          )).whereType<Schedule>().where(range.overlaps).toList();
 
           // キャッシュデータを即時返却（早く表示するため）
           yield cachedSchedules;
@@ -637,14 +639,8 @@ class ScheduleRepository
       final stream = _firestore
           .collection('schedules')
           .where('visibleTo', arrayContains: userId)
-          .where(
-            'startDateTime',
-            isLessThan: range.endExclusiveIso,
-          )
-          .where(
-            'endDateTime',
-            isGreaterThanOrEqualTo: range.startInclusiveIso,
-          )
+          .where('startDateTime', isLessThan: range.endExclusiveIso)
+          .where('endDateTime', isGreaterThanOrEqualTo: range.startInclusiveIso)
           .orderBy('startDateTime', descending: false)
           .orderBy('endDateTime', descending: false)
           .snapshots();
@@ -670,7 +666,8 @@ class ScheduleRepository
 
   // ドキュメントのバッチをより効率的に処理するヘルパーメソッド
   Future<List<Schedule>> _enrichSchedulesInBatches(
-      List<DocumentSnapshot> docs) async {
+    List<DocumentSnapshot> docs,
+  ) async {
     // 最大同時処理数（大きすぎると逆に遅くなる）
     const int batchSize = 10;
 
@@ -706,8 +703,8 @@ class ScheduleRepository
         .doc(scheduleId)
         .snapshots()
         .asyncMap((doc) async {
-      if (!doc.exists) return null;
-      return _enrichSchedule(doc);
-    });
+          if (!doc.exists) return null;
+          return _enrichSchedule(doc);
+        });
   }
 }

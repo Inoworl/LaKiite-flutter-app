@@ -1,8 +1,5 @@
 class FriendInviteShareContent {
-  const FriendInviteShareContent({
-    required this.url,
-    required this.message,
-  });
+  const FriendInviteShareContent({required this.url, required this.message});
 
   final Uri url;
   final String message;
@@ -21,7 +18,8 @@ class FriendInviteShareContent {
 
     return FriendInviteShareContent(
       url: inviteUrl,
-      message: 'LaKiite（ラキーテ）に招待されています！\n'
+      message:
+          'LaKiite（ラキーテ）に招待されています！\n'
           'インストールして$normalizedInviterNameさんと友達になりましょう！\n'
           '$inviteUrl',
     );

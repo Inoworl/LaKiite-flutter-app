@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../application/auth/auth_notifier.dart';
 import '../../application/auth/auth_state.dart';
 import '../../application/notification/notification_notifier.dart'
@@ -50,7 +51,8 @@ class _FriendListPageState extends ConsumerState<FriendListPage> {
 
     return friendsAsync.when(
       data: (friends) {
-        final pendingRequests = sentFriendRequestsAsync.valueOrNull
+        final pendingRequests =
+            sentFriendRequestsAsync.valueOrNull
                 ?.where(
                   (request) =>
                       request.status == domain.NotificationStatus.pending,
@@ -216,10 +218,12 @@ class _PendingFriendRequestTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final pendingUserAsync =
-        ref.watch(publicUserProvider(request.receiveUserId));
+    final pendingUserAsync = ref.watch(
+      publicUserProvider(request.receiveUserId),
+    );
     final pendingUser = pendingUserAsync.valueOrNull;
-    final displayName = pendingUser?.displayName ??
+    final displayName =
+        pendingUser?.displayName ??
         request.receiveUserDisplayName ??
         request.receiveUserId;
     final iconUrl = pendingUser?.iconUrl;
@@ -227,22 +231,13 @@ class _PendingFriendRequestTile extends ConsumerWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 4),
       child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 4,
-        ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
         leading: iconUrl != null && iconUrl.isNotEmpty
-            ? CircleAvatar(
-                radius: 24,
-                backgroundImage: NetworkImage(iconUrl),
-              )
+            ? CircleAvatar(radius: 24, backgroundImage: NetworkImage(iconUrl))
             : const DefaultUserIcon(size: 48),
         title: Text(
           displayName,
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 16,
-          ),
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
         ),
         subtitle: Text(
           '承認待ち',

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../domain/entity/user.dart';
 import '../../widgets/expandable_user_avatar.dart';
 import 'search_id_display.dart';
@@ -45,9 +46,7 @@ class ProfileCard extends StatelessWidget {
                     onPressed: onEditPressed,
                     style: OutlinedButton.styleFrom(
                       foregroundColor: Theme.of(context).primaryColor,
-                      side: BorderSide(
-                        color: Theme.of(context).primaryColor,
-                      ),
+                      side: BorderSide(color: Theme.of(context).primaryColor),
                     ),
                     icon: const Icon(Icons.edit),
                     label: const Text('プロフィールを編集'),
@@ -64,9 +63,6 @@ class ProfileCard extends StatelessWidget {
   /// ユーザーアバターを構築
   /// 画像URLがある場合はタップで拡大表示する。
   Widget _buildUserAvatar(BuildContext context) {
-    return ExpandableUserAvatar(
-      imageUrl: user.iconUrl,
-      size: 80,
-    );
+    return ExpandableUserAvatar(imageUrl: user.iconUrl, size: 80);
   }
 }

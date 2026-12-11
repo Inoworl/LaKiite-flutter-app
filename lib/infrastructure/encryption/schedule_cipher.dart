@@ -5,11 +5,9 @@ import 'package:cryptography/cryptography.dart';
 import '../../domain/entity/schedule_encryption.dart';
 
 class ScheduleCipher {
-  ScheduleCipher({
-    AesGcm? aesGcm,
-    X25519? keyExchange,
-  })  : _aesGcm = aesGcm ?? AesGcm.with256bits(),
-        _keyExchange = keyExchange ?? X25519();
+  ScheduleCipher({AesGcm? aesGcm, X25519? keyExchange})
+    : _aesGcm = aesGcm ?? AesGcm.with256bits(),
+      _keyExchange = keyExchange ?? X25519();
 
   static const payloadAlgorithm = 'AES-GCM';
   static const encryptedKeyAlgorithm = 'X25519+AES-GCM';

@@ -18,12 +18,15 @@ class DisplayListDetailPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final displayListsAsync = ref.watch(userDisplayListsStreamProvider);
     final watchedDisplayLists = displayListsAsync.valueOrNull ?? const [];
-    final matchingDisplayLists =
-        watchedDisplayLists.where((item) => item.id == displayList.id).toList();
-    final currentDisplayList =
-        matchingDisplayLists.isEmpty ? displayList : matchingDisplayLists.first;
-    final listColor =
-        DisplayListPalette.colorForKey(currentDisplayList.colorKey);
+    final matchingDisplayLists = watchedDisplayLists
+        .where((item) => item.id == displayList.id)
+        .toList();
+    final currentDisplayList = matchingDisplayLists.isEmpty
+        ? displayList
+        : matchingDisplayLists.first;
+    final listColor = DisplayListPalette.colorForKey(
+      currentDisplayList.colorKey,
+    );
 
     return ListDetailScaffold(
       appBarTitle: '表示用リストの詳細',
@@ -37,23 +40,23 @@ class DisplayListDetailPage extends ConsumerWidget {
       onEdit: () {
         Navigator.of(context).push(
           MaterialPageRoute(
-            builder: (context) => DisplayListEditPage(
-              displayList: currentDisplayList,
-            ),
+            builder: (context) =>
+                DisplayListEditPage(displayList: currentDisplayList),
           ),
         );
       },
       onAddMember: () {
         Navigator.of(context).push(
           MaterialPageRoute(
-            builder: (context) => DisplayListMemberInvitePage(
-              displayList: currentDisplayList,
-            ),
+            builder: (context) =>
+                DisplayListMemberInvitePage(displayList: currentDisplayList),
           ),
         );
       },
       onDelete: () {
-        return ref.read(displayListRepositoryProvider).deleteDisplayList(
+        return ref
+            .read(displayListRepositoryProvider)
+            .deleteDisplayList(
               ownerId: currentDisplayList.ownerId,
               displayListId: currentDisplayList.id,
             );
@@ -68,7 +71,9 @@ class DisplayListDetailPage extends ConsumerWidget {
             tooltip: 'メンバーから削除',
             icon: const Icon(Icons.remove_circle_outline),
             onPressed: () async {
-              await ref.read(displayListRepositoryProvider).removeMember(
+              await ref
+                  .read(displayListRepositoryProvider)
+                  .removeMember(
                     ownerId: currentDisplayList.ownerId,
                     displayListId: currentDisplayList.id,
                     userId: memberId,

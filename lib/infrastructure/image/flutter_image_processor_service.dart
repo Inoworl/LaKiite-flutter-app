@@ -1,5 +1,7 @@
 import 'dart:io';
+
 import 'package:flutter_image_compress/flutter_image_compress.dart';
+
 import '../../domain/interfaces/i_image_processor_service.dart';
 
 class FlutterImageProcessorService implements IImageProcessorService {

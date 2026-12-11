@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lakiite/presentation/login/login_page.dart';
+
 import '../../mock/providers/test_providers.dart';
 import '../../utils/test_utils.dart';
 
@@ -20,11 +21,9 @@ void main() {
 
       // UI要素の存在確認 - AppBarのタイトル
       expect(
-          find.descendant(
-            of: find.byType(AppBar),
-            matching: find.text('ログイン'),
-          ),
-          findsOneWidget);
+        find.descendant(of: find.byType(AppBar), matching: find.text('ログイン')),
+        findsOneWidget,
+      );
       expect(find.text('メールアドレス'), findsOneWidget);
       expect(find.text('パスワード'), findsOneWidget);
       expect(find.byType(ElevatedButton), findsOneWidget); // ログインボタン

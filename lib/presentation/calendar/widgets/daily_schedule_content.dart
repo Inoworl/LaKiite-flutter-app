@@ -167,7 +167,7 @@ class DailyScheduleContent extends HookConsumerWidget {
     final currentUserId = ref.watch(currentUserIdProvider);
     final displayLists =
         ref.watch(userDisplayListsStreamProvider).valueOrNull ??
-            const <DisplayList>[];
+        const <DisplayList>[];
     final sortedSchedules = ScheduleDisplayOrder.sortedWithinDay(schedules);
 
     // 重なり合うスケジュールをグループ化
@@ -226,14 +226,16 @@ class DailyScheduleContent extends HookConsumerWidget {
                     ),
                   // スケジュールグループ
                   ...scheduleGroups.map((group) {
-                    final containerWidth = MediaQuery.of(context).size.width -
+                    final containerWidth =
+                        MediaQuery.of(context).size.width -
                         90; // 時間表示部分とパディングの余裕を持たせる
                     final visibleCount = group.length > 2 ? 2 : group.length;
                     final remainingCount = group.length - visibleCount;
                     final overflowWidth = remainingCount > 0 ? 44.0 : 0.0;
                     final availableWidth = containerWidth - overflowWidth;
-                    final columnWidth =
-                        visibleCount == 1 ? availableWidth : availableWidth / 2;
+                    final columnWidth = visibleCount == 1
+                        ? availableWidth
+                        : availableWidth / 2;
                     return Stack(
                       children: [
                         ...List.generate(visibleCount, (index) {
@@ -265,9 +267,8 @@ class DailyScheduleContent extends HookConsumerWidget {
                               onTap: () {
                                 Navigator.of(context).push(
                                   MaterialPageRoute(
-                                    builder: (context) => ScheduleDetailPage(
-                                      schedule: schedule,
-                                    ),
+                                    builder: (context) =>
+                                        ScheduleDetailPage(schedule: schedule),
                                   ),
                                 );
                               },
@@ -378,11 +379,11 @@ class DailyScheduleContent extends HookConsumerWidget {
                                     MaterialPageRoute(
                                       builder: (context) =>
                                           DailyScheduleListPage(
-                                        date: date,
-                                        schedules: allSchedules,
-                                        currentUserId: currentUserId,
-                                        displayLists: displayLists,
-                                      ),
+                                            date: date,
+                                            schedules: allSchedules,
+                                            currentUserId: currentUserId,
+                                            displayLists: displayLists,
+                                          ),
                                     ),
                                   );
                                 },

@@ -141,12 +141,7 @@ void main() {
         const MaterialApp(
           home: DefaultTabController(
             length: 2,
-            child: HomeTabBarView(
-              children: [
-                Text('カレンダー'),
-                Text('タイムライン'),
-              ],
-            ),
+            child: HomeTabBarView(children: [Text('カレンダー'), Text('タイムライン')]),
           ),
         ),
       );
@@ -159,9 +154,7 @@ void main() {
       await tester.pumpWidget(
         TestUtils.createTestApp(
           overrides: TestProviders.authenticated,
-          child: const Scaffold(
-            body: CalendarPageView(),
-          ),
+          child: const Scaffold(body: CalendarPageView()),
         ),
       );
       await tester.pump();
@@ -175,9 +168,7 @@ void main() {
       await tester.pumpWidget(
         TestUtils.createTestApp(
           overrides: TestProviders.authenticated,
-          child: const Scaffold(
-            body: CalendarPageView(),
-          ),
+          child: const Scaffold(body: CalendarPageView()),
         ),
       );
       await tester.pump();
@@ -209,9 +200,7 @@ void main() {
       await tester.pumpWidget(
         TestUtils.createTestApp(
           overrides: TestProviders.authenticated,
-          child: const Scaffold(
-            body: CalendarPageView(),
-          ),
+          child: const Scaffold(body: CalendarPageView()),
         ),
       );
       await tester.pump();
@@ -238,9 +227,7 @@ void main() {
       await tester.pumpWidget(
         TestUtils.createTestApp(
           overrides: TestProviders.authenticated,
-          child: const Scaffold(
-            body: CalendarPageView(),
-          ),
+          child: const Scaffold(body: CalendarPageView()),
         ),
       );
       await tester.pump();
@@ -274,9 +261,7 @@ void main() {
       await tester.pumpWidget(
         TestUtils.createTestApp(
           overrides: TestProviders.authenticated,
-          child: const Scaffold(
-            body: CalendarPageView(),
-          ),
+          child: const Scaffold(body: CalendarPageView()),
         ),
       );
       await tester.pump();
@@ -340,9 +325,7 @@ void main() {
             scheduleRepositoryProvider.overrideWithValue(scheduleRepository),
             calendarOptimizationProvider.overrideWith((ref) => false),
           ],
-          child: const Scaffold(
-            body: CalendarPageView(),
-          ),
+          child: const Scaffold(body: CalendarPageView()),
         ),
       );
       await tester.pumpAndSettle();
@@ -353,8 +336,10 @@ void main() {
       container.read(calendarOptimizationProvider.notifier).state = false;
       await tester.pump();
 
-      expect(scheduleRepository.watchUserSchedulesForMonthCallCount,
-          greaterThan(0));
+      expect(
+        scheduleRepository.watchUserSchedulesForMonthCallCount,
+        greaterThan(0),
+      );
       final schedulesState = container.read(
         calendarMonthSchedulesProvider((
           userId: testUser.id,
@@ -419,9 +404,7 @@ void main() {
             scheduleRepositoryProvider.overrideWithValue(scheduleRepository),
             calendarOptimizationProvider.overrideWith((ref) => false),
           ],
-          child: const Scaffold(
-            body: CalendarPageView(),
-          ),
+          child: const Scaffold(body: CalendarPageView()),
         ),
       );
       await tester.pumpAndSettle();
