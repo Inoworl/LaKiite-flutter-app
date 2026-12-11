@@ -10,6 +10,7 @@ on:
       - '.github/workflows/ios-sdk-check.yml'
       - 'integration_test/ios_scene_launch.dart'
       - 'scripts/test_ios_scene_launch.sh'
+      - 'scripts/test_ios_signed_invite.rb'
   workflow_dispatch:
 
 permissions:
@@ -72,6 +73,17 @@ jobs:
             test "$minimum" = '15.0'
           done
           git diff --exit-code -- ios/Podfile.lock
+
+      - name: Check the signed-device invite test runner
+        if: matrix.check == 'simulator'
+        run: |
+          ruby -c scripts/test_ios_signed_invite.rb
+          sdk=$(xcrun --sdk iphonesimulator --show-sdk-path)
+          platform=$(xcrun --sdk iphonesimulator --show-sdk-platform-path)
+          xcrun --sdk iphonesimulator swiftc -typecheck -sdk "$sdk" \
+            -target "$(uname -m)-apple-ios17.0-simulator" \
+            -F "$platform/Developer/Library/Frameworks" -I "$platform/Developer/usr/lib" \
+            ios/RunnerUITests/SignedInviteTests.swift
 
       - name: Build the iOS 27 simulator app
         if: matrix.check == 'simulator'
