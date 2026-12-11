@@ -32,6 +32,8 @@ test('both prod jobs validate the source run and their real artifacts before upl
 });
 test('parent publishes one immutable snapshot and reuses it for retries', () => {
   const workflow = read('.github/workflows/release-drafter.yml');
+  assert.match(read('.github/release-drafter.yml'), /^filter-by-commitish: false$/m);
+  assert.match(workflow, /release_manifest\.mjs check-published/);
   assert.match(workflow, /Restore frozen release manifest/);
   assert.match(workflow, /actions\/upload-artifact@v4/);
   assert.match(workflow, /name: release-manifest/);
