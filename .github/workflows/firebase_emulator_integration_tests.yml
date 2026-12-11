@@ -45,45 +45,7 @@ jobs:
 
       - name: Create emulator Firebase config files
         run: |
-          mkdir -p android/app/src/dev lib
-          cat > android/app/src/dev/google-services.json <<'EOF'
-          {
-            "project_info": {
-              "project_number": "1234567890",
-              "project_id": "demo-lakiite-emulator-test",
-              "storage_bucket": "demo-lakiite-emulator-test.appspot.com"
-            },
-            "client": [
-              {
-                "client_info": {
-                  "mobilesdk_app_id": "1:1234567890:android:demo",
-                  "android_client_info": {
-                    "package_name": "com.inoworl.lakiite.dev"
-                  }
-                },
-                "api_key": [
-                  {
-                    "current_key": "demo-api-key"
-                  }
-                ]
-              }
-            ],
-            "configuration_version": "1"
-          }
-          EOF
-          cat > lib/firebase_options.dart <<'EOF'
-          import 'package:firebase_core/firebase_core.dart';
-
-          class DefaultFirebaseOptions {
-            static FirebaseOptions get currentPlatform => const FirebaseOptions(
-                  apiKey: 'demo-api-key',
-                  appId: '1:1234567890:android:demo',
-                  messagingSenderId: '1234567890',
-                  projectId: 'demo-lakiite-emulator-test',
-                  storageBucket: 'demo-lakiite-emulator-test.appspot.com',
-                );
-          }
-          EOF
+          bash scripts/prepare_android_smoke_firebase.sh
           cat > firebase.ci.json <<'EOF'
           {
             "emulators": {
@@ -122,11 +84,11 @@ jobs:
           emulator-boot-timeout: 1800
           script: |
             adb devices -l
-            adb reverse tcp:9099 tcp:9099 || true
-            adb reverse tcp:8080 tcp:8080 || true
-            adb reverse tcp:9199 tcp:9199 || true
+            adb reverse tcp:9099 tcp:9099
+            adb reverse tcp:8080 tcp:8080
+            adb reverse tcp:9199 tcp:9199
             adb reverse --list || true
-            firebase --config firebase.ci.json emulators:exec --only auth,firestore,storage --project "$FIREBASE_EMULATOR_PROJECT_ID" "bash -lc 'set -euo pipefail; nc -vz 127.0.0.1 9099; nc -vz 127.0.0.1 8080; nc -vz 127.0.0.1 9199; adb reverse --list || true; patrol test --target patrol_test/firebase_emulator_smoke_test.dart --device emulator-5554 --flavor dev --show-flutter-logs --dart-define=USE_FIREBASE_EMULATOR=true --dart-define=FIREBASE_EMULATOR_HOST=10.0.2.2 --dart-define=TEST_MODE=true --dart-define=FLAVOR=development'"
+            firebase --config firebase.ci.json emulators:exec --only auth,firestore,storage --project "$FIREBASE_EMULATOR_PROJECT_ID" "bash -lc 'set -euo pipefail; nc -vz 127.0.0.1 9099; nc -vz 127.0.0.1 8080; nc -vz 127.0.0.1 9199; adb reverse --list || true; patrol test --target patrol_test/firebase_emulator_smoke_test.dart --device emulator-5554 --flavor dev --show-flutter-logs --dart-define=USE_FIREBASE_EMULATOR=true --dart-define=FIREBASE_EMULATOR_HOST=127.0.0.1 --dart-define=TEST_MODE=true --dart-define=FLAVOR=development'"
 
       - name: Collect Android Patrol diagnostics
         if: always()

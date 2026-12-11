@@ -68,14 +68,21 @@ Future<void> connectFirebaseEmulatorsIfNeeded() async {
     return;
   }
 
+  // resolve() selects the host, including loopback forwarded by adb reverse.
   FirebaseFirestore.instance.useFirestoreEmulator(
     config.host,
     config.firestorePort,
+    automaticHostMapping: false,
   );
-  await FirebaseAuth.instance.useAuthEmulator(config.host, config.authPort);
+  await FirebaseAuth.instance.useAuthEmulator(
+    config.host,
+    config.authPort,
+    automaticHostMapping: false,
+  );
   await FirebaseStorage.instance.useStorageEmulator(
     config.host,
     config.storagePort,
+    automaticHostMapping: false,
   );
 
   FirebaseFirestore.instance.settings = const Settings(
