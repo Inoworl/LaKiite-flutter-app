@@ -62,6 +62,13 @@ jobs:
           AIRBRIDGE_PROD_SDK_TOKEN = ${{ secrets.AIRBRIDGE_PROD_SDK_TOKEN }}
           EOF
 
+      - name: Check development provisioning profile expiry
+        shell: bash
+        env:
+          PROFILE_BASE64: ${{ secrets.DEV_PROVISIONING_PROFILE_BASE64 }}
+        run: |
+          printf '%s' "$PROFILE_BASE64" | base64 --decode | bash scripts/check_ios_profile_expiry.sh
+
       - name: Setup Provisioning Profile Directory
         run: |
           mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles/
@@ -82,38 +89,6 @@ jobs:
 
       - name: Resolve dev Flutter and native dependencies for the archive
         run: flutter build ios --config-only --no-codesign --release --flavor dev --dart-define-from-file=dart_define/dev_dart_define.json
-
-      - name: Debug certificates and provisioning profiles
-        env:
-          IOS_CERTIFICATE_BASE64: ${{ secrets.IOS_CERTIFICATE_BASE64 }}
-          PROVISIONING_PROFILE_BASE64: ${{ secrets.DEV_PROVISIONING_PROFILE_BASE64 }}
-          DEV_PROVISIONING_PROFILE_NAME: ${{ secrets.DEV_PROVISIONING_PROFILE_NAME }}
-        run: |
-          echo "=== Certificate and Provisioning Profile Debug ==="
-
-          # Check available certificates in system keychain
-          echo "📋 System keychain certificates:"
-          security find-identity -v -p codesigning | head -10 || true
-
-          # Check if we have the certificate data
-          if [ ! -z "$IOS_CERTIFICATE_BASE64" ]; then
-            echo "✅ IOS_CERTIFICATE_BASE64 is set (length: ${#IOS_CERTIFICATE_BASE64})"
-          else
-            echo "❌ IOS_CERTIFICATE_BASE64 is not set"
-          fi
-
-          # Check if we have the provisioning profile data
-          if [ ! -z "$PROVISIONING_PROFILE_BASE64" ]; then
-            echo "✅ PROVISIONING_PROFILE_BASE64 is set (length: ${#PROVISIONING_PROFILE_BASE64})"
-          else
-            echo "❌ PROVISIONING_PROFILE_BASE64 is not set"
-          fi
-
-          echo "📱 Expected provisioning profile name: $DEV_PROVISIONING_PROFILE_NAME"
-
-          # Check existing provisioning profiles
-          echo "📄 Existing provisioning profiles:"
-          ls -la ~/Library/MobileDevice/Provisioning\ Profiles/ || echo "No provisioning profiles directory found"
 
       - name: Deploy with fastlane (unified with local)
         env:
